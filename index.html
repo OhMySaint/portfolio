@@ -1321,13 +1321,21 @@ html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#1111
   pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
   hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
   let t;hs.addEventListener('scroll',()=>{const m=hs.scrollWidth-hs.clientWidth;pi.style.transform='scaleX('+(m>0?hs.scrollLeft/m:0)+')';clearTimeout(t);t=setTimeout(()=>label(cur()),60)},{passive:true});
-  // vertical wheel over the card steps one slide per gesture; horizontal trackpad swipes stay native (smooth, snapped)
-  // a new gesture = a pause of 140 ms, or deltas rising again after the last step settled; inertia tails only decay, so they never step twice
-  let last=0,lastT=0,busy=0,stepped=false,armed=false;hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned'))return;if(Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
-   const now=performance.now(),dv=e.deltaY*(e.deltaMode===1?16:1),a=Math.abs(dv);if(now-lastT>140||(now>busy&&a>=last+6)){stepped=false;armed=true}last=a;lastT=now;
-   const i=tgt??cur(),edge=(dv<0&&i<=0)||(dv>0&&i>=total-1);
-   if(edge&&!stepped&&!moving)return; // let the page scroll on past the first/last slide
-   e.preventDefault();if(!edge&&armed&&now>busy&&a>=3){go(Math.sign(dv));stepped=true;armed=false;busy=now+250}},{passive:false});
+  // wheel over the card: each gesture picks its axis once. Horizontal swipes stay native (smooth, snapped by CSS);
+  // vertical ones step exactly one slide and every event of that gesture is consumed, so the page never nudges.
+  // A second gesture without a pause only counts once deltas have dipped and then climbed three times in a row,
+  // so noisy trackpad inertia never skips a slide.
+  let g={},lastT=0;hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned'))return;
+   const now=performance.now(),k=e.deltaMode===1?16:1,dx=e.deltaX*k,dy=e.deltaY*k;
+   if(now-lastT>120)g={axis:null,sx:0,sy:0,stepped:false,low:1e9,rise:0,prev:0,busy:0};lastT=now;
+   if(!g.axis){g.sx+=Math.abs(dx);g.sy+=Math.abs(dy);if(g.sx+g.sy<12&&e.deltaMode===0){e.preventDefault();return}g.axis=g.sx>g.sy*1.2?'x':'y'} // judge the axis on the first few pixels, not one noisy event
+   if(g.axis==='x')return;
+   const a=Math.abs(dy);
+   if(g.stepped){g.low=Math.min(g.low,a);g.rise=a>g.prev?g.rise+1:0;if(g.rise>=3&&a>Math.max(10,g.low*3)&&now>g.busy){g.stepped=false;g.rise=0}}
+   g.prev=a;
+   const i=tgt??cur(),edge=(dy<0&&i<=0)||(dy>0&&i>=total-1);
+   if(edge&&!g.stepped&&!moving)return; // past the first/last slide the page scrolls on
+   e.preventDefault();if(!g.stepped&&!edge&&a>=3){go(Math.sign(dy));g.stepped=true;g.busy=now+250;g.low=1e9;g.rise=0}},{passive:false});
   // opening the case study brings the slide card to the middle of the screen
   d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0);if(d.open)w.querySelectorAll('img').forEach(im=>{im.loading='eager';im.decode&&im.decode().catch(()=>{})}); // decode every slide image up front so no slide hitches as it enters
   if(d.open)setTimeout(()=>{const r=stage.getBoundingClientRect();scrollTo({top:r.top+scrollY-Math.max(0,(innerHeight-r.height)/2),behavior:'smooth'})},30)});
