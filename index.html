@@ -501,7 +501,7 @@ details.deep{padding-bottom:0}details.deep[open]{padding-bottom:48px}
 .hs-wrap.pinned .hs>.block,.hs-wrap.pinned .hs>figure{flex-basis:min(1000px,74vw);height:calc(100dvh - 190px);overflow:hidden}
 .hs>*>.fit{transform-origin:0 0;width:100%}
 .hs-wrap.pinned .hs>*{display:flex;flex-direction:column;justify-content:center}
-.hs-progress{height:2px;background:var(--line);margin-top:18px;border-radius:2px;overflow:hidden}.hs-progress i{display:block;height:100%;width:0;background:var(--accent)}
+.hs-progress{height:2px;background:var(--line);margin-top:18px;border-radius:2px;overflow:hidden}.hs-progress i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 
 /* ---------- full case study CTA ---------- */
 details.deep{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1305,19 +1305,24 @@ html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#1111
   addEventListener('resize',layout);mq.addEventListener('change',layout);
   w.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>requestAnimationFrame(fit),{once:true})});document.fonts&&document.fonts.ready.then(fit);
   const cur=()=>{let i=0,b=1e9;items.forEach((el,k)=>{const x=Math.abs(el.offsetLeft-items[0].offsetLeft-hs.scrollLeft);if(x<b){b=x;i=k}});return i};
+  // own eased animation with snap paused while it runs, so the browser's smooth scroll and snapping never fight
+  let anim=0,moving=false;const animTo=x=>{cancelAnimationFrame(anim);const x0=hs.scrollLeft,dx=x-x0,t0=performance.now(),D=Math.min(520,300+Math.abs(dx)*.12);moving=true;hs.style.setProperty('scroll-snap-type','none','important');
+   const f=t=>{const p=Math.min(1,(t-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;hs.scrollLeft=x0+dx*e;if(p<1)anim=requestAnimationFrame(f);else{moving=false;hs.style.removeProperty('scroll-snap-type')}};anim=requestAnimationFrame(f)};
   let tgt=null,tt;const go=dl=>{const i=Math.min(total-1,Math.max(0,(tgt??cur())+dl));tgt=i;clearTimeout(tt);tt=setTimeout(()=>tgt=null,700);
-   hs.scrollTo({left:items[i].offsetLeft-items[0].offsetLeft,behavior:'smooth'});label(i)};
+   animTo(items[i].offsetLeft-items[0].offsetLeft);label(i)};
   pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
   hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-  let t;hs.addEventListener('scroll',()=>{const m=hs.scrollWidth-hs.clientWidth;pi.style.width=(m>0?hs.scrollLeft/m*100:0)+'%';clearTimeout(t);t=setTimeout(()=>label(cur()),60)},{passive:true});
-  // one wheel/trackpad gesture = exactly one slide, landing flush; at the first/last slide a vertical wheel scrolls the page on
-  let lock=false,acc=0,wq;hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned'))return;const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY),dv=(hz?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);
-   clearTimeout(wq);wq=setTimeout(()=>{lock=false;acc=0},180); // gesture ends when trackpad inertia goes quiet
-   if(lock){e.preventDefault();return}
-   const i=tgt??cur();if(!hz&&((dv<0&&i<=0)||(dv>0&&i>=total-1)))return;
-   e.preventDefault();acc+=dv;if(Math.abs(acc)>=30){go(Math.sign(acc));lock=true;acc=0}},{passive:false});
+  let t;hs.addEventListener('scroll',()=>{const m=hs.scrollWidth-hs.clientWidth;pi.style.transform='scaleX('+(m>0?hs.scrollLeft/m:0)+')';clearTimeout(t);t=setTimeout(()=>label(cur()),60)},{passive:true});
+  // vertical wheel over the card steps one slide per gesture; horizontal trackpad swipes stay native (smooth, snapped)
+  // a new gesture = a pause of 140 ms, or deltas rising again after the last step settled; inertia tails only decay, so they never step twice
+  let last=0,lastT=0,busy=0,stepped=false,armed=false;hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned'))return;if(Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+   const now=performance.now(),dv=e.deltaY*(e.deltaMode===1?16:1),a=Math.abs(dv);if(now-lastT>140||(now>busy&&a>=last+6)){stepped=false;armed=true}last=a;lastT=now;
+   const i=tgt??cur(),edge=(dv<0&&i<=0)||(dv>0&&i>=total-1);
+   if(edge&&!stepped&&!moving)return; // let the page scroll on past the first/last slide
+   e.preventDefault();if(!edge&&armed&&now>busy&&a>=3){go(Math.sign(dv));stepped=true;armed=false;busy=now+250}},{passive:false});
   // opening the case study brings the slide card to the middle of the screen
-  d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0);if(d.open)setTimeout(()=>{const r=stage.getBoundingClientRect();scrollTo({top:r.top+scrollY-Math.max(0,(innerHeight-r.height)/2),behavior:'smooth'})},30)});
+  d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0);if(d.open)w.querySelectorAll('img').forEach(im=>{im.loading='eager';im.decode&&im.decode().catch(()=>{})}); // decode every slide image up front so no slide hitches as it enters
+  if(d.open)setTimeout(()=>{const r=stage.getBoundingClientRect();scrollTo({top:r.top+scrollY-Math.max(0,(innerHeight-r.height)/2),behavior:'smooth'})},30)});
   layout();label(0);
  });
 })();
