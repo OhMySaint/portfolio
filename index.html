@@ -1,0 +1,1533 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Son Hoang Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one monochrome gallery wall. A framed hero, then case-study "dossiers" built from tables and diagrams, each project tinted by its own product colour. */
+:root{
+  --wall:#0A0A0B; --paper:#111113; --card:#18181B; --ink:#F2F2EF; --ink-2:#B4B4BA; --mute:#7C7C83; --line:#2A2A2F; --hair:#26262A;
+  --drownie:#C04FE0; --drownie-soft:#F6E8FB; --sprich:#E2398C; --sprich-soft:#FDE7F1; --sprich-2:#16B8B0;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif; --body:"Inter","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+/* diagrams and wireframes stay on paper */
+.diagram,.wf-desk,.wf-mob{--ink:#111112;--ink-2:#3B3B3F;--mute:#77777C;--card:#FFFFFF;--hair:#E4E4E1;background:#FFFFFF;color:#111112}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--wall);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow-x:clip;padding:0 0 clamp(28px,4vw,48px)}
+.frame{color:#111112;position:relative;width:100%;margin:0;height:100svh;min-height:560px;border:0;border-radius:0;background:#DEDEDC;overflow:hidden;box-shadow:0 40px 60px -30px rgba(0,0,0,.35)}
+.frame nav{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;align-items:center;gap:16px;padding:22px 30px;z-index:3;font-family:var(--display);font-size:clamp(13px,1.4vw,19px);font-weight:500}
+.frame nav a{text-decoration:none}
+.frame nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.portrait{position:absolute;left:30%;bottom:0;width:40%;height:92%;z-index:1;mix-blend-mode:multiply}
+.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.08)}
+.roles{position:absolute;right:30px;bottom:26px;z-index:3;font-family:var(--display);font-weight:500;font-size:clamp(20px,4.1vw,58px);line-height:1.02;letter-spacing:-.035em;text-align:left;color:#fff;mix-blend-mode:difference}
+.social{position:absolute;left:30px;bottom:28px;z-index:3;display:flex;flex-direction:column;gap:16px}
+.social a{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#111112;color:#fff}
+.social svg{width:17px;height:17px}
+.bigname{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;margin:0;white-space:nowrap;pointer-events:none;
+  font-family:var(--display);font-weight:600;font-size:19.5vw;line-height:.8;letter-spacing:-.065em;color:#fff;mix-blend-mode:difference}
+.hero-note{max-width:1200px;margin:22px auto 0;padding-inline:20px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:700px){
+  .frame{height:100svh;border-radius:0}
+  .frame nav{grid-template-columns:1fr auto auto;padding:16px 18px;font-size:13px}
+  .frame nav .n-about{display:none}
+  .portrait{left:8%;width:84%;height:80%}
+  .roles{right:18px;bottom:18px;font-size:clamp(22px,7vw,34px)}
+  .social{left:18px;bottom:20px}
+  .bigname{top:42%;font-size:21vw}
+}
+
+/* ---------- SECTIONS ---------- */
+section.band{padding-block:clamp(56px,9vw,120px)}
+.paper{background:var(--paper)}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.intro h2{font-size:clamp(30px,3.6vw,50px);line-height:1.08}
+.intro .lead{margin-top:22px;font-size:18px;color:var(--ink-2);max-width:60ch}
+.skills{display:grid;gap:0;border-top:1px solid var(--ink)}
+.skills div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.skills dt,.skills b{font-family:var(--display);font-weight:600;font-size:16px}
+.skills span{color:var(--ink-2);font-size:14.5px}
+.index{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--ink)}
+.index a{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.2fr) auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.index a:hover{padding-left:12px}
+.index .no{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.index .t{font-family:var(--display);font-size:clamp(24px,2.8vw,36px);font-weight:600;letter-spacing:-.03em}
+.index .d{color:var(--ink-2);font-size:15px}
+.index .k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+@media (max-width:800px){.intro{grid-template-columns:1fr}.index a{grid-template-columns:44px minmax(0,1fr)}.index .d,.index .k{grid-column:2}}
+
+/* ---------- CASE STUDY ---------- */
+.case{--accent:var(--ink);--soft:#eee}
+.case.drownie{--accent:var(--drownie);--soft:var(--drownie-soft)}
+.case.sprich{--accent:var(--sprich);--soft:var(--sprich-soft)}
+.case.tama{--accent:#8E4FE8;--soft:#EFE5FF}
+.case-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.case-head .num{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.case-head h2{font-size:clamp(56px,9vw,128px);line-height:.88;letter-spacing:-.055em;margin-top:10px}
+.case-head h2 i{font-style:normal;color:var(--accent)}
+.case-head .pitch{font-family:var(--display);font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-.015em;margin-top:22px;max-width:30ch}
+.meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.meta div{padding:14px 0;border-bottom:1px solid var(--line)}
+.meta div:nth-child(odd){padding-right:14px}
+.meta .eyebrow{display:block;margin-bottom:4px}
+.meta b{font-weight:500;font-size:14.5px}
+.meta a{font-weight:500}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#1FA45A;box-shadow:0 0 0 3px rgba(31,164,90,.18)}
+
+.block{margin-top:clamp(56px,7vw,96px)}
+.block-h{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
+.block-h > .label{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px)}
+.block-h > .label h3{font-size:22px;margin-top:6px}
+.block-h > .label p{font-size:14px;color:var(--mute);margin-top:8px}
+@media (max-width:860px){.case-head,.block-h{grid-template-columns:1fr}.block-h > .label{position:static}}
+
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.cols3,.cols2{grid-template-columns:1fr}}
+.note{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:20px 20px 22px}
+.note h4{font-size:17px;margin-bottom:8px}
+.note p,.note li{font-size:14.5px;color:var(--ink-2)}
+.note ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.note .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:#111112;border-radius:99px;padding:3px 9px;margin-bottom:12px}
+.quote{font-family:var(--display);font-size:clamp(22px,2.6vw,32px);line-height:1.25;letter-spacing:-.02em;max-width:34ch}
+.quote em{font-style:normal;color:var(--accent)}
+
+.tbl{overflow-x:auto;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th{font-family:var(--mono);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:12px 14px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:500}
+td.id{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:500;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.hi{color:#B3261E}.pill.md{color:#A15C00}.pill.lo{color:#2E7D32}
+
+.diagram{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:clamp(12px,2vw,24px);overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto}
+.diagram figcaption,.shot figcaption{font-size:13px;color:var(--mute);margin-top:12px}
+figure{margin:0}
+svg text{font-family:var(--body)}
+.d-box{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.d-root{fill:var(--ink)}
+.d-acc{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.d-grp{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:5 5}
+.d-line{fill:none;stroke:var(--ink);stroke-width:1.4}
+.d-dash{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:6 5}
+.d-t{font-size:14px;font-weight:600;fill:var(--ink)}
+.d-tw{font-size:14px;font-weight:600;fill:#fff}
+.d-s{font-size:11.5px;fill:var(--ink-2)}
+.d-m{font-family:var(--mono)!important;font-size:10.5px;fill:var(--mute);letter-spacing:.04em}
+.d-acc-t{font-size:11.5px;fill:var(--accent);font-weight:600}
+
+/* wireframes: greyscale by convention, accent only on annotation pins */
+.wf{display:grid;gap:14px}
+.wf-row{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+.wf-mob svg{min-width:0;max-width:280px;margin:0 auto}
+@media (max-width:760px){.wf-row{grid-template-columns:1fr}}
+.wf-frame{fill:#FAFAF8;stroke:var(--ink);stroke-width:2}
+.wf-rule{stroke:#D8D8D4;stroke-width:1.2;fill:none}
+.wf-dot{fill:#D0D0CC}
+.wf-fill{fill:#EAEAE6}.wf-fill2{fill:#D9D9D4}
+.wf-card{fill:#fff}.wf-edge{stroke:#BDBDB8;stroke-width:1.2}
+.wf-ink{fill:#2A2A2D}
+.wf-out{fill:#fff;stroke:#2A2A2D;stroke-width:1.3}
+.wf-line{stroke:#2A2A2D;stroke-width:1.6;fill:none;stroke-linecap:round}
+.wf-av{fill:#C9C9C4}
+.wf-cam{fill:#EFEFEB;stroke:#BDBDB8;stroke-width:1.2}
+.wf-speak{stroke:var(--ink);stroke-width:2.6}
+.wf-b{font-size:14px;font-weight:600;fill:var(--ink)}
+.wf-bw{font-size:13px;font-weight:600;fill:#fff}
+.wf-s{font-size:11.5px;fill:#3B3B3F}
+.wf-xs{font-family:var(--mono)!important;font-size:9.5px;fill:#5E5E63;letter-spacing:.03em}
+.wf-xw{font-family:var(--mono)!important;font-size:9.5px;fill:#fff}
+.wf-ph{font-size:12px;fill:#9A9A9E}
+.pins circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.pins text{font-family:var(--mono)!important;font-size:11px;font-weight:500;fill:#fff;text-anchor:middle}
+.wf-legend{margin:0;padding:0;list-style:none;counter-reset:pin;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.wf-legend{grid-template-columns:1fr}}
+.wf-legend li{counter-increment:pin;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:12px 14px}
+.wf-legend li::before{content:counter(pin);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+.wf-legend b{font-family:var(--display);font-size:15px;font-weight:600}
+.wf-legend span{font-size:13px;color:var(--ink-2)}
+.wf-legend i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--accent);margin-left:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;counter-reset:step}
+.flow li{list-style:none;min-width:0;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:14px 14px 16px;position:relative;counter-increment:step}
+.flow li::before{content:"Step " counter(step);display:block;font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.flow li b{display:block;font-family:var(--display);font-size:15.5px;font-weight:600}
+.flow li span{font-size:13px;color:var(--ink-2)}
+.flow{padding:0;margin:0}
+
+.shots{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--hair);background:#fff}
+.shot.phone{max-width:260px;justify-self:center}
+.shot.phone img{border-radius:28px;border:6px solid var(--ink)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.stats div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13.5px;color:var(--ink-2)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--ink)}
+.decision > div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.decision .eyebrow{display:block;margin-bottom:6px}
+.decision p{font-size:14.5px;color:var(--ink-2)}
+@media (max-width:760px){.decision{grid-template-columns:1fr}}
+
+/* ---------- UI CONCEPTS ---------- */
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:40px}
+.ui{all:unset;cursor:pointer;display:block;border-radius:16px;background:var(--card);border:1px solid var(--hair);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.ui:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.ui:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ui{--h:clamp(200px,18vw,260px)}.ui .ui-v{display:block;height:var(--h);overflow:hidden}.ui img{display:block;width:100%;height:auto}.ui:hover img{transform:translateY(calc(-100% + var(--h)))}
+.ui .cap{display:flex;justify-content:space-between;gap:12px;padding:12px 14px 14px;align-items:baseline}
+.ui b{font-family:var(--display);font-weight:600;font-size:16px}
+.ui span{font-size:12.5px;color:var(--mute);text-align:right}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(760px,94vw);max-height:90vh;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(17,17,18,.72)}
+.dlg-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--hair);z-index:1}
+.dlg-bar b{font-family:var(--display)}
+.dlg-bar button{font:inherit;font-size:14px;border:1px solid var(--ink);background:none;border-radius:99px;padding:5px 14px;cursor:pointer}
+dialog img{display:block;width:100%;height:auto}
+
+/* ---------- CONTACT ---------- */
+.contact{background:#050506;border-top:1px solid var(--line);color:#fff;padding-block:clamp(64px,10vw,130px) 40px;overflow:hidden}
+.contact h2{font-size:clamp(56px,11vw,170px);line-height:.85;letter-spacing:-.06em}
+.contact .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-top:48px;align-items:flex-end}
+.contact a.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:clamp(18px,2vw,24px);text-decoration:none;border:1.5px solid #fff;border-radius:99px;padding:12px 22px}
+.contact a.btn:hover{background:#fff;color:var(--ink)}
+.contact small{display:block;margin-top:64px;font-family:var(--mono);font-size:12px;color:#9A9A9F;letter-spacing:.04em}
+
+/* ---------- dark portfolio layer ---------- */
+.case.bubbo{--accent:#FF4F8B;--soft:#FFE3EE}.case.velvet{--accent:#C9A46A;--soft:#F3E4DE}.case.icons{--accent:#A35CF2;--soft:#EFE5FF}
+.cs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.cs-title{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;max-width:16ch}
+.cs-tags{display:flex;gap:clamp(14px,3vw,48px);flex-wrap:wrap;font-family:var(--display);font-size:15px;font-weight:500;padding-top:10px}
+.cs-tags b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.crp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
+.crp h4{font-size:19px;font-weight:600;margin-bottom:10px}.crp p{color:var(--ink-2);font-size:15.5px;line-height:1.6}
+@media (max-width:760px){.crp{grid-template-columns:1fr}}
+.bento{margin-top:clamp(28px,4vw,48px)}
+.bento img{display:block;width:100%;height:auto;border-radius:20px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.strip img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--hair)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.pair img{display:block;width:100%;height:auto;border-radius:16px}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}}
+details.deep{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.deep>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-family:var(--display);font-size:clamp(18px,2vw,24px);font-weight:500}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"+";font-size:30px;font-weight:300;color:var(--accent);transition:transform .25s}
+details.deep[open]>summary::after{transform:rotate(45deg)}
+
+details.deep .block:first-of-type{margin-top:12px}
+details.deep{padding-bottom:0}details.deep[open]{padding-bottom:48px}
+/* approach grid */
+.approach h2{font-size:clamp(32px,4.4vw,60px);font-weight:500;line-height:1.05;letter-spacing:-.03em;max-width:20ch}
+.ap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,64px)}
+.ap-grid div{padding:28px 28px 32px 0;border-top:1px solid var(--line)}
+.ap-grid .n{font-family:var(--display);font-size:13px;color:var(--mute)}
+.ap-grid h3{font-size:20px;font-weight:600;margin:14px 0 10px}.ap-grid h3 i{font-style:normal;color:var(--mute);margin:0 6px}
+.ap-grid p{color:var(--ink-2);font-size:15px}
+@media (max-width:860px){.ap-grid{grid-template-columns:1fr}}
+/* selected work table */
+.work-t{margin-top:40px;border-top:1px solid var(--ink)}
+.work-t a{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 70px;gap:16px;align-items:center;padding:18px 12px;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--display);text-transform:uppercase;font-size:clamp(15px,1.6vw,20px);font-weight:500;transition:background .2s,color .2s}
+.work-t a:hover{background:var(--ink);color:#0A0A0B}
+.work-t .no,.work-t .y{font-family:var(--mono);font-size:12px;color:var(--mute)}.work-t a:hover .no,.work-t a:hover .y{color:#0A0A0B}
+.work-t .r{font-size:13px;color:var(--ink-2)}.work-t a:hover .r{color:#0A0A0B}
+@media (max-width:760px){.work-t a{grid-template-columns:40px minmax(0,1fr) 54px}.work-t .r,.work-t .k2{display:none}}
+/* ticker band */
+.band-x{overflow:hidden;padding-block:56px}
+.band-x .row{display:flex;gap:24px;white-space:nowrap;font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:15px;background:#E9E9E6;color:#111112;padding:12px 0;width:max-content}
+.band-x .row span{display:inline-flex;align-items:center;gap:24px}.band-x .row span::after{content:"■■";letter-spacing:2px;font-size:10px}
+.band-x .r1{transform:rotate(-3deg) translateX(-4%)}.band-x .r2{transform:rotate(2deg) translateX(-12%);margin-top:-6px;background:#D2D2CE}
+@media (prefers-reduced-motion:no-preference){.band-x .r1{animation:tick 40s linear infinite}.band-x .r2{animation:tick 50s linear infinite reverse}}
+@keyframes tick{from{translate:0 0}to{translate:-50% 0}}
+/* process */
+.proc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.proc ol{list-style:none;margin:0;padding:0}
+.proc li{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:26px 16px 26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.proc li .n{font-family:var(--display);font-size:12px;color:var(--mute)}.proc li b{font-family:var(--display);font-size:clamp(24px,2.8vw,36px);font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
+.proc li span{color:var(--ink-2);font-size:14.5px}
+.proc .ph{background:#DEDEDC;min-height:420px;position:relative;overflow:hidden}
+.proc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;filter:grayscale(1);mix-blend-mode:multiply}
+@media (max-width:860px){.proc{grid-template-columns:1fr}.proc li{grid-template-columns:44px minmax(0,1fr)}.proc li span{grid-column:2}}
+.contact .giant{font-family:var(--display);font-weight:600;text-transform:lowercase;font-size:clamp(70px,17vw,260px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px #3A3A40;margin-top:72px;white-space:nowrap}
+
+/* ---------- chapters & tracks ---------- */
+.chapter{position:relative;overflow:hidden;padding-block:clamp(90px,13vw,180px) clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+.chapter.design{background:#EDEDEA;color:#0A0A0B;--ink:#0A0A0B;--ink-2:#3A3A3F;--mute:#6E6E74;--line:#CFCFCA}
+.ch-no{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ch-title{display:flex;flex-direction:column;font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(64px,13vw,200px);line-height:.86;letter-spacing:-.055em;margin-top:18px}
+.ch-title span:last-child{padding-left:clamp(40px,12vw,220px);-webkit-text-stroke:2px var(--ink);color:transparent}
+.ch-lead{max-width:52ch;margin-top:36px;font-size:18px;color:var(--ink-2)}
+.ch-drift{white-space:nowrap;font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,90px);font-weight:500;letter-spacing:-.03em;color:var(--line);margin-top:70px}
+.switch{position:fixed;z-index:50;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);display:flex;padding:4px;border-radius:99px;background:rgba(16,16,18,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.switch.hide{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+.switch .ind{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:99px;background:#F2F2EF;transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}
+.switch a{position:relative;z-index:1;padding:8px 16px;border-radius:99px;text-decoration:none;font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:-.005em;color:rgba(255,255,255,.62);white-space:nowrap;transition:color .35s}
+.switch a:hover{color:#fff}.switch a.on{color:#0A0A0B}
+@media (max-width:420px){.switch a{padding:8px 12px;font-size:12.5px}}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.track{position:relative;display:grid;grid-template-rows:auto 1fr auto auto;gap:14px;min-height:300px;padding:28px;border-radius:24px;text-decoration:none;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.track.ba{background:#F2F2EF;color:#0A0A0B}.track.ds{background:#1C1C20;color:#F2F2EF;border:1px solid var(--line)}
+.track:hover{transform:translateY(-6px)}
+.t-no{font-family:var(--mono);font-size:13px;opacity:.6}
+.t-name{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(40px,5.6vw,76px);line-height:.88;letter-spacing:-.05em;align-self:end}
+.t-desc{font-size:15px;opacity:.75;max-width:34ch}.t-go{font-family:var(--display);font-weight:500;font-size:15px}
+.track::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:currentColor;opacity:.06;transition:transform .6s}
+.track:hover::after{transform:scale(1.6)}
+.work-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);margin-top:48px}
+.work-cols .work-t{margin-top:0}.work-cols .eyebrow{margin:0;padding:14px 0;line-height:1;border-bottom:1px solid var(--ink)}
+.work-cols .work-t a{grid-template-columns:48px minmax(0,1fr) 56px}
+@media (max-width:760px){.tracks,.work-cols{grid-template-columns:1fr}.track{min-height:230px}}
+.ds-lead{max-width:60ch;margin-top:22px;font-size:17px;color:var(--ink-2)}
+.real{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}
+.real img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--hair)}
+.real-phone img{object-fit:contain;background:#141416}
+.strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}.strip.three img{aspect-ratio:16/9;object-position:center}
+.cap{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:760px){.real{grid-template-columns:1fr}.real-phone{max-width:220px;justify-self:center}.strip.three{grid-template-columns:1fr}}
+/* ---------- horizontal step scroller ---------- */
+.hs-wrap{margin-top:8px}
+.hs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.hs-count{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.hs-nav{display:flex;gap:8px}
+.hs-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.hs-nav button:hover{background:var(--ink);color:#0A0A0B;transform:scale(1.06)}
+.hs-nav button:disabled{opacity:.3;pointer-events:none}
+.hs{display:flex;align-items:flex-start;gap:clamp(28px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.hs:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hs>.block,.hs>figure{flex:0 0 min(1100px,90%);scroll-snap-align:start;margin:0!important;background:none;border:0;border-left:1px solid var(--line);padding:0 0 0 clamp(20px,3vw,40px);display:block}
+.hs>*:first-child{border-left:0;padding-left:0}
+.hs .diagram{overflow:visible}.hs .diagram svg{min-width:0}
+.hs .tbl{overflow-x:visible}.hs table{min-width:0}
+.hs>.block-h>.label{position:static;margin-bottom:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.hs>.block-h>.label p:not(.eyebrow){flex-basis:100%;max-width:70ch}
+.hs>.shot img{border-radius:14px}
+@media (max-width:760px){.hs>.block,.hs>figure{flex-basis:88%}}
+/* ---------- motion ---------- */
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes nameIn{from{transform:translate(-50%,-30%);opacity:0;letter-spacing:-.02em}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes portraitIn{from{transform:scale(1.12) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes frameIn{from{transform:translateY(30px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-35%)}}
+@media (prefers-reduced-motion:no-preference){
+  .frame{animation:frameIn 1s cubic-bezier(.2,.8,.2,1) both}
+  .portrait{animation:portraitIn 1.4s .25s cubic-bezier(.2,.8,.2,1) both}
+  .bigname{animation:nameIn 1.2s .45s cubic-bezier(.2,.8,.2,1) both}
+  .roles,.frame nav,.social{animation:rise .9s .9s cubic-bezier(.2,.8,.2,1) both}
+  .ch-drift{animation:drift 40s linear infinite alternate}
+  .bento img,.pair img,.real img,.strip img,.ui img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .bento:hover img,.real figure:hover img{transform:scale(1.015)}
+  .pair img:hover,.strip img:hover{transform:translateY(-6px)}
+  @supports (animation-timeline:view()){
+    .crp>div,.ap-grid>div,.work-t a,.proc li,.cr-list li,.wf-legend li,.ds-lead,.cs-head,.ch-lead,.tracks .track{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .ch-title span{animation:chIn linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .ch-title span:last-child{animation-name:chIn2}
+    .bento,.pair,.real,.strip,.grid-ui .ui{animation:zoomIn linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    .case-head h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@keyframes chIn{from{transform:translateX(-12%);opacity:.1}to{transform:none;opacity:1}}
+@keyframes chIn2{from{transform:translateX(14%);opacity:.1}to{transform:none;opacity:1}}
+@keyframes zoomIn{from{transform:translateY(60px) scale(.96);opacity:.2;clip-path:inset(8% 4% 0 4% round 24px)}to{transform:none;opacity:1;clip-path:inset(0 0 0 0 round 0)}}
+
+/* ---------- varied design layouts ---------- */
+.bg8{position:relative;aspect-ratio:1552/1152;margin-top:clamp(20px,3vw,40px)}
+.bg8 figure{position:absolute;margin:0;overflow:hidden;border-radius:clamp(10px,1.8vw,26px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bg8 img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bg8 figure:hover{transform:translateY(-6px);z-index:2}.bg8 figure:hover img{transform:scale(1.05)}
+@media (max-width:700px){.bg8{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.bg8 figure{position:static;width:auto!important;height:auto!important;aspect-ratio:var(--ar)}.bg8 figure:nth-child(3),.bg8 figure:nth-child(4),.bg8 figure:nth-child(5),.bg8 figure:nth-child(8){grid-column:span 2}}
+.bg8 .bg-full{position:absolute;margin:0;padding:clamp(14px,1.6vw,22px);border:0;overflow:hidden;border-radius:clamp(10px,1.8vw,26px);background:#111;color:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bg8 .bg-full img{position:absolute;inset:0;object-position:50% 0;opacity:.45;filter:saturate(.8)}
+.bg8 .bg-full::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.1))}
+.bf-t,.bf-n,.bg-full i{position:relative;z-index:1}
+.bf-t{font:500 clamp(16px,1.7vw,24px)/1.1 var(--display)}.bf-n{font:500 12px/1 var(--mono);color:rgba(255,255,255,.7)}
+.bg-full i{position:absolute;top:clamp(12px,1.4vw,18px);right:clamp(12px,1.4vw,18px);font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.bg8 .bg-full:hover{transform:translateY(-6px);z-index:2}.bg8 .bg-full:hover img{opacity:.6;transform:scale(1.05)}.bg-full:hover i{transform:rotate(45deg)}
+.bg-full:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:700px){.bg8 .bg-full{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:var(--ar);grid-column:span 2}}
+.cr-h{font-size:clamp(32px,4.4vw,60px);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+.cr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
+.cr-list{list-style:none;margin:16px 0 0;padding:0}
+.cr-list li{display:grid;grid-template-columns:110px 1fr;column-gap:20px;row-gap:4px;padding:18px 0;border-top:1px solid var(--line)}
+.cr-list .yr{grid-row:span 2;font:500 13px/1.5 var(--mono);color:var(--mute)}
+.cr-list b{font:600 17px/1.3 var(--display)}.cr-list li>span:last-child{color:var(--ink-2);font-size:15px}
+@media (max-width:860px){.cr-grid{grid-template-columns:1fr}.cr-list li{grid-template-columns:84px 1fr}}
+.bento-ui{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,220px);gap:clamp(10px,1.2vw,16px);margin-top:clamp(24px,3vw,40px)}
+.bu{all:unset;position:relative;cursor:pointer;overflow:hidden;border-radius:clamp(10px,1.6vw,22px);background:var(--card)}
+.bu-v{position:absolute;inset:0;overflow:hidden}
+.bu img{position:absolute;left:0;top:0;width:100%;height:auto;transform:none;transition:top 5s cubic-bezier(.45,0,.55,1),transform 5s cubic-bezier(.45,0,.55,1)}
+.bu:hover img,.bu:focus-visible img{top:100%;transform:translateY(-100%)}
+.bu::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);pointer-events:none}
+.bu-cap{position:absolute;left:clamp(12px,1.4vw,20px);right:60px;bottom:clamp(12px,1.4vw,18px);z-index:1;color:#fff;display:flex;flex-direction:column;gap:3px}
+.bu-cap b{font:600 clamp(15px,1.5vw,20px)/1.1 var(--display)}.bu-cap span{font:500 12px/1.2 var(--mono);color:rgba(255,255,255,.72)}
+.bu i{position:absolute;right:clamp(12px,1.4vw,18px);bottom:clamp(12px,1.4vw,18px);z-index:1;font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;transition:transform .4s}
+.bu:hover i{transform:rotate(45deg)}.bu:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.t-a{grid-column:span 2;grid-row:span 2}.t-b,.t-c,.t-d,.t-e{grid-row:span 2}.t-f{grid-column:span 2}
+@media (max-width:760px){.bento-ui{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.t-f{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.bu img{transition:none}}
+.case>.wrap{container-type:inline-size}
+.bx{--g:clamp(8px,1.1vw,14px);--col:calc((100cqi - 11 * var(--g)) / 12);--r:calc(((7 * var(--col) + 6 * var(--g)) / 1.5 - 3 * var(--g)) / 4);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(9,var(--r));gap:var(--g);margin-top:clamp(20px,3vw,40px)}
+.bx>*{position:relative;margin:0;overflow:hidden;border-radius:clamp(10px,1.6vw,22px);background:var(--card);min-width:0}
+.bx figure img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bx figure:hover img{transform:scale(1.04)}
+.bx [data-t=a]{grid-area:1/1/5/8}.bx [data-t=b]{grid-area:1/8/3/13}.bx [data-t=c]{grid-area:3/8/5/13}.bx [data-t=d]{grid-area:5/1/10/5}.bx [data-t=e]{grid-area:5/5/7/13}.bx [data-t=f]{grid-area:7/5/10/9}.bx [data-t=g]{grid-area:7/9/10/13}
+.bx.flip [data-t=a]{grid-area:1/6/5/13}.bx.flip [data-t=b]{grid-area:1/1/3/6}.bx.flip [data-t=c]{grid-area:3/1/5/6}.bx.flip [data-t=d]{grid-area:5/9/10/13}.bx.flip [data-t=e]{grid-area:5/1/7/9}.bx.flip [data-t=f]{grid-area:7/1/10/5}.bx.flip [data-t=g]{grid-area:7/5/10/9}
+.bx figure.fit{background:var(--bg)}.bx figure.fit img{object-fit:contain}
+.bx-cta{border:0;padding:clamp(14px,1.6vw,22px);background:#111;color:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.bx-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:.42;transition:opacity .4s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.bx-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.1))}
+.bx-cta .bf-t,.bx-cta .bf-n{position:relative;z-index:1}
+.bx-cta i{position:absolute;z-index:1;top:clamp(12px,1.4vw,18px);right:clamp(12px,1.4vw,18px);font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;transition:transform .4s}
+.bx-cta:hover img{opacity:.6;transform:scale(1.04)}.bx-cta:hover i{transform:rotate(45deg)}
+.bx-scroll{border:0;padding:0;cursor:pointer;background:#fff}
+.bx-scroll>span{position:absolute;inset:0;overflow:hidden}
+.bx-scroll img{position:absolute;left:0;top:0;width:100%;height:auto;transition:top 6s cubic-bezier(.45,0,.55,1),transform 6s cubic-bezier(.45,0,.55,1)}
+.bx-scroll:hover img,.bx-scroll:focus-visible img{top:100%;transform:translateY(-100%)}
+.bx-scroll em{position:absolute;left:12px;bottom:12px;z-index:1;font:500 11px/1 var(--mono);font-style:normal;padding:7px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;transition:opacity .3s}.bx-scroll:hover em{opacity:0}
+.bx-cta:focus-visible,.bx-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bx-pal{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.6vw,22px);background:#F4F3EF;color:#111}
+.bx-pal p{margin:0;display:flex;flex-direction:column;gap:4px}.bx-pal b{font:600 clamp(16px,1.6vw,22px)/1.1 var(--display)}.bx-pal p span{font:500 12px/1.2 var(--mono);color:#6b6b6b}
+.bx-pal ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;height:58%}
+.bx-pal li{flex:1;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:flex;align-items:flex-end;padding:6px}
+.bx-pal li span{font:500 9px/1 var(--mono);writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;mix-blend-mode:difference}
+@media (max-width:760px){.bx{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+ .bx>*,.bx.flip>*{grid-area:auto!important;aspect-ratio:1/1}
+ .bx [data-t=a],.bx [data-t=e],.bx [data-t=b]{grid-column:span 2!important;aspect-ratio:3/2}.bx [data-t=e]{aspect-ratio:3/1}.bx [data-t=d]{aspect-ratio:3/4}}
+.work-cols{grid-template-columns:1fr!important;gap:clamp(36px,5vw,64px)!important}
+.work-cols .work-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,4vw,56px)}
+.work-cols .work-t .eyebrow{grid-column:1/-1}
+.work-cols .work-t a{grid-template-columns:44px minmax(0,1fr) auto 48px!important}
+.work-t .k{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.work-t a:hover .k{color:#0A0A0B}
+.work-t a.nolink{cursor:default}.work-t a.nolink:hover{background:none;color:inherit}.work-t a.nolink:hover .no,.work-t a.nolink:hover .y,.work-t a.nolink:hover .k{color:var(--mute)}
+@media (max-width:1000px){.work-cols .work-t{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.work-cols .work-t{grid-template-columns:1fr}.work-t .k{display:none}.work-cols .work-t a{grid-template-columns:40px minmax(0,1fr) 48px!important}}
+.astats{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.astats li{background:var(--paper,var(--bg));padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.astats b{font:600 clamp(26px,3vw,38px)/1 var(--display);letter-spacing:-.03em}.astats span{font-size:13.5px;color:var(--ink-2)}
+.exp{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0}
+.exp li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.exp span{font:500 12px/1.4 var(--mono);color:var(--mute)}.exp b{font:600 16px/1.3 var(--display)}.exp em{font-style:normal;font-size:14px;color:var(--ink-2)}
+@media (max-width:560px){.exp li{grid-template-columns:1fr}}
+.hs>.block-h>.label h3{font-size:clamp(28px,3vw,44px);line-height:1;letter-spacing:-.035em}
+.hs-wrap.pinned .hs>.block-h>.fit{grid-template-columns:minmax(220px,320px) minmax(0,1fr)!important}
+.hs-wrap.pinned .hs .fit>.label h3{font-size:clamp(34px,3.8vw,60px)!important;line-height:.95!important;letter-spacing:-.04em;margin-top:12px!important}
+.hs-wrap.pinned .hs .fit>.label p:not(.eyebrow){font-size:15px!important;max-width:30ch}
+.hs .label::after{content:"";display:block;width:clamp(80px,8vw,128px);aspect-ratio:1;margin-top:clamp(18px,3vh,36px);background:var(--doodle) no-repeat left center/contain}
+.hs>*:nth-child(4n+1){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 100c-3-24 3-42 13-50l-4-22 14 12c6-2 14-2 20 0l14-12-4 22c10 8 16 26 13 50z'/%3E%3Ccircle cx='54' cy='58' r='3'/%3E%3Ccircle cx='74' cy='58' r='3'/%3E%3Cpath d='M61 66l3 3 3-3M46 68H30M46 73l-14 5M82 68h16M82 73l14 5M102 96c14-2 14-22 2-24'/%3E%3C/svg%3E")}.hs>*:nth-child(4n+2){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 22l6 18 18 6-18 6-6 18-6-18-18-6 18-6zM84 60l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM30 88l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/svg%3E")}.hs>*:nth-child(4n+3){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 100c-6-26-4-52 6-64l-3-14 13 8c6-2 14-2 20 0l13-8-3 14c10 12 12 38 6 64z'/%3E%3Ccircle cx='50' cy='52' r='10'/%3E%3Ccircle cx='70' cy='52' r='10'/%3E%3Ccircle cx='51' cy='53' r='3'/%3E%3Ccircle cx='69' cy='53' r='3'/%3E%3Cpath d='M57 63l3 6 3-6M46 78q6 6 12 0M62 78q6 6 12 0M52 88q8 6 16 0M50 100v5M70 100v5'/%3E%3C/svg%3E")}.hs>*:nth-child(4n+4){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 58l92-36-22 72-20-24zM64 70l42-48M64 70l-6 22 12-14'/%3E%3Cpath d='M12 92c10-6 20-4 26 2s16 6 22 0' stroke-dasharray='3 7'/%3E%3C/svg%3E")}
+.bx-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 120% at 30% 20%,#3b2147,#141417 70%)}
+.bx-logo img{width:auto;height:62%;filter:drop-shadow(0 18px 30px rgba(234,128,252,.35));transition:transform .6s cubic-bezier(.2,.8,.2,1)}.bx-logo:hover img{transform:rotate(-6deg) scale(1.04)}
+.bx-logo span{font:500 11px/1 var(--mono);color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em}
+.toc{position:fixed;left:clamp(14px,1.6vw,28px);top:50%;transform:translateY(-50%);z-index:45;color:#fff;mix-blend-mode:difference;font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;transition:opacity .35s}
+.toc.hide{opacity:0;pointer-events:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:4px 0;color:inherit;text-decoration:none;opacity:.42;text-transform:uppercase;transition:opacity .25s}
+.toc a::before{content:"";flex:none;width:10px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.toc a:hover,.toc a.on{opacity:1}.toc a.on::before{width:22px}
+.toc .grp>ol{max-height:0;overflow:hidden;padding-left:12px;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+.toc .grp.open>ol{max-height:420px}
+.toc .grp ol a{text-transform:none;letter-spacing:0;font-size:11px}
+@media (max-width:1560px){.toc a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}.toc:hover a span,.toc a.on span{opacity:1;transform:none}}
+@media (max-width:1100px){.toc{display:none}}
+.fit>.body{display:flex;flex-direction:column;gap:clamp(14px,2vh,24px);min-width:0}.fit>.body>*{margin-top:0!important}
+.journey{display:grid;grid-template-columns:minmax(200px,.72fr) minmax(0,1.6fr);gap:clamp(20px,3vw,44px);align-items:center}
+.jsteps{list-style:none;margin:0;padding:0}
+.jsteps li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;padding:9px 0;border-top:1px solid var(--line)}.jsteps li:last-child{border-bottom:1px solid var(--line)}
+.jsteps i{grid-row:span 2;font:500 11px/1.7 var(--mono);font-style:normal;color:var(--accent)}
+.jsteps b{font:600 15px/1.25 var(--display)}.jsteps span{font-size:12.5px;color:var(--mute)}
+.journey .shot{margin:0}.journey .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.journey figcaption{margin-top:10px;font-size:12.5px;color:var(--mute)}
+@media (max-width:760px){.journey{grid-template-columns:1fr}}
+.hs .shot img{object-fit:contain!important}.hs .cols2{align-items:start}
+@media (max-width:860px){.astats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about-r .exp{margin-top:clamp(28px,3vw,40px)}
+/* in-card horizontal steps (no page pinning) */
+.hs-wrap.pinned{height:auto!important}
+.hs-wrap.pinned .hs-stage{position:relative!important;top:auto;height:auto!important;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px clamp(20px,2.4vw,32px) 22px}
+.hs-wrap.pinned .hs{overflow-x:auto!important;overflow-y:hidden!important;transform:none!important;scroll-snap-type:x proximity!important;scrollbar-width:none;gap:0;overscroll-behavior-x:contain}
+.hs-wrap.pinned .hs::-webkit-scrollbar{display:none}
+.hs-wrap.pinned .hs>.block,.hs-wrap.pinned .hs>figure{flex:0 0 100%!important;scroll-snap-align:start;padding-inline:4px clamp(24px,3vw,40px)!important;border-left:0!important}
+.ba-logo{display:block;width:64px;height:64px;object-fit:contain;border-radius:16px;margin:14px 0 4px}
+.ba-hero{margin:clamp(28px,4vw,48px) auto 0;border-radius:24px;overflow:hidden;aspect-ratio:3/2;width:min(100%,calc(78vh * 1.5))}
+.ba-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.bleed{position:relative;width:100%;margin:clamp(24px,3vw,40px) 0 0;aspect-ratio:16/9;overflow:hidden;border-radius:20px}
+.bleed img{width:100%;height:100%;object-fit:cover;display:block}
+.bleed:has(.bleed-t)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%);pointer-events:none}
+.bleed-t{z-index:1}
+.bleed-t{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(20px,4vw,56px);color:#fff;font-family:var(--display);font-size:clamp(18px,2vw,24px);max-width:30ch;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.bleed-t span{display:block;font-weight:600;text-transform:uppercase;font-size:clamp(44px,8vw,120px);line-height:.85;letter-spacing:-.05em;margin-bottom:10px}
+.split{display:grid;gap:12px;margin-top:12px}.split.even{grid-template-columns:1fr 1fr}.split.wide-narrow{grid-template-columns:3fr 1fr}.split.tall{grid-template-columns:1fr 1.25fr;margin-top:clamp(20px,3vw,40px)}
+.split figure{margin:0;overflow:hidden;border-radius:18px}.split img{display:block;width:100%;height:100%;object-fit:cover}
+.split.wide-narrow figure:last-child{background:#141416}.split.wide-narrow figure:last-child img{object-fit:contain}
+.split .stack{display:grid;gap:12px;height:100%}.split .stack img{border-radius:18px;height:auto}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.trio img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.full{margin:12px 0 0}.full img{display:block;width:100%;height:auto;border-radius:20px}
+@media (max-width:760px){.split.even,.split.wide-narrow,.split.tall,.trio{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+ .bg8 figure{animation:tileIn linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+ .bg8 figure:nth-child(2n){animation-range:entry 10% entry 70%}
+ .bleed img{animation:parallax linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ .split figure,.trio img,.full{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}}
+@keyframes tileIn{from{transform:translateY(50px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes parallax{from{transform:scale(1.15) translateY(-4%)}to{transform:scale(1.15) translateY(4%)}}
+/* ---------- pinned horizontal steps ---------- */
+.hs{align-items:stretch}
+.hs-wrap.pinned{position:relative}
+.hs-wrap.pinned .hs-stage{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hs-wrap.pinned .hs{overflow:visible;scroll-snap-type:none;padding-bottom:0;transform:translate3d(var(--tx,0),0,0);will-change:transform}
+.hs-wrap.pinned .hs>.block,.hs-wrap.pinned .hs>figure{flex-basis:min(1000px,74vw);height:calc(100dvh - 190px);overflow:hidden}
+.hs>*>.fit{transform-origin:0 0;width:100%}
+.hs-wrap.pinned .hs>*{display:flex;flex-direction:column;justify-content:center}
+.hs-progress{height:2px;background:var(--line);margin-top:18px;border-radius:2px;overflow:hidden}.hs-progress i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* ---------- full case study CTA ---------- */
+details.deep{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.deep>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,3vw,36px) 0;color:var(--ink)}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{display:none}
+.cta-t{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.6vw,64px);line-height:1;letter-spacing:-.04em;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .3s}
+details.deep>summary:hover .cta-t{transform:translateX(12px);color:var(--accent)}
+.cta-btn{flex:none;width:clamp(56px,6vw,76px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .35s,color .35s,border-color .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+details.deep>summary:hover .cta-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+details.deep[open]>summary .cta-btn{transform:rotate(90deg)}
+details.deep>summary .when-open{display:none}details.deep[open]>summary .when-open{display:inline}details.deep[open]>summary .when-closed{display:none}
+details.deep>summary:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
+details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
+
+/* ---------- dense slides laid out sideways ---------- */
+.hs-wrap.pinned .hs-stage{padding-bottom:24px}
+.hs .wf{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);align-items:start;gap:18px}
+.hs .wf-row{grid-template-columns:1fr;gap:12px}
+.hs .wf-mob{padding:10px;max-width:none}.hs .wf-mob svg{max-width:150px}
+.hs .wf-legend{grid-template-columns:1fr;gap:6px}
+.hs .wf-legend li{padding:7px 10px;grid-template-columns:20px minmax(0,1fr)}
+.hs .wf-legend li::before{width:18px;height:18px;font-size:10px}
+.hs .wf-legend b{font-size:13px}.hs .wf-legend span{font-size:11.5px;line-height:1.35}
+.hs .shots{grid-template-columns:minmax(0,1.7fr) minmax(0,.55fr)}
+.hs .shots+.cols2 .shot img{max-height:26vh;width:auto;max-width:100%;object-fit:contain}
+.hs .shot.phone img{max-height:52vh;width:auto;margin-inline:auto}
+.hs .block-h>div:not(.label)>.cols3{margin-top:18px!important}
+.hs .quote{font-size:clamp(22px,2.4vw,30px)}
+
+/* ---------- compact pinned slides: label left, content right, height = tallest slide ---------- */
+.hs-wrap.pinned .hs{align-items:stretch}
+.hs-wrap.pinned .hs>.block,.hs-wrap.pinned .hs>figure{height:var(--sh,auto)!important;flex-basis:min(1080px,80vw)}
+.hs-wrap.pinned .hs>.block-h>.fit{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:clamp(20px,2.6vw,40px);align-items:center}
+.hs-wrap.pinned .hs .fit>.label{position:static;margin:0;display:block}
+.hs-wrap.pinned .hs .fit>*:not(.label){width:100%;min-width:0}
+.hs-wrap.pinned .hs .fit>.label h3{margin-top:8px;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.hs-wrap.pinned .hs .fit>.label p:not(.eyebrow){margin-top:10px;font-size:14px;color:var(--mute)}
+.hs-wrap.pinned .hs-stage{justify-content:center;gap:0}
+
+.iconset{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.iconset li{display:flex;flex-direction:column;align-items:center;gap:14px}
+.iconset .ic{width:100%;aspect-ratio:1;border-radius:clamp(14px,1.6vw,22px);background:var(--card);border:1px solid var(--hair);display:grid;place-items:center;color:var(--ink);transition:background .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.iconset svg{width:44%;height:44%;overflow:visible}
+.iconset .dot{fill:var(--accent);opacity:.9;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.iconset li:hover .ic{transform:translateY(-6px);background:#202024}.iconset li:hover .dot{transform:scale(1.35)}
+.iconset .nm{font-family:var(--display);font-size:13px;font-weight:500;color:var(--ink-2);text-align:center}
+@media (max-width:900px){.iconset{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- view full screens ---------- */
+.viewfull{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(20px,2.6vw,32px);padding:14px 16px 14px 22px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1 var(--display);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.viewfull b{font:500 12px/1 var(--mono);padding:5px 8px;border-radius:99px;background:var(--card);color:var(--ink-2)}
+.viewfull i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.viewfull:hover{background:var(--ink);color:#0A0A0B;border-color:var(--ink)}.viewfull:hover i{transform:rotate(45deg)}
+#viewer{width:min(1320px,96vw);max-width:none;height:94vh;max-height:none;padding:0;border:0;border-radius:20px;background:#0E0E10;color:#F2F2EF;overflow:hidden}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+.vw-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid #26262A}
+.vw-bar b{font:600 18px/1 var(--display);margin-right:12px}.vw-bar span{font:12px var(--mono);color:#8A8A90;text-transform:uppercase;letter-spacing:.06em}
+#vw-x{font:500 14px var(--display);border:1px solid #2E2E33;background:none;color:#F2F2EF;border-radius:99px;padding:8px 16px;cursor:pointer}#vw-x:hover{background:#F2F2EF;color:#0A0A0B}
+.vw-body{flex:1;overflow-y:auto;padding:clamp(16px,3vw,40px);display:grid;gap:clamp(28px,4vw,56px);overscroll-behavior:contain}
+.vw-body figure{margin:0;max-width:1200px;width:100%;justify-self:center}
+.vw-body figcaption{display:flex;gap:12px;align-items:baseline;font:500 16px var(--display);margin-bottom:12px}.vw-body figcaption span{font:12px var(--mono);color:#8A8A90}
+.vw-body img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #26262A}
+
+/* ---------- full pages inline: browser frames that scroll on hover ---------- */
+.pages{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(24px,3vw,40px);padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.page{all:unset;cursor:zoom-in;flex:0 0 clamp(280px,31%,420px);scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#18181B;border:1px solid var(--hair);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.page:hover{transform:translateY(-6px);border-color:var(--accent)}
+.page:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pg-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #26262A}
+.pg-bar i{width:9px;height:9px;border-radius:50%;background:#3A3A40}
+.pg-bar em{font-style:normal;font:500 12px var(--display);color:#B4B4BA;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-view{display:block;height:clamp(240px,26vw,360px);overflow:hidden;background:#0E0E10}
+.pg-view img{display:block;width:100%;height:auto;transition:transform 5s cubic-bezier(.45,0,.55,1)}
+.page:hover .pg-view img,.page:focus-visible .pg-view img{transform:translateY(calc(-100% + clamp(240px,26vw,360px)))}
+/* concept cards: same hover scroll */
+.ui img{transition:transform 4s cubic-bezier(.45,0,.55,1)!important}
+@media (prefers-reduced-motion:reduce){.pg-view img,.ui img{transition:none!important}}
+
+.site{all:unset;cursor:zoom-in;display:block;margin-top:clamp(24px,3vw,40px);border-radius:16px;overflow:hidden;background:#18181B;border:1px solid var(--hair);transition:border-color .3s}
+.site:hover{border-color:var(--accent)}.site:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.site .pg-bar b{margin-left:auto;font:500 12px var(--display);color:var(--ink);padding:5px 12px;border-radius:99px;border:1px solid #2E2E33;transition:background .3s,color .3s}
+.site:hover .pg-bar b{background:var(--accent);border-color:var(--accent);color:#fff}
+.site-view{display:block;height:clamp(340px,44vw,620px);overflow:hidden;background:#fff}
+.site-view img{display:block;width:100%;height:auto;transition:transform 9s cubic-bezier(.45,0,.55,1)}
+.site:hover .site-view img,.site:focus-visible .site-view img{transform:translateY(calc(-100% + clamp(340px,44vw,620px)))}
+@media (prefers-reduced-motion:reduce){.site-view img{transition:none}}
+</style>
+
+<!-- ================= HERO ================= -->
+<nav class="toc hide" aria-label="On this page"><ol><li><a href="#creds"><span>Education</span></a></li><li><a href="#about"><span>About</span></a></li><li><a href="#work"><span>Projects</span></a></li><li><a href="#ba"><span>Business Analysis</span></a></li><li><a href="#design"><span>Product Design</span></a></li><li><a href="#process"><span>Process</span></a></li><li><a href="#contact"><span>Contact</span></a></li></ol></nav>
+<header class="hero" id="top">
+  <div class="frame">
+    <nav aria-label="Primary">
+      <a href="#top">© Son Hoang — Analysis &amp; Product</a>
+      <a class="n-about" href="#about">About</a>
+      <a href="#work">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="portrait"><img src="img/portrait.jpg" alt="Portrait of Son Hoang" width="720" height="1044"></div>
+    <div class="social">
+      <a href="https://github.com/OhMySaint" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://drownie.duckdns.org" target="_blank" rel="noopener" aria-label="Drownie live app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10 9 5 2.5-5 2.5z" fill="currentColor"/><path d="M8 21h8"/></svg></a>
+      <a href="https://deutsch.35.240.128.37.sslip.io" target="_blank" rel="noopener" aria-label="Sprich! live app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></a>
+    </div>
+    <p class="roles">Business Analyst<br>Product Designer</p>
+  </div>
+  <h1 class="bigname">Son Hoang</h1>
+  <div class="hero-note"><span>Portfolio — 2026</span><span>Requirements · Systems · Interfaces</span><span>Selected work ↓</span></div>
+</header>
+
+<!-- ================= EDUCATION ================= -->
+<section class="band" id="creds">
+  <div class="wrap">
+    <h2 class="cr-h">Education &amp; certifications</h2>
+    <div class="cr-grid">
+      <div>
+        <p class="eyebrow">Education</p>
+        <ul class="cr-list">
+          <li><span class="yr">2026 – now</span><b>Leipzig University, Germany</b><span>MBA, Small Enterprise Promotion and Training (SEPT)</span></li>
+          <li><span class="yr">2021 – 2025</span><b>Hanoi University of Science and Technology</b><span>BSc, Business Analytics</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Certifications</p>
+        <ul class="cr-list">
+          <li><span class="yr">2026</span><b>Backbase Training for Business Analysts</b><span>Backbase</span></li>
+          <li><span class="yr">2025</span><b>Vault Fundamentals</b><span>Thought Machine</span></li>
+          <li><span class="yr">2024</span><b>Certified Business Analysis Professional (CBAP®)</b><span>Starweaver</span></li>
+          <li><span class="yr">2024</span><b>Scrum Master Certification</b><span>LearnQuest</span></li>
+          <li><span class="yr">2023</span><b>Google UX Design Professional Certificate</b><span>Google</span></li>
+          <li><span class="yr">2023</span><b>Google Data Analytics Professional Certificate</b><span>Google</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="band paper" id="about">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 style="margin-top:12px">A business analyst who designs: from RFP and requirements to the screens people actually use.</h2>
+        <p class="lead">I work across Web3, Generative AI, fintech and enterprise transformation. At SmartOSC I lead presale and solution consulting for clients in Korea, the Middle East, the Philippines and Southeast Asia, and write the BRDs, SRSs and user flows behind Web3 wallets, launchpads and loyalty platforms. At Growfund I shape the product vision and design investment products. Before that I was a UI/UX designer at Cen Group, running user interviews and designing learning and real-estate apps.</p>
+      </div>
+      <div class="about-r">
+      <dl class="skills" style="margin:0">
+        <div><b>Business analysis</b><span>Requirements engineering, BRD, SRS, user stories and acceptance criteria, RFP analysis, presale and solution consulting</span></div>
+        <div><b>Domains</b><span>Blockchain and Web3, Generative AI, fintech and investment, telco, enterprise modernisation</span></div>
+        <div><b>Modelling</b><span>BPMN, sitemaps, user flows, sequence and architecture diagrams</span></div>
+        <div><b>UI/UX design</b><span>User interviews, personas, journey maps, wireframes, prototypes and design systems in Figma</span></div>
+        <div><b>Tools</b><span>Jira, Confluence, Miro, Figma, XMind, Napkin AI, Google Workspace, Claude and Gemini</span></div>
+        <div><b>Languages</b><span>Vietnamese (native), English (advanced)</span></div>
+      </dl>
+        <ol class="exp">
+          <li><span>Nov 2025 – now</span><b>Growfund (Vbee)</b><em>Business Analyst</em></li>
+          <li><span>Jul 2024 – now</span><b>SmartOSC · Blockchain Division</b><em>Business Analyst</em></li>
+          <li><span>2023</span><b>Cen Group</b><em>UI/UX Designer</em></li>
+        </ol>
+      </div>
+    </div>
+        <ul class="astats">
+          <li><b>60,000+</b><span>wallets and 7,800+ memecoins on Tama.meme within days of launch</span></li>
+          <li><b>2M+</b><span>active users on the Mytel AI media platform I specified</span></li>
+          <li><b>10,000+</b><span>users onboarded in one month by a Smart Loyalty co-branding campaign</span></li>
+          <li><b>4</b><span>regions served in presale: Korea, Middle East, Philippines, SEA</span></li>
+        </ul>
+  </div>
+</section>
+
+
+
+<!-- ================= SELECTED WORK ================= -->
+<section class="band paper" id="work">
+  <div class="wrap">
+    <div class="tracks">
+      <a class="track ba" href="#ba"><span class="t-no">I</span><span class="t-name">Business<br>Analysis</span><span class="t-desc">Requirements, flows, business rules, system diagrams, KPIs</span><span class="t-go">3 case studies →</span></a>
+      <a class="track ds" href="#design"><span class="t-no">II</span><span class="t-name">Product<br>Design</span><span class="t-desc">Product UI, brand identities, icon sets and six websites</span><span class="t-go">12 projects →</span></a>
+    </div>
+    <div class="work-cols">
+      <nav class="work-t" aria-label="Business analysis projects"><p class="eyebrow">I · Business analysis</p>
+        <a href="#tama"><span class="no">01</span><span>Tama.meme</span><span class="k">Case study</span><span class="y">2025</span></a>
+        <a href="#drownie"><span class="no">02</span><span>Drownie</span><span class="k">Case study</span><span class="y">2026</span></a>
+        <a href="#sprich"><span class="no">03</span><span>Sprich!</span><span class="k">Case study</span><span class="y">2026</span></a>
+      </nav>
+      <nav class="work-t" aria-label="Design projects"><p class="eyebrow">II · Product design</p>
+        <a href="#tama-design"><span class="no">01</span><span>Tama.meme UI</span><span class="k">Product UI</span><span class="y">2025</span></a>
+        <a href="#prism"><span class="no">02</span><span>Prism Studio</span><span class="k">Website</span><span class="y">2022</span></a>
+        <a href="#strata"><span class="no">03</span><span>Strata</span><span class="k">Website</span><span class="y">2024</span></a>
+        <a href="#sprich-design"><span class="no">04</span><span>Sprich!</span><span class="k">Brand · UI</span><span class="y">2026</span></a>
+        <a href="#drownie-design"><span class="no">05</span><span>Drownie</span><span class="k">Brand · UI</span><span class="y">2026</span></a>
+        <a href="#bubbo"><span class="no">06</span><span>Bubbo</span><span class="k">Brand</span><span class="y">2023</span></a>
+        <a href="#velvet"><span class="no">07</span><span>Velvet &amp; Vow</span><span class="k">Brand</span><span class="y">2022</span></a>
+        <a href="#halo"><span class="no">08</span><span>Halo Home</span><span class="k">Website</span><span class="y">2024</span></a>
+        <a href="#nearby"><span class="no">09</span><span>Nearby</span><span class="k">Website</span><span class="y">2023</span></a>
+        <a href="#craftory"><span class="no">10</span><span>Craftory</span><span class="k">Website</span><span class="y">2025</span></a>
+        <a href="#sola"><span class="no">11</span><span>Sola</span><span class="k">Website</span><span class="y">2026</span></a>
+        <a href="#icons"><span class="no">12</span><span>Tama icon set</span><span class="k">Icon set</span><span class="y">2025</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<div class="band-x" aria-hidden="true">
+  <div class="row r1"><span>Turning complexity into clarity</span><span>Business analyst</span><span>Turning complexity into clarity</span><span>Product designer</span><span>Turning complexity into clarity</span><span>Business analyst</span><span>Turning complexity into clarity</span><span>Product designer</span><span>Turning complexity into clarity</span><span>Business analyst</span><span>Turning complexity into clarity</span><span>Business analyst</span><span>Turning complexity into clarity</span><span>Product designer</span><span>Turning complexity into clarity</span><span>Business analyst</span><span>Turning complexity into clarity</span><span>Product designer</span><span>Turning complexity into clarity</span><span>Business analyst</span></div>
+  <div class="row r2"><span>Requirements</span><span>Systems</span><span>Interfaces</span><span>Brands</span><span>Requirements</span><span>Systems</span><span>Interfaces</span><span>Brands</span><span>Requirements</span><span>Systems</span><span>Interfaces</span><span>Brands</span><span>Requirements</span><span>Systems</span><span>Requirements</span><span>Systems</span><span>Interfaces</span><span>Brands</span><span>Requirements</span><span>Systems</span><span>Interfaces</span><span>Brands</span><span>Requirements</span><span>Systems</span><span>Interfaces</span><span>Brands</span><span>Requirements</span><span>Systems</span></div>
+</div>
+
+
+<!-- ================= CHAPTER I · BA ================= -->
+<section class="chapter" id="ba"><div class="wrap">
+  <p class="ch-no">Chapter I</p>
+  <h2 class="ch-title"><span>Business</span><span>Analysis</span></h2>
+  <p class="ch-lead">How I take a messy problem to a spec a team can build and test: users, flows, business rules, requirements, system diagrams and the numbers that say it worked.</p>
+</div><div class="ch-drift" aria-hidden="true">requirements · flows · rules · diagrams · KPIs · requirements · flows · rules · diagrams · KPIs ·</div></section>
+
+<!-- ================= TAMA.MEME ================= -->
+<section class="band case tama" id="tama">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <p class="num">BA 01 · Moku</p>
+        <img class="ba-logo" src="img/tama_mark.png" alt="Tama.meme logo" width="64" height="64">
+        <h2>Tama<i>.meme</i></h2>
+        <p class="pitch">The first fair-launch token platform on Ronin: anyone creates a token in a few clicks, then the community trades it on a bonding curve.</p>
+      </div>
+      <div class="meta">
+        <div><span class="eyebrow">Role</span><b>Business Analyst &amp; Product Designer</b></div>
+        <div><span class="eyebrow">Company</span><b>Moku, third-party builder on Ronin</b></div>
+        <div><span class="eyebrow">Launched</span><b>21 January 2025</b></div>
+        <div><span class="eyebrow">Platform</span><b>Web · Ronin Wallet</b></div>
+        <div><span class="eyebrow">My scope</span><b>Create, trade, referral, profile &amp; leaderboard</b></div>
+        <div><span class="eyebrow">Press</span><a href="https://blog.roninchain.com/p/tama-meme-is-live" target="_blank" rel="noopener">Ronin launch post ↗</a></div>
+      </div>
+    </div>
+
+    <div class="crp"><div><h4>Challenge</h4><p>Ronin was opening up to third-party builders. Guilds and communities wanted their own tokens, but launching one meant writing contracts and arranging liquidity. Moku needed a launchpad anyone could use in minutes.</p></div><div><h4>Process</h4><p>Mapped users and the launch flow, wrote business rules for fees and referrals, specified the bonding-curve trading screen, designed create, trade, profile and leaderboard screens and a 16-icon set.</p></div><div><h4>Result</h4><p>Launched on 21 January 2025 as the first fair-launch token platform on Ronin, covered by the Ronin blog, Decrypt and GamesBeat. Create a token with a form and one wallet signature.</p></div></div>
+    <details class="deep"><summary><span class="cta-t"><span class="when-closed">How I did it</span><span class="when-open">Close</span></span><span class="cta-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+    <div class="hs-wrap"><div class="hs-bar"><span class="hs-count">Step 01</span><div class="hs-nav"><button type="button" class="hs-prev" aria-label="Previous step">←</button><button type="button" class="hs-next" aria-label="Next step">→</button></div></div><div class="hs" tabindex="0">
+    <figure class="shot block" style="margin-top:clamp(40px,5vw,64px)"><img src="img/t_cover.jpg" alt="Tama Meme by Moku is live, launch banner with the Tama Mart shop" loading="lazy" width="1400" height="788"><figcaption>Launch banner. Tama Mart, the convenience store from Moku’s game world, is where the Ratz trade tokens after dark.</figcaption></figure>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">01 · Context</p><h3>Ronin was opening up</h3></div>
+      <div>
+        <p class="quote">Guilds, games and communities on Ronin wanted their own tokens, but launching one meant writing contracts and seeding liquidity. Tama.meme made it <em>a form and a wallet signature</em>.</p>
+        <div class="cols3" style="margin-top:28px">
+          <div class="note"><span class="tag">Goal</span><h4>Launch in seconds</h4><p>Name, ticker, image, description. No code, no liquidity to arrange.</p></div>
+          <div class="note"><span class="tag">Principle</span><h4>Fair launch</h4><p>No presale or team allocation: every buyer, creator included, buys on the same curve.</p></div>
+          <div class="note"><span class="tag">Growth</span><h4>Built-in referrals</h4><p>Communities that bring traders share in the trading fees, for life.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">02 · Users</p><h3>Who it serves</h3></div>
+      <div class="tbl"><table>
+        <thead><tr><th>User</th><th>Goal</th><th>What they need from the product</th></tr></thead>
+        <tbody>
+          <tr><td>Creator (guild, game, community)</td><td>Launch a token for their community</td><td>Short create form, clear fee, shareable token page</td></tr>
+          <tr><td>Trader</td><td>Find new tokens early and trade fast</td><td>Live activity, sort and search, quick buy / sell</td></tr>
+          <tr><td>Referrer (KOL, guild lead)</td><td>Earn from the traders they bring</td><td>Personal code, earnings visible on the profile</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">03 · Structure</p><h3>Sitemap</h3><p>The four areas I owned are highlighted.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 360" role="img" aria-label="Tama.meme sitemap">
+          <rect class="d-root" x="380" y="8" width="200" height="48" rx="10"/><text class="d-tw" x="480" y="38" text-anchor="middle">tama.meme</text>
+          <path class="d-line" d="M480 56v28M100 84h760M100 84v26M290 84v26M480 84v26M670 84v26M860 84v26"/>
+          <rect class="d-acc" x="20" y="110" width="160" height="230" rx="10"/><text class="d-t" x="36" y="136">Home</text>
+          <text class="d-s" x="36" y="160">“Start a new coin”</text><text class="d-s" x="36" y="178">Live trade ticker</text><text class="d-s" x="36" y="196">Token grid</text><text class="d-s" x="36" y="214">Sort: featured,</text><text class="d-s" x="36" y="232">market cap, activity</text><text class="d-s" x="36" y="250">Search tokens</text><text class="d-acc-t" x="36" y="324">Discovery</text>
+          <rect class="d-acc" x="210" y="110" width="160" height="230" rx="10"/><text class="d-t" x="226" y="136">Create token</text>
+          <text class="d-s" x="226" y="160">Image upload</text><text class="d-s" x="226" y="178">Name · ticker</text><text class="d-s" x="226" y="196">Description</text><text class="d-s" x="226" y="214">Website &amp; socials</text><text class="d-s" x="226" y="232">Optional first buy</text><text class="d-acc-t" x="226" y="324">Owned · flow + UI</text>
+          <rect class="d-acc" x="400" y="110" width="160" height="230" rx="10"/><text class="d-t" x="416" y="136">Token page</text>
+          <text class="d-s" x="416" y="160">Price chart</text><text class="d-s" x="416" y="178">Buy / sell panel</text><text class="d-s" x="416" y="196">Bonding-curve progress</text><text class="d-s" x="416" y="214">Trades &amp; holders</text><text class="d-acc-t" x="416" y="324">Owned · trading</text>
+          <rect class="d-acc" x="590" y="110" width="160" height="230" rx="10"/><text class="d-t" x="606" y="136">Profile</text>
+          <text class="d-s" x="606" y="160">My code (referral)</text><text class="d-s" x="606" y="178">Referrer settings</text><text class="d-s" x="606" y="196">Tokens created</text><text class="d-s" x="606" y="214">Holdings</text><text class="d-s" x="606" y="232">Leaderboard</text><text class="d-acc-t" x="606" y="324">Owned · referral</text>
+          <rect class="d-box" x="780" y="110" width="160" height="230" rx="10"/><text class="d-t" x="796" y="136">Help</text>
+          <text class="d-s" x="796" y="160">How it works</text><text class="d-s" x="796" y="178">Referral program</text><text class="d-s" x="796" y="196">Support</text><text class="d-s" x="796" y="214">Disclaimer</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">04 · Journey</p><h3>Create a token</h3><p>The launch flow as shipped, from wallet to live token.</p></div>
+      <div class="journey">
+        <ol class="jsteps">
+          <li><i>01</i><b>Connect wallet</b><span>Ronin Wallet</span></li>
+          <li><i>02</i><b>Referral code</b><span>Optional, 5% off fees</span></li>
+          <li><i>03</i><b>Create</b><span>From the home banner</span></li>
+          <li><i>04</i><b>Token details</b><span>Name, ticker, image, description</span></li>
+          <li><i>05</i><b>Links</b><span>Website and socials, optional</span></li>
+          <li><i>06</i><b>First buy</b><span>Optional amount in RON</span></li>
+          <li><i>07</i><b>Sign &amp; launch</b><span>Token is tradable at once</span></li>
+        </ol>
+        <figure class="shot"><img src="img/t_create_form.jpg" alt="Start a New Token form with image upload, name, ticker, description, links, first buy and live preview" loading="lazy" width="1240" height="855"><figcaption>Name and ticker required · image JPG, PNG, WEBP or GIF, max 2 MB, 150–4096 px · links and first buy behind “more options”.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">05 · Logic</p><h3>Launch sequence</h3><p>Simplified. Contract parameters are left out.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 340" role="img" aria-label="Token launch sequence">
+          <defs><marker id="tq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+          <rect class="d-acc" x="20" y="12" width="160" height="40" rx="10"/><text class="d-t" x="100" y="37" text-anchor="middle">Creator</text>
+          <rect class="d-root" x="260" y="12" width="160" height="40" rx="10"/><text class="d-tw" x="340" y="37" text-anchor="middle">Tama web app</text>
+          <rect class="d-box" x="500" y="12" width="160" height="40" rx="10"/><text class="d-t" x="580" y="37" text-anchor="middle">Ronin Wallet</text>
+          <rect class="d-box" x="740" y="12" width="200" height="40" rx="10"/><text class="d-t" x="840" y="37" text-anchor="middle">Launch contract</text>
+          <path d="M100 52v280M340 52v280M580 52v280M840 52v280" stroke="#bbb" stroke-dasharray="4 5"/>
+          <path class="d-line" d="M100 86h236" marker-end="url(#tq)"/><text class="d-s" x="112" y="78">details + image + first-buy amount</text>
+          <rect x="268" y="100" width="144" height="40" rx="8" fill="#F4F4F2" stroke="#111"/><text class="d-s" x="340" y="118" text-anchor="middle">validate fields</text><text class="d-s" x="340" y="133" text-anchor="middle">upload image</text>
+          <path class="d-line" d="M340 166h236" marker-end="url(#tq)"/><text class="d-s" x="352" y="158">request signature</text>
+          <path class="d-line" d="M580 196H104" marker-end="url(#tq)"/><text class="d-s" x="300" y="188">review fee + amount, sign</text>
+          <path class="d-line" d="M580 226h256" marker-end="url(#tq)"/><text class="d-s" x="592" y="218">create token + bonding curve</text>
+          <path class="d-line" d="M840 260H344" marker-end="url(#tq)"/><text class="d-s" x="560" y="252">token address + first trade</text>
+          <rect x="252" y="276" width="176" height="44" rx="8" class="d-acc"/><text class="d-s" x="340" y="295" text-anchor="middle">token page goes live</text><text class="d-s" x="340" y="311" text-anchor="middle">trade appears in ticker</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">06 · Trading</p><h3>Live market feel</h3><p>A running ticker of buys across all tokens keeps the home page moving and nudges discovery.</p></div>
+      <div class="cols2">
+        <figure class="shot"><img src="img/t_home_top.jpg" alt="Tama.meme home page header with live trade ticker and Start a new coin banner" loading="lazy" width="1440" height="540"><figcaption>Header ticker: “… bought 913.72k of NOTOUCHIE”.</figcaption></figure>
+        <figure class="shot"><img src="img/cr_tama_b.jpg" alt="Tama.meme token cards with sort, order and search" loading="lazy" width="960" height="450"><figcaption>Token grid with sort by activity, order and search.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">07 · Business rules</p><h3>Referral program</h3><p>Written as testable rules so dev, QA and support read the same thing.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>ID</th><th>Rule</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="id">BR-01</td><td>Every profile has one unique referral code under “My Code”</td><td>Shown on the Profile page, copyable</td></tr>
+          <tr><td class="id">BR-02</td><td>A trader using a code gets 5% off their trading fees</td><td>Code entered at sign-up or added later in the profile</td></tr>
+          <tr><td class="id">BR-03</td><td>The code owner earns 5% of that trader’s trading fees, for life</td><td>Earnings visible to the referrer</td></tr>
+          <tr><td class="id">BR-04</td><td>A user can change their referrer at most once every 7 days</td><td>Prevents code-hopping to game rewards</td></tr>
+          <tr><td class="id">BR-05</td><td>Links of the form tama.meme/?referral=&lt;code&gt; prefill the code</td><td>Makes codes shareable on X and Discord</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">08 · Launch</p><h3>Go-to-market</h3></div>
+      <div class="shots" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center">
+        <figure class="shot"><img src="img/t_open.jpg" alt="Tama Meme grand opening poster dated January 21" loading="lazy" width="545" height="608"></figure>
+        <div class="decision" style="grid-template-columns:1fr">
+          <div><span class="eyebrow">Launch</span><p>Grand opening on 21 January 2025, announced by Ronin as “a taste of Open Ronin”, the first third-party token platform on the network.</p></div>
+          <div><span class="eyebrow">Activation</span><p>Referral codes shared by guilds and creators from day one, plus a trading competition with prize pools to seed early activity.</p></div>
+          <div><span class="eyebrow">Trust</span><p>Clear disclaimer that launched tokens carry no endorsement from Ronin, Sky Mavis or Axie Infinity.</p></div>
+        </div>
+      </div>
+    </div>
+    </div></div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= DROWNIE ================= -->
+<section class="band paper case drownie" id="drownie">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <p class="num">BA 02</p>
+        <img class="ba-logo" src="img/drownie_icon.png" alt="Drownie app icon" width="64" height="64">
+        <h2>Drown<i>ie</i></h2>
+        <p class="pitch">Open one link and a group of friends watches the same video at the same second, with cameras, mics and chat in one room.</p>
+      </div>
+      <div class="meta">
+        <div><span class="eyebrow">Role</span><b>Product owner, BA, UI designer</b></div>
+        <div><span class="eyebrow">Timeline</span><b>Nov 2026 · MVP in 3 days</b></div>
+        <div><span class="eyebrow">Platform</span><b>Web + PWA, desktop &amp; mobile</b></div>
+        <div><span class="eyebrow">Status</span><b class="live">Live</b></div>
+        <div><span class="eyebrow">Languages</span><b>English / Vietnamese</b></div>
+        <div><span class="eyebrow">Visit</span><a href="https://drownie.duckdns.org" target="_blank" rel="noopener">drownie.duckdns.org ↗</a></div>
+      </div>
+    </div>
+
+    <div class="crp"><div><h4>Challenge</h4><p>Friends who live apart juggle a streaming app, a call and a group chat, then drift out of sync. Existing watch-party tools need extensions, run on desktop only and have no cameras.</p></div><div><h4>Process</h4><p>Wrote the PRD and user stories, mapped the room and sync logic, designed the dark UI and the mascot logo, then built and deployed it on a single cloud VM.</p></div><div><h4>Result</h4><p>Live product with sign-in, synced playback across YouTube, TikTok, Facebook and more, cameras, chat and ~1 s live streaming from a DJI camera. MVP shipped in 3 days.</p></div></div>
+    <details class="deep"><summary><span class="cta-t"><span class="when-closed">How I did it</span><span class="when-open">Close</span></span><span class="cta-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+    <div class="hs-wrap"><div class="hs-bar"><span class="hs-count">Step 01</span><div class="hs-nav"><button type="button" class="hs-prev" aria-label="Previous step">←</button><button type="button" class="hs-next" aria-label="Next step">→</button></div></div><div class="hs" tabindex="0">
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">01 · Problem</p><h3>Watching apart takes four apps</h3></div>
+      <div>
+        <p class="quote">Friends who live apart stitch together a streaming app, a call app and a group chat, then count <em>“3, 2, 1, play”</em> and drift out of sync within minutes.</p>
+        <div class="cols3" style="margin-top:28px">
+          <div class="note"><span class="tag">Pain</span><h4>Out of sync</h4><p>Manual countdowns drift; nobody knows who paused or rewound.</p></div>
+          <div class="note"><span class="tag">Gap</span><h4>Existing tools are narrow</h4><p>Watch-party extensions need installs, run on desktop only and lack built-in cam/mic.</p></div>
+          <div class="note"><span class="tag">Niche</span><h4>Private live streams</h4><p>Creators filming on DJI cameras want a private, ~1 s latency stream for friends, not a public 10–20 s broadcast.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">02 · Users</p><h3>Personas</h3><p>Primary: a friend group of 3–8 who invite each other through Zalo and Messenger.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Persona</th><th>Core need</th><th>Must-have features</th></tr></thead>
+        <tbody>
+          <tr><td>Friend group / long-distance couple</td><td>Watch YouTube, TikTok or Facebook together and talk while watching</td><td>Sync, cam/mic, chat, works on phones</td></tr>
+          <tr><td>Session host</td><td>Control the session without disruption</td><td>Host-only playback, mute / kick, layouts</td></tr>
+          <tr><td>Creator / traveller</td><td>Stream from a DJI camera to a private group with low delay</td><td>RTMP ingest, WebRTC playback, streamer mode</td></tr>
+          <tr><td>VN &amp; international users</td><td>Use the app in their own language</td><td>Full EN / VI, including server messages</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">03 · Structure</p><h3>Sitemap</h3><p>Everything that matters happens inside one room URL, so the room carries most of the scope.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 390" role="img" aria-label="Drownie sitemap">
+          <rect class="d-root" x="370" y="8" width="220" height="48" rx="10"/><text class="d-tw" x="480" y="38" text-anchor="middle">Drownie</text>
+          <path class="d-line" d="M480 56v28M120 84h720M120 84v26M360 84v26M600 84v26M840 84v26"/>
+          <rect class="d-box" x="20" y="110" width="200" height="66" rx="10"/><text class="d-t" x="120" y="136" text-anchor="middle">Sign in</text><text class="d-s" x="120" y="157" text-anchor="middle">Email + password · Google</text>
+          <rect class="d-box" x="260" y="110" width="200" height="66" rx="10"/><text class="d-t" x="360" y="136" text-anchor="middle">Home</text><text class="d-s" x="360" y="157" text-anchor="middle">Create room · Join · EN / VI</text>
+          <rect class="d-acc" x="500" y="110" width="200" height="66" rx="10"/><text class="d-t" x="600" y="136" text-anchor="middle">Room</text><text class="d-m" x="600" y="157" text-anchor="middle">/r/:code</text>
+          <rect class="d-box" x="740" y="110" width="200" height="66" rx="10"/><text class="d-t" x="840" y="136" text-anchor="middle">Terms of use</text><text class="d-s" x="840" y="157" text-anchor="middle">Versioned consent</text>
+          <path class="d-line" d="M600 176v30M106 206h736M106 206v24M290 206v24M474 206v24M658 206v24M842 206v24"/>
+          <g>
+            <rect class="d-box" x="20" y="230" width="172" height="146" rx="10"/><text class="d-t" x="36" y="256">Player</text>
+            <text class="d-s" x="36" y="280">YouTube · TikTok</text><text class="d-s" x="36" y="298">Facebook · Vimeo</text><text class="d-s" x="36" y="316">Twitch · MP4 · HLS</text><text class="d-s" x="36" y="334">Web page mode</text><text class="d-acc-t" x="36" y="358">Host controls playback</text>
+            <rect class="d-box" x="204" y="230" width="172" height="146" rx="10"/><text class="d-t" x="220" y="256">Party</text>
+            <text class="d-s" x="220" y="280">Video queue</text><text class="d-s" x="220" y="298">Flying emoji</text><text class="d-s" x="220" y="316">3-2-1 countdown</text><text class="d-acc-t" x="220" y="358">Keeps sessions going</text>
+            <rect class="d-box" x="388" y="230" width="172" height="146" rx="10"/><text class="d-t" x="404" y="256">Call</text>
+            <text class="d-s" x="404" y="280">Cam / mic tiles</text><text class="d-s" x="404" y="298">Screen &amp; tab share</text><text class="d-s" x="404" y="316">4 layouts</text><text class="d-acc-t" x="404" y="358">WebRTC mesh, 2–8 people</text>
+            <rect class="d-box" x="572" y="230" width="172" height="146" rx="10"/><text class="d-t" x="588" y="256">Chat</text>
+            <text class="d-s" x="588" y="280">Images ≤ 8 MB</text><text class="d-s" x="588" y="298">GIF search</text><text class="d-s" x="588" y="316">@mentions + alerts</text><text class="d-acc-t" x="588" y="358">Last 200 messages</text>
+            <rect class="d-box" x="756" y="230" width="184" height="146" rx="10"/><text class="d-t" x="772" y="256">Host tools</text>
+            <text class="d-s" x="772" y="280">Mute · block chat · kick</text><text class="d-s" x="772" y="298">Go live (RTMP key)</text><text class="d-s" x="772" y="316">Streamer stats bar</text><text class="d-acc-t" x="772" y="358">Checked on the server</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">04 · Journey</p><h3>From group chat to watching</h3><p>Target: room visible in under 5 seconds and at most 2 actions after opening the link.</p></div>
+      <ol class="flow">
+        <li><b>Share link</b><span>Host pastes /r/code into the Zalo group</span></li>
+        <li><b>Sign in</b><span>Google or email, accept terms once</span></li>
+        <li><b>Join room</b><span>First person in becomes host 👑</span></li>
+        <li><b>Paste video</b><span>Link is parsed to the right player adapter</span></li>
+        <li><b>Watch in sync</b><span>Drift corrected automatically</span></li>
+        <li><b>Hang out</b><span>Cam, mic, chat, emoji, queue the next video</span></li>
+      </ol>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">05 · Room screen</p><h3>Wireframes</h3><p>Desktop and mobile layouts of the room, annotated with the requirement each area serves.</p></div>
+      <div class="wf">
+        <figure class="diagram wf-desk">
+          <svg viewBox="0 0 960 580" role="img" aria-label="Annotated desktop wireframe of a Drownie room">
+            <defs>
+              <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#DCDCD8"/><path d="M0 0v10" stroke="#CDCDC8" stroke-width="4"/></pattern>
+            </defs>
+            <!-- browser chrome -->
+            <rect x="1" y="1" width="958" height="578" rx="14" class="wf-frame"/>
+            <path d="M1 34h958" class="wf-rule"/>
+            <circle cx="20" cy="18" r="5" class="wf-dot"/><circle cx="36" cy="18" r="5" class="wf-dot"/><circle cx="52" cy="18" r="5" class="wf-dot"/>
+            <rect x="330" y="9" width="300" height="18" rx="9" class="wf-fill"/><text class="wf-xs" x="480" y="22" text-anchor="middle">Drownie · Room K7QX</text>
+
+            <!-- header -->
+            <rect x="20" y="46" width="22" height="22" rx="6" class="wf-ink"/><text class="wf-b" x="50" y="62">Drownie</text>
+            <rect x="118" y="48" width="56" height="18" rx="9" class="wf-out"/><circle cx="130" cy="57" r="3.5" class="wf-ink"/><text class="wf-xs" x="138" y="61">LIVE</text>
+            <g><circle cx="560" cy="57" r="11" class="wf-av"/><circle cx="576" cy="57" r="11" class="wf-av"/><circle cx="592" cy="57" r="11" class="wf-av"/><circle cx="608" cy="57" r="11" class="wf-av"/><text class="wf-xs" x="626" y="61">+1</text></g>
+            <rect x="650" y="45" width="166" height="24" rx="12" class="wf-out"/><text class="wf-s" x="664" y="61">Room · K7QX</text><rect x="768" y="50" width="40" height="14" rx="7" class="wf-ink"/><text class="wf-xw" x="788" y="60" text-anchor="middle">Invite</text>
+            <circle cx="836" cy="57" r="12" class="wf-out"/><text class="wf-xs" x="836" y="61" text-anchor="middle">3</text>
+            <circle cx="866" cy="57" r="12" class="wf-out"/><path d="M861 57h10M866 52v10" class="wf-line"/>
+            <circle cx="896" cy="57" r="12" class="wf-out"/><circle cx="891" cy="57" r="1.6" class="wf-ink"/><circle cx="896" cy="57" r="1.6" class="wf-ink"/><circle cx="901" cy="57" r="1.6" class="wf-ink"/>
+            <path d="M1 80h958" class="wf-rule"/>
+
+            <!-- url bar -->
+            <rect x="20" y="92" width="800" height="34" rx="10" class="wf-out"/>
+            <path d="M34 109h10m-5-5v10" class="wf-line"/><text class="wf-ph" x="54" y="113">Paste a YouTube, TikTok, Facebook, Vimeo, Twitch, .mp4 or .m3u8 link</text>
+            <rect x="830" y="92" width="110" height="34" rx="10" class="wf-ink"/><text class="wf-bw" x="885" y="114" text-anchor="middle">Stream</text>
+
+            <!-- now playing -->
+            <text class="wf-xs" x="20" y="150">NOW PLAYING</text><text class="wf-s" x="104" y="150">YouTube · Lo-fi beats to study and relax</text>
+            <rect x="640" y="136" width="104" height="22" rx="11" class="wf-out"/><text class="wf-s" x="692" y="151" text-anchor="middle">Up next · 2</text>
+            <rect x="752" y="136" width="60" height="22" rx="11" class="wf-out"/><text class="wf-s" x="782" y="151" text-anchor="middle">Skip</text>
+            <rect x="820" y="136" width="120" height="22" rx="11" class="wf-out"/><text class="wf-s" x="880" y="151" text-anchor="middle">Remove video</text>
+
+            <!-- player -->
+            <rect x="20" y="170" width="660" height="262" rx="12" fill="url(#hatch)" class="wf-edge"/>
+            <circle cx="350" cy="292" r="28" class="wf-card"/><path d="M342 279l22 13-22 13z" class="wf-ink"/>
+            <rect x="36" y="408" width="628" height="5" rx="2.5" class="wf-card"/><rect x="36" y="408" width="250" height="5" rx="2.5" class="wf-ink"/>
+            <text class="wf-xs" x="36" y="398">12:04 / 41:30 · synced to host</text>
+
+            <!-- camera strip -->
+            <g>
+              <rect x="20" y="444" width="156" height="78" rx="10" class="wf-cam"/><circle cx="98" cy="474" r="13" class="wf-av"/><text class="wf-xs" x="30" y="514">Lan · host</text>
+              <rect x="188" y="444" width="156" height="78" rx="10" class="wf-cam wf-speak"/><circle cx="266" cy="474" r="13" class="wf-av"/><text class="wf-xs" x="198" y="514">Minh · speaking</text>
+              <rect x="356" y="444" width="156" height="78" rx="10" class="wf-cam"/><circle cx="434" cy="474" r="13" class="wf-av"/><text class="wf-xs" x="366" y="514">Vy</text>
+              <rect x="524" y="444" width="156" height="78" rx="10" class="wf-cam"/><circle cx="602" cy="474" r="13" class="wf-av"/><text class="wf-xs" x="534" y="514">Khoa · mic off</text>
+            </g>
+
+            <!-- chat -->
+            <rect x="694" y="170" width="246" height="352" rx="12" class="wf-out"/>
+            <text class="wf-b" x="710" y="194">Chat</text><path d="M694 206h246" class="wf-rule"/>
+            <circle cx="716" cy="228" r="9" class="wf-av"/><rect x="732" y="218" width="150" height="22" rx="8" class="wf-fill"/>
+            <rect x="770" y="250" width="154" height="22" rx="8" class="wf-fill2"/>
+            <circle cx="716" cy="294" r="9" class="wf-av"/><rect x="732" y="284" width="110" height="64" rx="8" fill="url(#hatch)"/><text class="wf-xs" x="740" y="342">GIF</text>
+            <circle cx="716" cy="370" r="9" class="wf-av"/><rect x="732" y="360" width="180" height="22" rx="8" class="wf-fill"/><text class="wf-s" x="740" y="375">@Vy queue the next one?</text>
+            <rect x="710" y="398" width="214" height="56" rx="10" class="wf-fill"/><text class="wf-xs" x="720" y="416">UP NEXT · 2</text><rect x="720" y="424" width="150" height="8" rx="4" class="wf-fill2"/><rect x="720" y="438" width="110" height="8" rx="4" class="wf-fill2"/>
+            <rect x="710" y="470" width="214" height="36" rx="18" class="wf-card wf-edge"/><text class="wf-ph" x="726" y="493">Message…</text><text class="wf-s" x="866" y="493">😂 🔥 😭</text>
+
+            <!-- control bar -->
+            <path d="M1 536h958" class="wf-rule"/>
+            <circle cx="40" cy="558" r="14" class="wf-out"/><text class="wf-xs" x="40" y="562" text-anchor="middle">Mic</text>
+            <circle cx="76" cy="558" r="14" class="wf-out"/><text class="wf-xs" x="76" y="562" text-anchor="middle">Cam</text>
+            <rect x="108" y="546" width="130" height="24" rx="12" class="wf-fill"/><rect x="110" y="548" width="64" height="20" rx="10" class="wf-card"/><text class="wf-xs" x="142" y="562" text-anchor="middle">Video</text><text class="wf-xs" x="206" y="562" text-anchor="middle">Screen</text>
+            <text class="wf-xs" x="262" y="562">LAYOUT</text>
+            <rect x="314" y="546" width="300" height="24" rx="12" class="wf-fill"/><rect x="316" y="548" width="66" height="20" rx="10" class="wf-card"/>
+            <text class="wf-xs" x="349" y="562" text-anchor="middle">Theater</text><text class="wf-xs" x="400" y="562" text-anchor="middle">Side</text><text class="wf-xs" x="444" y="562" text-anchor="middle">Grid</text><text class="wf-xs" x="490" y="562" text-anchor="middle">Focus</text><text class="wf-xs" x="538" y="562" text-anchor="middle">Cams</text><text class="wf-xs" x="586" y="562" text-anchor="middle">Call</text>
+            <circle cx="740" cy="558" r="14" class="wf-out"/><rect x="733" y="553" width="14" height="10" rx="2" class="wf-line"/><path d="M737 567h6" class="wf-line"/>
+            <rect x="764" y="546" width="56" height="24" rx="12" class="wf-out"/><text class="wf-xs" x="792" y="562" text-anchor="middle">Live</text>
+            <circle cx="842" cy="558" r="14" class="wf-out"/><path d="M836 552h4m-4 0v4m16-4h-4m4 0v4m-16 8v-4m0 4h4m12 0h-4m4 0v-4" class="wf-line"/>
+            <circle cx="874" cy="558" r="14" class="wf-out"/><path d="M867 552h14v9h-9l-5 4z" class="wf-line"/>
+            <rect x="900" y="546" width="44" height="24" rx="12" class="wf-ink"/><text class="wf-xw" x="922" y="562" text-anchor="middle">Leave</text>
+
+            <!-- annotation pins -->
+            <g class="pins">
+              <circle cx="733" cy="40" r="11"/><text x="733" y="44">1</text>
+              <circle cx="20" cy="88" r="11"/><text x="20" y="92">2</text>
+              <circle cx="628" cy="147" r="11"/><text x="628" y="151">3</text>
+              <circle cx="660" cy="190" r="11"/><text x="660" y="194">4</text>
+              <circle cx="188" cy="444" r="11"/><text x="188" y="448">5</text>
+              <circle cx="920" cy="190" r="11"/><text x="920" y="194">6</text>
+              <circle cx="314" cy="546" r="11"/><text x="314" y="550">7</text>
+              <circle cx="764" cy="546" r="11"/><text x="764" y="550">8</text>
+            </g>
+          </svg>
+        </figure>
+        <div class="wf-row">
+          <figure class="diagram wf-mob">
+            <svg viewBox="0 0 300 600" role="img" aria-label="Mobile wireframe of a Drownie room">
+              <rect x="6" y="2" width="288" height="596" rx="38" class="wf-frame"/>
+              <rect x="110" y="14" width="80" height="18" rx="9" class="wf-ink"/>
+              <rect x="22" y="46" width="18" height="18" rx="5" class="wf-ink"/><text class="wf-b" x="46" y="60">Drownie</text>
+              <rect x="150" y="44" width="92" height="22" rx="11" class="wf-out"/><text class="wf-xs" x="196" y="59" text-anchor="middle">K7QX · Invite</text>
+              <circle cx="262" cy="55" r="11" class="wf-out"/><circle cx="258" cy="55" r="1.5" class="wf-ink"/><circle cx="262" cy="55" r="1.5" class="wf-ink"/><circle cx="266" cy="55" r="1.5" class="wf-ink"/>
+              <rect x="20" y="78" width="260" height="146" rx="12" fill="url(#hatch)"/>
+              <circle cx="150" cy="150" r="20" class="wf-card"/><path d="M144 141l16 9-16 9z" class="wf-ink"/>
+              <rect x="30" y="210" width="240" height="4" rx="2" class="wf-card"/><rect x="30" y="210" width="96" height="4" rx="2" class="wf-ink"/>
+              <text class="wf-xs" x="20" y="244">NOW PLAYING</text><text class="wf-s" x="20" y="260">Lo-fi beats to study</text>
+              <rect x="196" y="234" width="84" height="22" rx="11" class="wf-out"/><text class="wf-xs" x="238" y="249" text-anchor="middle">Up next · 2</text>
+              <g>
+                <rect x="20" y="272" width="60" height="78" rx="10" class="wf-cam"/><rect x="86" y="272" width="60" height="78" rx="10" class="wf-cam wf-speak"/><rect x="152" y="272" width="60" height="78" rx="10" class="wf-cam"/><rect x="218" y="272" width="60" height="78" rx="10" class="wf-cam"/>
+                <circle cx="50" cy="304" r="10" class="wf-av"/><circle cx="116" cy="304" r="10" class="wf-av"/><circle cx="182" cy="304" r="10" class="wf-av"/><circle cx="248" cy="304" r="10" class="wf-av"/>
+              </g>
+              <rect x="20" y="362" width="260" height="154" rx="12" class="wf-out"/>
+              <text class="wf-b" x="34" y="384">Chat</text>
+              <rect x="34" y="396" width="150" height="20" rx="8" class="wf-fill"/><rect x="112" y="422" width="154" height="20" rx="8" class="wf-fill2"/><rect x="34" y="448" width="120" height="20" rx="8" class="wf-fill"/>
+              <rect x="34" y="478" width="232" height="28" rx="14" class="wf-card wf-edge"/><text class="wf-ph" x="48" y="496">Message…</text>
+              <path d="M6 530h288" class="wf-rule"/>
+              <circle cx="44" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="44" y="562" text-anchor="middle">Mic</text>
+              <circle cx="88" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="88" y="562" text-anchor="middle">Cam</text>
+              <circle cx="132" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="132" y="562" text-anchor="middle">View</text>
+              <circle cx="176" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="176" y="562" text-anchor="middle">Chat</text>
+              <rect x="206" y="542" width="74" height="32" rx="16" class="wf-ink"/><text class="wf-xw" x="243" y="562" text-anchor="middle">Leave</text>
+            </svg>
+          </figure>
+          <ol class="wf-legend">
+            <li><b>Room pill + invite</b><span>Copies /r/code for Zalo or Messenger. Avatars show who is here. <i>R1</i></span></li>
+            <li><b>Video link bar</b><span>Host only. The link is parsed to the right player adapter; unsupported links get a plain-language error. <i>R2</i></span></li>
+            <li><b>Now playing + queue</b><span>Anyone allowed can add to “Up next”; the next video starts when one ends.</span></li>
+            <li><b>Synced player</b><span>Host plays, pauses and seeks; viewers more than 2 s off are pulled back. <i>R3</i></span></li>
+            <li><b>Camera tiles</b><span>Speaking ring, connection state per tile, mic-off badge. <i>R4</i></span></li>
+            <li><b>Chat</b><span>Images, GIFs, @mentions with sound and OS notification, emoji reactions.</span></li>
+            <li><b>Layout switch</b><span>Six layouts. Chat width and camera strip are resizable and remembered.</span></li>
+            <li><b>Share &amp; Live</b><span>Screen or tab with audio, or go live from DJI / OBS via RTMP. <i>R5 · R6</i></span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">06 · Requirements</p><h3>User stories</h3><p>Excerpt from the PRD. Every story has a testable acceptance criterion.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>ID</th><th>As a…</th><th>I want to…</th><th>Acceptance criteria</th></tr></thead>
+        <tbody>
+          <tr><td class="id">R1</td><td>Guest</td><td>Join from a link with minimal steps</td><td>Cannot enter until the current terms version is accepted</td></tr>
+          <tr><td class="id">R2</td><td>Host</td><td>Paste a YouTube / TikTok / Facebook link</td><td>Everyone sees the same video at the same position within 2 s</td></tr>
+          <tr><td class="id">R3</td><td>Host</td><td>Play, pause and seek for the room</td><td>Viewers stay within 1–2 s; a viewer who seeks alone is pulled back</td></tr>
+          <tr><td class="id">R4</td><td>Viewer</td><td>Turn on camera and mic</td><td>Connects across Wi-Fi ↔ 4G; tile shows “Connecting / Failed”</td></tr>
+          <tr><td class="id">R6</td><td>Host</td><td>Stream from a DJI camera via RTMP</td><td>In-app guide; ~1 s delay over WebRTC; stream key never shown to viewers</td></tr>
+          <tr><td class="id">R8</td><td>Host</td><td>Mute, block chat or remove someone</td><td>A removed user cannot rejoin that room</td></tr>
+          <tr><td class="id">R10</td><td>User</td><td>Switch language</td><td>Every string flips, including system messages and server errors</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">07 · System</p><h3>Architecture</h3><p>One small VM runs everything. Peer-to-peer calls keep server bandwidth near zero.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 420" role="img" aria-label="Drownie architecture">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+          <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--drownie)"/></marker></defs>
+          <rect class="d-grp" x="262" y="14" width="470" height="392" rx="16"/><text class="d-m" x="280" y="38">GOOGLE CLOUD VM · SINGAPORE · DOCKER COMPOSE</text>
+          <rect class="d-acc" x="20" y="56" width="200" height="104" rx="12"/><text class="d-t" x="36" y="84">Browser clients</text><text class="d-s" x="36" y="106">React 19 PWA</text><text class="d-s" x="36" y="124">YouTube / TikTok / FB adapters</text><text class="d-s" x="36" y="142">hls.js · WebRTC</text>
+          <rect class="d-box" x="20" y="218" width="200" height="62" rx="12"/><text class="d-t" x="36" y="244">Cloudflare TURN</text><text class="d-s" x="36" y="264">relay when P2P is blocked</text>
+          <rect class="d-box" x="20" y="328" width="200" height="62" rx="12"/><text class="d-t" x="36" y="354">DJI Action / OBS</text><text class="d-s" x="36" y="374">camera source</text>
+          <rect class="d-box" x="290" y="56" width="150" height="104" rx="12"/><text class="d-t" x="306" y="84">Caddy</text><text class="d-s" x="306" y="106">HTTPS, auto TLS</text><text class="d-s" x="306" y="124">reverse proxy</text>
+          <rect class="d-box" x="510" y="56" width="200" height="104" rx="12"/><text class="d-t" x="526" y="84">App server</text><text class="d-s" x="526" y="106">Express 5 + Socket.IO</text><text class="d-s" x="526" y="124">room state in memory</text><text class="d-s" x="526" y="142">host authority checks</text>
+          <rect class="d-box" x="510" y="300" width="200" height="90" rx="12"/><text class="d-t" x="526" y="328">MediaMTX + ffmpeg</text><text class="d-s" x="526" y="350">RTMP in · WHEP / HLS out</text><text class="d-s" x="526" y="368">AAC → Opus for WebRTC</text>
+          <rect class="d-box" x="780" y="56" width="160" height="104" rx="12"/><text class="d-t" x="796" y="84">Supabase</text><text class="d-s" x="796" y="106">Auth: email, Google</text><text class="d-s" x="796" y="124">profiles + RLS</text>
+          <path class="d-line" d="M220 108h66" marker-end="url(#ah)" marker-start="url(#ah)"/><text class="d-m" x="226" y="100">HTTPS · WSS</text>
+          <path class="d-line" d="M440 108h66" marker-end="url(#ah)"/>
+          <path class="d-line" d="M710 108h66" marker-end="url(#ah)"/><text class="d-m" x="714" y="100">verify JWT</text>
+          <path class="d-line" d="M365 160v186h141" marker-end="url(#ah)"/><text class="d-m" x="374" y="338">WHEP / HLS to viewers</text>
+          <path class="d-line" d="M220 372h286" marker-end="url(#ah)"/><text class="d-m" x="380" y="392">RTMP :1935 + stream key</text>
+          <path class="d-dash" d="M120 160v54" marker-end="url(#aa)" marker-start="url(#aa)"/><text class="d-acc-t" x="130" y="194">P2P cam / mic</text>
+          <path class="d-line" d="M610 160v136" marker-end="url(#ah)"/><text class="d-m" x="618" y="230">stream status</text>
+        </svg>
+        <figcaption>State lives in memory on purpose for the MVP: restarts drop rooms, logged as a known risk with persistence planned for P2.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">08 · Logic</p><h3>How sync works</h3><p>The server keeps one canonical playback state; clients correct themselves.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 330" role="img" aria-label="Playback sync sequence">
+          <defs><marker id="sq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+          <rect class="d-acc" x="70" y="12" width="160" height="40" rx="10"/><text class="d-t" x="150" y="37" text-anchor="middle">Host</text>
+          <rect class="d-root" x="400" y="12" width="160" height="40" rx="10"/><text class="d-tw" x="480" y="37" text-anchor="middle">Server</text>
+          <rect class="d-box" x="730" y="12" width="160" height="40" rx="10"/><text class="d-t" x="810" y="37" text-anchor="middle">Viewer</text>
+          <path d="M150 52v270M480 52v270M810 52v270" stroke="#bbb" stroke-dasharray="4 5"/>
+          <path class="d-line" d="M150 86h326" marker-end="url(#sq)"/><text class="d-s" x="164" y="78">play · position 12.4 s</text>
+          <rect x="420" y="102" width="120" height="44" rx="8" fill="#F4F4F2" stroke="#111"/><text class="d-s" x="480" y="121" text-anchor="middle">is sender host?</text><text class="d-s" x="480" y="138" text-anchor="middle">save {t, playing, at}</text>
+          <path class="d-line" d="M480 168h326" marker-end="url(#sq)"/><text class="d-s" x="494" y="160">broadcast state</text>
+          <rect x="740" y="182" width="140" height="44" rx="8" class="d-acc"/><text class="d-s" x="810" y="201" text-anchor="middle">drift = now − t</text><text class="d-s" x="810" y="218" text-anchor="middle">|drift| &gt; 2 s → seek</text>
+          <path class="d-line" d="M810 256H484" marker-end="url(#sq)"/><text class="d-s" x="560" y="248">late join: request state</text>
+          <path class="d-line" d="M480 296h326" marker-end="url(#sq)"/><text class="d-s" x="494" y="288">state + elapsed since “at”</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">09 · Measure</p><h3>Goals &amp; KPIs</h3></div>
+      <div>
+        <div class="stats">
+          <div><b>&lt; 5 s</b><span>link → inside the room</span></div>
+          <div><b>≤ 1 s</b><span>drift between viewers</span></div>
+          <div><b>~1 s</b><span>camera → viewer latency</span></div>
+          <div><b>≥ 95%</b><span>cam/mic connect rate with TURN</span></div>
+        </div>
+        <p style="margin-top:16px;font-size:14.5px;color:var(--ink-2)">Retention signals after launch: average room length, share of rooms with 2+ people, and videos queued per session (hypothesis: sessions end because nobody knows what to watch next).</p>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">10 · Decisions</p><h3>Scope calls &amp; risks</h3></div>
+      <div>
+        <div class="decision">
+          <div><span class="eyebrow">Built</span><p>Video queue, flying emoji, 3-2-1 countdown and Open Graph link previews: cheap features that reuse the existing socket channel.</p></div>
+          <div><span class="eyebrow">Not built, and why</span><p>Push notifications (groups coordinate in Zalo; iPhones without a PWA install get nothing), voting on videos, SFU for large rooms (no large groups yet).</p></div>
+          <div><span class="eyebrow">Changed</span><p>Guest mode replaced by required sign-in (Supabase) to control abuse and enable the host “kick” rule.</p></div>
+        </div>
+        <div class="tbl" style="margin-top:28px"><table>
+          <thead><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td>Users share copyrighted content</td><td><span class="pill hi">High</span></td><td>Mandatory terms, takedown process, domain blocklist; declined to build extraction from pirate sites</td></tr>
+            <tr><td>Embed APIs change (TikTok, Facebook)</td><td><span class="pill md">Medium</span></td><td>One adapter per source; fall back to “web page” mode</td></tr>
+            <tr><td>Server restart drops rooms</td><td><span class="pill md">Medium</span></td><td>P2: persistent room state</td></tr>
+            <tr><td>WebRTC mesh overload in big rooms</td><td><span class="pill md">Medium</span></td><td>P3: SFU; MVP targets 2–8 cameras</td></tr>
+            <tr><td>TURN quota exceeded</td><td><span class="pill lo">Low</span></td><td>1,000 GB/month free tier monitored; self-hosted coturn as fallback</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    </div></div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= SPRICH ================= -->
+<section class="band case sprich" id="sprich">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <p class="num">BA 03</p>
+        <img class="ba-logo" src="img/sprich_mark.png" alt="Sprich! logo" width="64" height="64">
+        <h2>Sprich<i>!</i></h2>
+        <p class="pitch">A speaking coach for Vietnamese learners of German: talk out loud with an AI partner, get corrections, then drill grammar and vocabulary.</p>
+      </div>
+      <div class="meta">
+        <div><span class="eyebrow">Role</span><b>Product owner, BA, UI designer</b></div>
+        <div><span class="eyebrow">Timeline</span><b>Nov 2026 · 10 days to v1</b></div>
+        <div><span class="eyebrow">Platform</span><b>Web, desktop &amp; mobile</b></div>
+        <div><span class="eyebrow">Status</span><b class="live">Live, Google sign-in</b></div>
+        <div><span class="eyebrow">Levels</span><b>CEFR A1 → B2</b></div>
+        <div><span class="eyebrow">Visit</span><a href="https://deutsch.35.240.128.37.sslip.io" target="_blank" rel="noopener">Open Sprich! ↗</a></div>
+      </div>
+    </div>
+
+    <div class="crp"><div><h4>Challenge</h4><p>Learners can pass reading quizzes but freeze in real conversations, because nobody is there to talk to and tutors are expensive. Every AI call also costs money.</p></div><div><h4>Process</h4><p>Defined three modes (talk, grammar, vocabulary), designed a cost model where only conversation calls the AI, specified the structured reply format, and designed the Y2K sticker UI and logo.</p></div><div><h4>Result</h4><p>Live with Google sign-in, 120 grammar lessons, 51 vocabulary sets and natural German voices, plus an admin console so content and access change without a developer.</p></div></div>
+    <details class="deep"><summary><span class="cta-t"><span class="when-closed">How I did it</span><span class="when-open">Close</span></span><span class="cta-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
+    <div class="hs-wrap"><div class="hs-bar"><span class="hs-count">Step 01</span><div class="hs-nav"><button type="button" class="hs-prev" aria-label="Previous step">←</button><button type="button" class="hs-next" aria-label="Next step">→</button></div></div><div class="hs" tabindex="0">
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">01 · Problem</p><h3>Learners rarely speak</h3></div>
+      <div>
+        <p class="quote">Most learners can pass a reading quiz but freeze in a real conversation, because <em>nobody is there to talk to</em> and tutors are expensive.</p>
+        <div class="cols3" style="margin-top:28px">
+          <div class="note"><span class="tag">Pain</span><h4>No speaking partner</h4><p>Apps drill multiple choice; speaking practice needs a person and a schedule.</p></div>
+          <div class="note"><span class="tag">Pain</span><h4>Feedback is missing</h4><p>Learners don’t know which word they mispronounced or which case was wrong.</p></div>
+          <div class="note"><span class="tag">Constraint</span><h4>Tight budget</h4><p>Every AI call costs money, so content and voice had to be cheap by design.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">02 · Users</p><h3>Persona</h3></div>
+      <div class="cols2">
+        <div class="note"><span class="tag">Primary</span><h4>Vietnamese learner, A1–B2</h4><p>Preparing for a Goethe exam or a move to Germany. Studies on a phone in short sessions, prefers explanations in Vietnamese, wants to hear natural German voices.</p></div>
+        <div class="note"><span class="tag">Secondary</span><h4>Content admin</h4><p>Fixes lesson text, manages who can sign in, blocks abusive accounts and watches usage, without touching code.</p></div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">03 · Solution</p><h3>Three modes, one habit</h3><p>Each mode is a slide on the home carousel with its own start button.</p></div>
+      <div class="cols3">
+        <div class="note"><span class="tag">Speak</span><h4>Talk with Bún</h4><ul><li>Role-play by topic and level</li><li>Reply + translation + correction</li><li>Karaoke sample answer with blanks</li><li>Learner-made topics</li></ul></div>
+        <div class="note"><span class="tag">Learn</span><h4>Grammar</h4><ul><li>60 lessons per language, A1–B2</li><li>Multiple choice, fill-in</li><li>Word order, matching</li><li>Explanations in VI or EN</li></ul></div>
+        <div class="note"><span class="tag">Remember</span><h4>Vocabulary</h4><ul><li>51 word sets by level</li><li>Flashcards, quiz</li><li>Match, list view</li><li>Native-quality audio</li></ul></div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">04 · Structure</p><h3>Sitemap</h3><p>Learner app on the left, admin console behind an allow-list on the right.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 400" role="img" aria-label="Sprich sitemap">
+          <rect class="d-root" x="380" y="8" width="200" height="48" rx="10"/><text class="d-tw" x="480" y="38" text-anchor="middle">Sprich!</text>
+          <path class="d-line" d="M480 56v28M110 84h740M110 84v26M350 84v26M610 84v26M850 84v26"/>
+          <rect class="d-box" x="20" y="110" width="180" height="66" rx="10"/><text class="d-t" x="110" y="136" text-anchor="middle">Sign in</text><text class="d-s" x="110" y="157" text-anchor="middle">Google account</text>
+          <rect class="d-acc" x="250" y="110" width="200" height="66" rx="10"/><text class="d-t" x="350" y="136" text-anchor="middle">Home</text><text class="d-s" x="350" y="157" text-anchor="middle">4-slide carousel</text>
+          <rect class="d-box" x="510" y="110" width="200" height="66" rx="10"/><text class="d-t" x="610" y="136" text-anchor="middle">Settings</text><text class="d-s" x="610" y="157" text-anchor="middle">Level · voice · UI language</text>
+          <rect class="d-box" x="760" y="110" width="180" height="66" rx="10"/><text class="d-t" x="850" y="136" text-anchor="middle">Admin</text><text class="d-m" x="850" y="157" text-anchor="middle">/admin · allow-list</text>
+          <path class="d-line" d="M350 176v30M110 206h560M110 206v24M300 206v24M490 206v24M670 206v24"/>
+          <path class="d-line" d="M850 176v54"/>
+          <rect class="d-box" x="20" y="230" width="180" height="156" rx="10"/><text class="d-t" x="36" y="256">Talk</text><text class="d-s" x="36" y="280">Level → topic</text><text class="d-s" x="36" y="298">Chat with Bún</text><text class="d-s" x="36" y="316">Cheatsheet</text><text class="d-s" x="36" y="334">Custom topics</text><text class="d-acc-t" x="36" y="370">Only mode that calls AI</text>
+          <rect class="d-box" x="210" y="230" width="180" height="156" rx="10"/><text class="d-t" x="226" y="256">Grammar</text><text class="d-s" x="226" y="280">Level → lesson</text><text class="d-s" x="226" y="298">Explanation</text><text class="d-s" x="226" y="316">4 exercise types</text><text class="d-acc-t" x="226" y="370">Static JSON content</text>
+          <rect class="d-box" x="400" y="230" width="180" height="156" rx="10"/><text class="d-t" x="416" y="256">Vocabulary</text><text class="d-s" x="416" y="280">Level → word set</text><text class="d-s" x="416" y="298">Cards · quiz</text><text class="d-s" x="416" y="316">Match · list</text><text class="d-acc-t" x="416" y="370">Static JSON content</text>
+          <rect class="d-box" x="590" y="230" width="160" height="156" rx="10" stroke-dasharray="5 4"/><text class="d-t" x="606" y="256">Ask Bún</text><text class="d-s" x="606" y="280">Floating helper</text><text class="d-s" x="606" y="298">Donate: QR / IBAN</text><text class="d-acc-t" x="606" y="370">Coming soon</text>
+          <rect class="d-box" x="770" y="230" width="170" height="156" rx="10"/><text class="d-t" x="786" y="256">Console</text><text class="d-s" x="786" y="280">Overview · usage</text><text class="d-s" x="786" y="298">Users: block / unblock</text><text class="d-s" x="786" y="316">Access: all or list</text><text class="d-s" x="786" y="334">Content: edit lessons</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">05 · Logic</p><h3>One conversation turn</h3><p>The model answers in a fixed JSON shape so the UI can render reply, translation and correction separately.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 400" role="img" aria-label="Conversation turn sequence">
+          <defs><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+          <rect class="d-acc" x="30" y="12" width="170" height="40" rx="10"/><text class="d-t" x="115" y="37" text-anchor="middle">Learner’s browser</text>
+          <rect class="d-root" x="290" y="12" width="170" height="40" rx="10"/><text class="d-tw" x="375" y="37" text-anchor="middle">Sprich! server</text>
+          <rect class="d-box" x="540" y="12" width="170" height="40" rx="10"/><text class="d-t" x="625" y="37" text-anchor="middle">Claude Haiku</text>
+          <rect class="d-box" x="770" y="12" width="170" height="40" rx="10"/><text class="d-t" x="855" y="37" text-anchor="middle">Google TTS</text>
+          <path d="M115 52v340M375 52v340M625 52v340M855 52v340" stroke="#bbb" stroke-dasharray="4 5"/>
+          <rect x="40" y="64" width="150" height="40" rx="8" fill="#F4F4F2" stroke="#111"/><text class="d-s" x="115" y="82" text-anchor="middle">speech → text</text><text class="d-m" x="115" y="97" text-anchor="middle">WEB SPEECH API</text>
+          <path class="d-line" d="M115 128h256" marker-end="url(#sp)"/><text class="d-s" x="126" y="120">POST /api/chat {topic, level, history, lang}</text>
+          <path class="d-line" d="M375 158h246" marker-end="url(#sp)"/><text class="d-s" x="386" y="150">prompt + JSON schema</text>
+          <path class="d-line" d="M625 192H379" marker-end="url(#sp)"/><text class="d-s" x="400" y="184">{reply, translation, correction, suggestion}</text>
+          <path class="d-line" d="M375 222H119" marker-end="url(#sp)"/><text class="d-s" x="140" y="214">render turn</text>
+          <path class="d-line" d="M115 256h256" marker-end="url(#sp)"/><text class="d-s" x="126" y="248">GET /tts?text=…</text>
+          <path class="d-line" d="M375 286h476" marker-end="url(#sp)"/><text class="d-s" x="390" y="278">cache miss → Chirp 3 HD voice</text>
+          <path class="d-line" d="M855 314H379" marker-end="url(#sp)"/><text class="d-s" x="640" y="306">mp3 (cached on volume)</text>
+          <path class="d-line" d="M375 340H119" marker-end="url(#sp)"/><text class="d-s" x="140" y="332">audio plays</text>
+          <rect x="40" y="352" width="150" height="38" rx="8" class="d-acc"/><text class="d-s" x="115" y="375" text-anchor="middle">karaoke highlight</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">06 · Cost model</p><h3>Decisions that keep it cheap</h3></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Decision</th><th>Alternative</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Lessons and word sets pre-written as static JSON</td><td>Generate each lesson with AI on demand</td><td>Only conversation calls the API; grammar and vocabulary cost nothing per learner</td></tr>
+          <tr><td>Claude Haiku for conversation</td><td>Larger model</td><td>Fast replies for a speaking flow at a fraction of the price; structured output keeps quality checkable</td></tr>
+          <tr><td>Google Chirp 3 HD voices, cached server-side</td><td>Browser voice only</td><td>Browser German voices sounded robotic in testing; 1M characters/month free tier and caching keep spend near zero</td></tr>
+          <tr><td>Admin console with access modes</td><td>Edit .env and redeploy</td><td>Opening or restricting sign-ups and fixing content no longer needs a developer</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">07 · Interface</p><h3>Screens</h3><p>Y2K grid-paper style with sticker type and hard shadows. Bilingual VI / EN; 109 desktop and mobile frames in Figma.</p></div>
+      <div>
+        <div class="shots">
+          <figure class="shot"><img src="img/s_chat.jpg" alt="Sprich chat screen with Bún's reply, a pronunciation correction and the karaoke sample answer" loading="lazy" width="1200" height="844"><figcaption>Chat: correction chip and karaoke sample answer that lights up as you speak.</figcaption></figure>
+          <figure class="shot phone"><img src="img/s_mobile.jpg" alt="Sprich mobile chat screen" loading="lazy" width="390" height="844"><figcaption>Mobile chat.</figcaption></figure>
+        </div>
+        <div class="cols2" style="margin-top:14px">
+          <figure class="shot"><img src="img/s_home.jpg" alt="Sprich home screen with the speaking mode carousel" loading="lazy" width="1200" height="844"><figcaption>Home: mode carousel and topics by level.</figcaption></figure>
+          <figure class="shot"><img src="img/s_vocab.jpg" alt="Sprich vocabulary flashcard flipped" loading="lazy" width="1200" height="844"><figcaption>Vocabulary: flipped flashcard with audio.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="block block-h">
+      <div class="label"><p class="eyebrow">08 · Measure</p><h3>Content &amp; KPIs</h3></div>
+      <div>
+        <div class="stats">
+          <div><b>120</b><span>grammar lessons (60 VI + 60 EN)</span></div>
+          <div><b>51</b><span>vocabulary sets, A1–B2</span></div>
+          <div><b>45</b><span>topic cheatsheets</span></div>
+          <div><b>4</b><span>natural German voices</span></div>
+        </div>
+        <p style="margin-top:16px;font-size:14.5px;color:var(--ink-2)">Tracked next: weekly speaking minutes per learner, turns per conversation, lesson completion rate, 7-day return rate and AI cost per active learner.</p>
+      </div>
+    </div>
+    </div></div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ================= CHAPTER II · DESIGN ================= -->
+<section class="chapter design" id="design"><div class="wrap">
+  <p class="ch-no">Chapter II</p>
+  <h2 class="ch-title"><span>Product</span><span>Design</span></h2>
+  <p class="ch-lead">Interfaces, identities and icon systems. Every screen here was designed in Figma with components and tokens, then mocked up the way a client would see it.</p>
+</div><div class="ch-drift" aria-hidden="true">interfaces · logos · icons · mockups · systems · interfaces · logos · icons · mockups · systems ·</div></section>
+
+<section class="band case tama" id="tama-design">
+  <div class="wrap">
+    <div class="cs-head"><h3 class="cs-title">Tama.meme<br>product UI</h3><div class="cs-tags"><span>UI design</span><span>components</span><span>icons</span><b>D 01/12</b></div></div>
+    <p class="ds-lead">Seven screens for the token launchpad: home, create, trade, profile with referral, leaderboard and two modals, built on one set of colour tokens and components.</p>
+    <div class="bx"><figure data-t="a"><img src="img/mk_tama_1.jpg" alt="Tama.meme home page on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#0B0B0D"><img src="img/cr_tama_b.jpg" alt="Token cards on the home page" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="fs_tama_home.jpg|fs_tama_create.jpg|fs_tama_token.jpg|fs_tama_profile.jpg|fs_tama_leader.jpg|fs_tama_wallet.jpg|fs_tama_ref.jpg" data-caps="Home|Create token|Token · trade on the bonding curve|Profile · referral|Leaderboard|Modal · connect wallet|Modal · referral code" data-name="Tama.meme"><img src="img/fs_tama_create.jpg" alt="" loading="lazy"><span class="bf-t">View full screens</span><span class="bf-n">7 screens</span><i aria-hidden="true">↗</i></button><figure data-t="d"><img src="img/bt_tama_4.jpg" alt="Referral code card" loading="lazy"></figure><figure data-t="e" class="fit" style="--bg:#0B0B0D"><img src="img/cr_tama_e.jpg" alt="Leaderboard podium" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Tama.meme colour palette"><p><b>Tama.meme</b><span>Poppins</span></p><ul><li style="--c:#121016"><span>#121016</span></li><li style="--c:#8B5CF6"><span>#8B5CF6</span></li><li style="--c:#B4F06B"><span>#B4F06B</span></li><li style="--c:#F4F2FF"><span>#F4F2FF</span></li></ul></div><figure data-t="g"><img src="img/mk_tama_2.jpg" alt="Token trading page on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band paper case concept" id="prism">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Web design</p><h2>Prism <i>Studio</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Creative agency<br>website</h3><div class="cs-tags"><span>agency</span><span>branding</span><span>web</span><b>D 02/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>A small studio had strong work but a site that looked like a template. It needed to feel bright, confident and easy to scan for clients.</p></div><div><h4>Process</h4><p>Built the page around services, numbers and selected work, with soft gradients, a lime call-to-action and photography cut into playful cards.</p></div><div><h4>Result</h4><p>A long-scroll agency site with a clear path from what we do to let us talk.</p></div></div>
+    <div class="bx flip"><figure data-t="a"><img src="img/mk_prism_1.jpg" alt="Prism Studio site on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#FBF8F3"><img src="img/cr_prism_b.jpg" alt="What we do section" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_prism.jpg" data-caps="Home page" data-name="Prism Studio"><img src="img/w_prism.jpg" alt="" loading="lazy"><span class="bf-t">View full website</span><span class="bf-n">1 page</span><i aria-hidden="true">↗</i></button><button data-t="d" type="button" class="bx-scroll" data-full="w_prism.jpg" data-caps="Home page" data-name="Prism Studio"><span><img src="img/w_prism.jpg" alt="Prism Studio full page" loading="lazy"></span><em>Hover to scroll</em></button><figure data-t="e" class="fit" style="--bg:#FBF8F3"><img src="img/cr_prism_e.jpg" alt="Call-to-action banner" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Prism Studio colour palette"><p><b>Prism Studio</b><span>Outfit</span></p><ul><li style="--c:#FBF8F3"><span>#FBF8F3</span></li><li style="--c:#DAF474"><span>#DAF474</span></li><li style="--c:#FF6B3D"><span>#FF6B3D</span></li><li style="--c:#A78BFA"><span>#A78BFA</span></li><li style="--c:#1A1A1A"><span>#1A1A1A</span></li></ul></div><figure data-t="g"><img src="img/mk_prism_2.jpg" alt="Prism Studio on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band case concept" id="strata">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Web design</p><h2>Strata</h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Design practice<br>website</h3><div class="cs-tags"><span>studio</span><span>editorial</span><span>web</span><b>D 03/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>A product studio wanted a site that sells trust to founders: clear process, real numbers and work that speaks for itself.</p></div><div><h4>Process</h4><p>Paired a bold grotesk with an italic serif, used a quiet off-white grid, and laid out services, projects, pricing, team and FAQ in one story.</p></div><div><h4>Result</h4><p>An editorial, single-page site with pricing and contact built in.</p></div></div>
+    <div class="bx"><figure data-t="a"><img src="img/mk_strata_2.jpg" alt="Strata site on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#FAF9F5"><img src="img/cr_strata_b.jpg" alt="Studio numbers and photos" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_strata.jpg" data-caps="Home page" data-name="Strata"><img src="img/w_strata.jpg" alt="" loading="lazy"><span class="bf-t">View full website</span><span class="bf-n">1 page</span><i aria-hidden="true">↗</i></button><button data-t="d" type="button" class="bx-scroll" data-full="w_strata.jpg" data-caps="Home page" data-name="Strata"><span><img src="img/w_strata.jpg" alt="Strata full page" loading="lazy"></span><em>Hover to scroll</em></button><figure data-t="e" class="fit" style="--bg:#0E0F10"><img src="img/cr_strata_e.jpg" alt="Team section" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Strata colour palette"><p><b>Strata</b><span>Inter · Instrument Serif</span></p><ul><li style="--c:#FAF9F5"><span>#FAF9F5</span></li><li style="--c:#0D0D0F"><span>#0D0D0F</span></li><li style="--c:#2F5BFF"><span>#2F5BFF</span></li><li style="--c:#CFC9C2"><span>#CFC9C2</span></li><li style="--c:#3D3D67"><span>#3D3D67</span></li></ul></div><figure data-t="g"><img src="img/mk_strata_1.jpg" alt="Strata on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band paper case sprich" id="sprich-design">
+  <div class="wrap">
+    <div class="cs-head"><h3 class="cs-title">Sprich!<br>brand &amp; UI</h3><div class="cs-tags"><span>logo</span><span>Y2K UI</span><span>stickers</span><b>D 04/12</b></div></div>
+    <p class="ds-lead">Y2K sticker lettering, grid paper and airbrush colour: a language app that feels like a notebook you want to open, not homework.</p>
+    <div class="bx flip"><figure data-t="a"><img src="img/mk_sprich_1.jpg" alt="Sprich! on a laptop and a phone" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#FB9BE2"><img src="img/cr_sprich_b.jpg" alt="Grammar lesson with exercises" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="fs_sprich_home.jpg|s_chat.jpg|fs_sprich_lesson.jpg|fs_sprich_vocab.jpg|fs_sprich_sheet.jpg|s_vocab.jpg" data-caps="Home|Chat with Bún|Grammar lesson|Vocabulary list|Cheatsheet|Flashcard" data-name="Sprich!"><img src="img/fs_sprich_vocab.jpg" alt="" loading="lazy"><span class="bf-t">View full screens</span><span class="bf-n">6 screens</span><i aria-hidden="true">↗</i></button><figure data-t="d"><img src="img/mk_sprich_2.jpg" alt="Chat with Bún on a phone" loading="lazy"></figure><figure data-t="e" class="fit" style="--bg:#F3F4EF"><img src="img/cr_sprich_e.jpg" alt="Talk, grammar and vocabulary modes" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Sprich! colour palette"><p><b>Sprich!</b><span>Lilita One · Inter</span></p><ul><li style="--c:#FF4FA3"><span>#FF4FA3</span></li><li style="--c:#FFD23F"><span>#FFD23F</span></li><li style="--c:#2DD4BF"><span>#2DD4BF</span></li><li style="--c:#111111"><span>#111111</span></li><li style="--c:#F3F4EF"><span>#F3F4EF</span></li></ul></div><figure data-t="g"><img src="img/bt_sprich_3.jpg" alt="Talk to Bún poster" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band case drownie" id="drownie-design">
+  <div class="wrap">
+    <div class="cs-head"><h3 class="cs-title">Drownie<br>brand &amp; product</h3><div class="cs-tags"><span>logo</span><span>dark UI</span><span>mockups</span><b>D 05/12</b></div></div>
+    <p class="ds-lead">A squishy blob mascot that peeks at the screen with you, a dark cinema UI that lets the video glow, and a layout that works from a TV to a phone.</p>
+    
+    <div class="bx"><figure data-t="a"><img src="img/mk_drownie_1.jpg" alt="Drownie room on a laptop" loading="lazy"></figure><div data-t="b" class="bx-logo"><img src="img/drownie_icon.png" alt="Drownie app icon" loading="lazy"><span>App icon · from Figma</span></div><button type="button" data-t="c" class="bx-cta" data-full="dr_room.jpg|dr_mobile.jpg" data-caps="Room · synced video, cameras, chat|Home · create or join a room" data-name="Drownie"><img src="img/dr_room.jpg" alt="" loading="lazy"><span class="bf-t">View full screens</span><span class="bf-n">2 screens</span><i aria-hidden="true">↗</i></button><figure data-t="d"><img src="img/mk_drownie_2.jpg" alt="Drownie home screen on a phone" loading="lazy"></figure><figure data-t="e" class="fit" style="--bg:#67426E"><img src="img/cr_drownie_e.jpg" alt="Drownie logo, wordmark and colours" loading="lazy"></figure><div class="bx-pal" data-t="f" aria-label="Drownie colour palette"><p><b>Drownie</b><span>Custom wordmark · Inter</span></p><ul><li style="--c:#EA80FC"><span>#EA80FC</span></li><li style="--c:#F8CEFF"><span>#F8CEFF</span></li><li style="--c:#E239FF"><span>#E239FF</span></li><li style="--c:#0BDDE6"><span>#0BDDE6</span></li><li style="--c:#1C1C20"><span>#1C1C20</span></li></ul></div><figure data-t="g"><img src="img/mk_drownie_3.jpg" alt="Drownie room on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band paper case bubbo" id="bubbo">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Brand identity</p><h2>Bub<i>bo</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Sparkling soda<br>identity</h3><div class="cs-tags"><span>logo</span><span>colour</span><span>packaging</span><b>D 06/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>A small-batch fruit soda needed a name and look that feel playful on a shelf full of loud cans, and that stretch across many flavours.</p></div><div><h4>Process</h4><p>Explored chunky rounded type, built the wordmark and a “b” bubble mark, a flavour colour system, then tested it on cans and business cards.</p></div><div><h4>Result</h4><p>A complete identity: wordmark, mark, five-colour palette, flavour variants and packaging mockups ready for print.</p></div></div>
+    <div class="bx flip"><figure data-t="a"><img src="img/mk_bubbo_1.jpg" alt="Bubbo website on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#FD4F8A"><img src="img/cr_bubbo_b.jpg" alt="Seasonal flavours section" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_bubbo.jpg" data-caps="Home page" data-name="Bubbo"><img src="img/w_bubbo.jpg" alt="" loading="lazy"><span class="bf-t">View full website</span><span class="bf-n">1 page</span><i aria-hidden="true">↗</i></button><figure data-t="d"><img src="img/ph_bubbo_hand.jpg" alt="Berry Pop can in hand" loading="lazy"></figure><figure data-t="e" class="fit" style="--bg:#FFF9ED"><img src="img/cr_bubbo_e.jpg" alt="Core range section" loading="lazy"></figure><figure data-t="f"><img src="img/ph_bubbo_cards.jpg" alt="Bubbo business cards" loading="lazy"></figure><figure data-t="g"><img src="img/ph_bubbo_cans.jpg" alt="Berry Pop, Mint Lime and Yuzu cans" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band case velvet" id="velvet">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Brand identity</p><h2>Velvet <i>&amp;</i> Vow</h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Wedding studio<br>identity</h3><div class="cs-tags"><span>monogram</span><span>typography</span><span>stationery</span><b>D 07/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>A boutique wedding planner wanted to feel timeless and calm, not trendy, and needed one mark that works from a wax seal to a website.</p></div><div><h4>Process</h4><p>Designed an arched monogram with two leaning italic Vs and a gold ampersand, paired it with Cormorant Garamond, and built the stationery suite.</p></div><div><h4>Result</h4><p>Monogram, wordmark, palette and a full stationery set: invitation, envelope with wax seal, business card and place cards.</p></div></div>
+    <div class="bx"><figure data-t="a"><img src="img/mk_velvet_1.jpg" alt="Velvet &amp; Vow website on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#F7F0EA"><img src="img/cr_velvet_b.jpg" alt="Services section" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_velvet.jpg" data-caps="Home page" data-name="Velvet &amp; Vow"><img src="img/w_velvet.jpg" alt="" loading="lazy"><span class="bf-t">View full website</span><span class="bf-n">1 page</span><i aria-hidden="true">↗</i></button><button data-t="d" type="button" class="bx-scroll" data-full="w_velvet.jpg" data-caps="Home page" data-name="Velvet &amp; Vow"><span><img src="img/w_velvet.jpg" alt="Velvet &amp; Vow full page" loading="lazy"></span><em>Hover to scroll</em></button><figure data-t="e" class="fit" style="--bg:#F7F0EA"><img src="img/cr_velvet_e.jpg" alt="Gallery section" loading="lazy"></figure><figure data-t="f"><img src="img/ph_velvet_suite.jpg" alt="Wedding invitation suite" loading="lazy"></figure><figure data-t="g"><img src="img/bt_velvet_2.jpg" alt="Bridal bouquet" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band paper case concept" id="halo">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Web design</p><h2>Halo <i>Home</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Kitchen appliance<br>store</h3><div class="cs-tags"><span>e-commerce</span><span>product page</span><span>monochrome</span><b>D 08/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>A premium appliance brand sold through marketplaces and wanted its own store that feels as calm and considered as the products.</p></div><div><h4>Process</h4><p>Kept a proven catalogue layout, then rebuilt it in black, white and grey with a serif headline, large product photography and a clear spec table.</p></div><div><h4>Result</h4><p>Shop and product detail pages built from one component set, ready to extend to every category.</p></div></div>
+    <div class="bx flip"><figure data-t="a"><img src="img/mk_halo_2.jpg" alt="Halo product page on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#EEEFF3"><img src="img/cr_halo_b.jpg" alt="Air fryer product detail" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_halo1.jpg|w_halo2.jpg" data-caps="Shop|Product detail" data-name="Halo Home"><img src="img/w_halo1.jpg" alt="" loading="lazy"><span class="bf-t">View full screens</span><span class="bf-n">2 screens</span><i aria-hidden="true">↗</i></button><figure data-t="d" class="fit" style="--bg:#EEEFF3"><img src="img/cr_halo_d.jpg" alt="Product name, price and specs" loading="lazy"></figure><figure data-t="e" class="fit" style="--bg:#EEEFF3"><img src="img/cr_halo_e.jpg" alt="The Classic Collection" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Halo Home colour palette"><p><b>Halo Home</b><span>Times · Inter</span></p><ul><li style="--c:#0B0B0B"><span>#0B0B0B</span></li><li style="--c:#2B2B2B"><span>#2B2B2B</span></li><li style="--c:#8C8C8C"><span>#8C8C8C</span></li><li style="--c:#EEEFF3"><span>#EEEFF3</span></li><li style="--c:#FFFFFF"><span>#FFFFFF</span></li></ul></div><figure data-t="g"><img src="img/mk_halo_1.jpg" alt="Halo shop on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band case concept" id="nearby">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Web design</p><h2>Near<i>by</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Neighbourhood<br>marketplace</h3><div class="cs-tags"><span>community</span><span>marketplace</span><span>web</span><b>D 09/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>Local makers, events and shops were scattered across group chats. Neighbours needed one friendly place to find what is happening a few streets away.</p></div><div><h4>Process</h4><p>Mapped the content into four themes, designed a warm photo-led home page with category cards, weekly picks, a journal and a newsletter sign-up.</p></div><div><h4>Result</h4><p>A full home page that reads like a local magazine and works as a shop.</p></div></div>
+    <div class="bx"><figure data-t="a"><img src="img/mk_nearby_1.jpg" alt="Nearby home page on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#FFFFFF"><img src="img/cr_nearby_b.jpg" alt="Journal and newsletter section" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_nearby.jpg" data-caps="Home page" data-name="Nearby"><img src="img/w_nearby.jpg" alt="" loading="lazy"><span class="bf-t">View full website</span><span class="bf-n">1 page</span><i aria-hidden="true">↗</i></button><button data-t="d" type="button" class="bx-scroll" data-full="w_nearby.jpg" data-caps="Home page" data-name="Nearby"><span><img src="img/w_nearby.jpg" alt="Nearby full page" loading="lazy"></span><em>Hover to scroll</em></button><figure data-t="e" class="fit" style="--bg:#FFFFFF"><img src="img/cr_nearby_e.jpg" alt="Category cards" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Nearby colour palette"><p><b>Nearby</b><span>Fraunces · Inter</span></p><ul><li style="--c:#1F4D3A"><span>#1F4D3A</span></li><li style="--c:#F6F1E7"><span>#F6F1E7</span></li><li style="--c:#E56A3B"><span>#E56A3B</span></li><li style="--c:#C3AF93"><span>#C3AF93</span></li><li style="--c:#2E2E2E"><span>#2E2E2E</span></li></ul></div><figure data-t="g"><img src="img/mk_nearby_2.jpg" alt="Nearby on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band paper case concept" id="craftory">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Web design</p><h2>Craft<i>ory</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Artisan<br>marketplace</h3><div class="cs-tags"><span>e-commerce</span><span>marketplace</span><span>product page</span><b>D 10/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>Independent makers needed a shared storefront that sells everyday goods without losing the story behind each handmade piece.</p></div><div><h4>Process</h4><p>Designed a home page with promotions, categories and a dense product grid, plus a product page with gallery, options and shipping details.</p></div><div><h4>Result</h4><p>Home and product detail pages on one component library, from buy buttons to reviews.</p></div></div>
+    <div class="bx flip"><figure data-t="a"><img src="img/mk_craftory_1.jpg" alt="Craftory home page on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#241D4D"><img src="img/cr_craftory_b.jpg" alt="Free shipping banner and market" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_craftory1.jpg|w_craftory3.jpg" data-caps="Home|Product detail" data-name="Craftory"><img src="img/w_craftory1.jpg" alt="" loading="lazy"><span class="bf-t">View full screens</span><span class="bf-n">2 screens</span><i aria-hidden="true">↗</i></button><button data-t="d" type="button" class="bx-scroll" data-full="w_craftory1.jpg" data-caps="Home page" data-name="Craftory"><span><img src="img/w_craftory1.jpg" alt="Craftory full page" loading="lazy"></span><em>Hover to scroll</em></button><figure data-t="e" class="fit" style="--bg:#F7F3EA"><img src="img/cr_craftory_e.jpg" alt="Product grid" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Craftory colour palette"><p><b>Craftory</b><span>Inter</span></p><ul><li style="--c:#1E1B4A"><span>#1E1B4A</span></li><li style="--c:#F5B731"><span>#F5B731</span></li><li style="--c:#F7F3EA"><span>#F7F3EA</span></li><li style="--c:#5C5151"><span>#5C5151</span></li><li style="--c:#1A1A1A"><span>#1A1A1A</span></li></ul></div><figure data-t="g"><img src="img/mk_craftory_2.jpg" alt="Product page on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band case concept" id="sola">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Web design</p><h2>So<i>la</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">Hydration drink<br>website</h3><div class="cs-tags"><span>D2C</span><span>beverage</span><span>web</span><b>D 11/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>A new electrolyte drink needed a site that feels fresh and sunny and helps people pick a flavour quickly.</p></div><div><h4>Process</h4><p>Built a bright, photo-led page with flavour swatches, an ingredients block, a flavour picker and lifestyle stories.</p></div><div><h4>Result</h4><p>A full D2C landing page that moves from mood to product to checkout.</p></div></div>
+    <div class="bx"><figure data-t="a"><img src="img/mk_sola_1.jpg" alt="Sola site on a laptop" loading="lazy"></figure><figure data-t="b" class="fit" style="--bg:#C3B4A0"><img src="img/cr_sola_b.jpg" alt="Flavour picker" loading="lazy"></figure><button data-t="c" type="button" class="bx-cta" data-full="w_sola.jpg" data-caps="Home page" data-name="Sola"><img src="img/w_sola.jpg" alt="" loading="lazy"><span class="bf-t">View full website</span><span class="bf-n">1 page</span><i aria-hidden="true">↗</i></button><button data-t="d" type="button" class="bx-scroll" data-full="w_sola.jpg" data-caps="Home page" data-name="Sola"><span><img src="img/w_sola.jpg" alt="Sola full page" loading="lazy"></span><em>Hover to scroll</em></button><figure data-t="e" class="fit" style="--bg:#F4FAF6"><img src="img/cr_sola_e.jpg" alt="Flavours section" loading="lazy"></figure><div data-t="f" class="bx-pal" aria-label="Sola colour palette"><p><b>Sola</b><span>Inter</span></p><ul><li style="--c:#F7F1EA"><span>#F7F1EA</span></li><li style="--c:#FF8A5B"><span>#FF8A5B</span></li><li style="--c:#0F231A"><span>#0F231A</span></li><li style="--c:#C8B6F0"><span>#C8B6F0</span></li><li style="--c:#FFFFFF"><span>#FFFFFF</span></li></ul></div><figure data-t="g"><img src="img/mk_sola_2.jpg" alt="Sola on a desktop monitor" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="band paper case icons" id="icons">
+  <div class="wrap">
+    <div class="case-head"><div><p class="num">Iconography</p><h2>Tama <i>icons</i></h2></div></div>
+    <div class="cs-head block"><h3 class="cs-title">16 trading icons<br>for a launchpad</h3><div class="cs-tags"><span>grid</span><span>stroke</span><span>components</span><b>D 12/12</b></div></div>
+    <div class="crp"><div><h4>Challenge</h4><p>The launchpad mixed icons from several sets, so buttons and tabs looked inconsistent and some actions had no icon at all.</p></div><div><h4>Process</h4><p>Listed every action in the product, drew each icon on a 24 px grid with a 1.8 px rounded stroke, and added one violet accent dot that marks the action.</p></div><div><h4>Result</h4><p>A 16-icon set built as Figma components, named by action, so the product team swaps them in by name.</p></div></div>
+    <ul class="iconset" aria-label="Tama.meme icon set"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="5.5" class="dot"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Create token</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="14" r="5.5" class="dot"/><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V7Zm0 0V6a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 12h-4a2 2 0 0 0 0 4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Connect wallet</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="5.5" class="dot"/><path d="M4 20V4M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M6 18C10 17 14 12 18 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="14" cy="11.2" r="1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Bonding curve</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="7" r="5.5" class="dot"/><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Buy</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="17" r="5.5" class="dot"/><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Sell</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="8" r="5.5" class="dot"/><circle cx="7" cy="8" r="3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="17" cy="8" r="3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2 19c0-3 2.2-5 5-5s5 2 5 5M12 19c0-3 2.2-5 5-5s5 2 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Referral</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5.5" class="dot"/><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Leaderboard</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5.5" class="dot"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Profile</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5" class="dot"/><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="m20 20-4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Search tokens</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="9" r="5.5" class="dot"/><path d="M3 17l6-6 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Trending</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" class="dot"/><path d="M12 3c3.5 2.5 5 6 4.5 10.5L13 17h-2l-3.5-3.5C7 9 8.5 5.5 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="9.5" r="1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7.5 13.5 5 16l2 1M16.5 13.5 19 16l-2 1M10 20h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Launch</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5.5" class="dot"/><path d="M7 5v14M17 7v10M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="5.5" y="8" width="3" height="7" rx="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="10.5" y="6" width="3" height="5" rx="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="15.5" y="10" width="3" height="5" rx="1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Price chart</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="7" r="5.5" class="dot"/><path d="M12 3a9 9 0 1 0 9 9h-9V3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Holders</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="5.5" class="dot"/><path d="M3 12 12 3h8v8l-9 9-8-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="8" r="1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 13l4 4M10.5 10.5l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Fee discount</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="6" r="5.5" class="dot"/><path d="M6 8a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Live trades</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="5.5" class="dot"/><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 8v5M12 16.5v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="nm">Safety notice</span></li></ul>
+  </div>
+</section>
+
+
+
+
+
+<dialog id="viewer" aria-label="Full screens">
+  <div class="vw-bar"><div><b id="vw-t"></b><span id="vw-n"></span></div><button type="button" id="vw-x" aria-label="Close">Close ✕</button></div>
+  <div class="vw-body" id="vw-body" tabindex="0"></div>
+</dialog>
+<!-- ================= PROCESS ================= -->
+<section class="band paper" id="process">
+  <div class="wrap">
+    <h2 style="font-size:clamp(32px,4.4vw,60px);font-weight:500;letter-spacing:-.03em">A process you can rely on</h2>
+    <div class="proc">
+      <ol>
+        <li><span class="n">(01)</span><b>Discover</b><span>Talk to users and stakeholders, map the problem, list assumptions to test.</span></li>
+        <li><span class="n">(02)</span><b>Define</b><span>PRD, user stories with acceptance criteria, business rules and priorities.</span></li>
+        <li><span class="n">(03)</span><b>Model</b><span>Sitemap, flows, sequence and architecture diagrams before anything is built.</span></li>
+        <li><span class="n">(04)</span><b>Design</b><span>Wireframes, then Figma screens and components, reviewed in short loops.</span></li>
+        <li><span class="n">(05)</span><b>Deliver</b><span>Ship, measure against the KPIs, and keep the backlog honest.</span></li>
+      </ol>
+      <div class="ph"><img src="img/portrait.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#9A9A9F">Contact</p>
+    <h2 style="margin-top:14px">Let’s build<br>the next one.</h2>
+    <div class="row">
+      <p style="max-width:44ch;color:#CFCFD3">Open to Business Analyst and Product roles. Happy to walk through any PRD, diagram or Figma file in more detail.</p>
+      <a class="btn" href="https://github.com/OhMySaint" target="_blank" rel="noopener">GitHub · OhMySaint ↗</a>
+    </div>
+    <p class="giant" aria-hidden="true">son hoang</p>
+    <small>© 2026 Son Hoang · All rights reserved</small>
+  </div>
+</footer>
+<script>
+(()=>{const d=document.getElementById('viewer'),body=document.getElementById('vw-body'),t=document.getElementById('vw-t'),n=document.getElementById('vw-n');
+ const open=el=>{const files=el.dataset.full.split('|'),caps=(el.dataset.caps||'').split('|');t.textContent=el.dataset.name||'';n.textContent=files.length>1?files.length+' screens':'Full page';
+  body.innerHTML=files.map((f,i)=>`<figure>${caps[i]?`<figcaption><span>${String(i+1).padStart(2,'0')}</span>${caps[i]}</figcaption>`:''}<img src="img/${f}" alt="${(el.dataset.name||'')+' '+(caps[i]||'')}" loading="lazy"></figure>`).join('');
+  d.showModal();const st=+el.dataset.start||0;body.scrollTop=0;if(st)requestAnimationFrame(()=>{const fg=body.children[st];fg&&(body.scrollTop=fg.offsetTop-body.offsetTop-8)});document.documentElement.style.overflow='hidden'};
+ document.addEventListener('click',e=>{const el=e.target.closest('[data-full]');if(el){e.preventDefault();open(el)}});
+ const close=()=>d.close();document.getElementById('vw-x').addEventListener('click',close);
+ d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+ // floating index: highlight the section in view, open its chapter
+ (()=>{const toc=document.querySelector('.toc');if(!toc)return;const as=[...toc.querySelectorAll('a')];const secs=as.map(a=>document.querySelector(a.getAttribute('href')));const hero=document.querySelector('.hero');
+ const mark=()=>{const y=innerHeight*.4;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});
+  // prefer the deepest match: a project link wins over its chapter link when both are above the line
+  as.forEach((a,i)=>a.classList.toggle('on',i===k));toc.querySelectorAll('.grp').forEach(g=>g.classList.toggle('open',g.contains(as[k])));
+  const inPin=false;
+  toc.classList.toggle('hide',hero.getBoundingClientRect().bottom>innerHeight*.5||inPin)};
+ addEventListener('scroll',mark,{passive:true});mark()})();
+})();
+</script>
+
+
+<script>
+(()=>{
+ // horizontal step scrollers: pinned (desktop) or swipe (mobile)
+ const mq=matchMedia('(min-width:860px) and (prefers-reduced-motion:no-preference)');
+ document.querySelectorAll('.hs-wrap').forEach(w=>{
+  const bar=w.querySelector('.hs-bar'),hs=w.querySelector('.hs'),cnt=w.querySelector('.hs-count'),pv=w.querySelector('.hs-prev'),nx=w.querySelector('.hs-next');
+  const stage=document.createElement('div');stage.className='hs-stage';w.prepend(stage);stage.append(bar,hs);
+  const prog=document.createElement('div');prog.className='hs-progress';prog.innerHTML='<i></i>';stage.append(prog);const pi=prog.firstChild;
+  const items=[...hs.children],total=items.length,d=w.closest('details');
+  // wrap each slide's content so oversized slides can be scaled to fit
+  items.forEach(el=>{const f=document.createElement('div');f.className='fit';while(el.firstChild)f.append(el.firstChild);el.append(f);
+   // keep everything beside the label in one column so a tall label never opens gaps between rows
+   const kids=[...f.children];if(kids[0]&&kids[0].classList.contains('label')&&kids.length>2){const b=document.createElement('div');b.className='body';kids.slice(1).forEach(k=>{if(!(k.tagName==='DIV'&&!k.className&&!k.children.length))b.append(k);else k.remove()});f.append(b)}});
+  const fit=()=>{items.forEach(el=>{const f=el.firstChild;f.style.transform='';f.style.width='';f.style.marginBottom=''});hs.style.removeProperty('--sh');if(!w.classList.contains('pinned'))return;
+   const cap=Math.min(innerHeight-200,560);const H=Math.min(cap,Math.max(...items.map(el=>el.firstChild.offsetHeight)));hs.style.setProperty('--sh',H+'px');
+   items.forEach(el=>{const f=el.firstChild;let need=f.offsetHeight,k=1;if(need>H){k=H/need;for(let n=0;n<3;n++){f.style.width=(100/k)+'%';need=f.offsetHeight;k=Math.min(1,H/need)}}
+    // also shrink content that is wider than the slide (wide diagrams) so nothing is cut on the right
+    const fr=f.getBoundingClientRect(),sc=fr.width/Math.max(1,f.offsetWidth);let maxR=fr.right;f.querySelectorAll('img,svg,table,figure,li,p,div').forEach(n=>{const r=n.getBoundingClientRect();if(r.width)maxR=Math.max(maxR,r.right)});const over=(maxR-fr.left)/Math.max(1,fr.width);if(over>1.01)k=k/over;if(k<1){f.style.transform='scale('+k+')';f.style.marginBottom=(-need*(1-k))+'px'}
+    // final check on what is actually painted: shrink once more if anything still spills past the slide
+    const er=el.getBoundingClientRect(),cs=getComputedStyle(el),L=er.left+parseFloat(cs.paddingLeft),R=er.right-parseFloat(cs.paddingRight),T=f.getBoundingClientRect().top,B=T+H;let mr=0,mb=0;f.querySelectorAll('img,svg,table,figure,li').forEach(n=>{const r=n.getBoundingClientRect();if(r.width){mr=Math.max(mr,r.right);mb=Math.max(mb,r.bottom)}});const q=Math.min(1,(R-L)/Math.max(1,mr-L),H/Math.max(1,mb-T));if(q<.995){k=k*q*.98;f.style.transform='scale('+k+')';f.style.marginBottom=(-need*(1-k))+'px'}})};
+
+  const label=i=>{cnt.textContent='Step '+String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');pv.disabled=i===0;nx.disabled=i===total-1};
+  let dist=0;const pinned=()=>false; // slides scroll inside the card; the page keeps scrolling vertically
+  const layout=()=>{const on=mq.matches&&(!d||d.open);w.classList.toggle('pinned',on);if(on){w.style.height='';fit()}else{w.style.height='';hs.style.removeProperty('--tx');fit()}};
+  const prog01=()=>{const r=w.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,dist)))};
+  const tick=()=>{if(!pinned())return;const p=prog01();hs.style.setProperty('--tx',(-p*dist)+'px');pi.style.width=(p*100)+'%';label(Math.round(p*(total-1)))};
+  addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',layout);mq.addEventListener('change',layout);
+  // re-measure once images and fonts arrive, otherwise slides are sized too small and spill over
+  w.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>requestAnimationFrame(layout),{once:true})});addEventListener('load',layout);document.fonts&&document.fonts.ready.then(layout);
+  const cur=()=>{if(pinned())return Math.round(prog01()*(total-1));let i=0,b=1e9;items.forEach((el,k)=>{const x=Math.abs(el.offsetLeft-hs.offsetLeft-hs.scrollLeft);if(x<b){b=x;i=k}});return i};
+  let tgt=null,tt;const go=dl=>{const i=Math.min(total-1,Math.max(0,(tgt??cur())+dl));tgt=i;clearTimeout(tt);tt=setTimeout(()=>tgt=null,700);
+   if(pinned()){scrollTo({top:w.getBoundingClientRect().top+scrollY+dist*i/(total-1)+1,behavior:'smooth'})}else{hs.scrollTo({left:items[i].offsetLeft-hs.offsetLeft,behavior:'smooth'})}label(i)};
+  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+  hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  let t;hs.addEventListener('scroll',()=>{const m=hs.scrollWidth-hs.clientWidth;pi.style.width=(m>0?hs.scrollLeft/m*100:0)+'%';clearTimeout(t);t=setTimeout(()=>label(cur()),60)},{passive:true});
+  // mouse wheel over the card moves one slide at a time; at either end the page scrolls on as usual
+  let acc=0,lock=false;hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned')||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const m=hs.scrollWidth-hs.clientWidth;if((e.deltaY<0&&hs.scrollLeft<=0)||(e.deltaY>0&&hs.scrollLeft>=m-1))return;e.preventDefault();acc+=e.deltaY;if(lock||Math.abs(acc)<40)return;lock=true;hs.scrollBy({left:Math.sign(acc)*hs.clientWidth,behavior:'smooth'});acc=0;setTimeout(()=>{lock=false;acc=0},550)},{passive:false});
+  d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0)});layout();label(0);
+ });
+})();
+</script>
+
+
