@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <title>Son Hoang Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -429,8 +430,6 @@ details.deep{padding-bottom:0}details.deep[open]{padding-bottom:48px}
 .hs-wrap.pinned .hs>.block-h>.fit{grid-template-columns:minmax(220px,320px) minmax(0,1fr)!important}
 .hs-wrap.pinned .hs .fit>.label h3{font-size:clamp(34px,3.8vw,60px)!important;line-height:.95!important;letter-spacing:-.04em;margin-top:12px!important}
 .hs-wrap.pinned .hs .fit>.label p:not(.eyebrow){font-size:15px!important;max-width:30ch}
-.hs .label::after{content:"";display:block;width:clamp(80px,8vw,128px);aspect-ratio:1;margin-top:clamp(18px,3vh,36px);background:var(--doodle) no-repeat left center/contain}
-.hs>*:nth-child(4n+1){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 100c-3-24 3-42 13-50l-4-22 14 12c6-2 14-2 20 0l14-12-4 22c10 8 16 26 13 50z'/%3E%3Ccircle cx='54' cy='58' r='3'/%3E%3Ccircle cx='74' cy='58' r='3'/%3E%3Cpath d='M61 66l3 3 3-3M46 68H30M46 73l-14 5M82 68h16M82 73l14 5M102 96c14-2 14-22 2-24'/%3E%3C/svg%3E")}.hs>*:nth-child(4n+2){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 22l6 18 18 6-18 6-6 18-6-18-18-6 18-6zM84 60l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM30 88l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/svg%3E")}.hs>*:nth-child(4n+3){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 100c-6-26-4-52 6-64l-3-14 13 8c6-2 14-2 20 0l13-8-3 14c10 12 12 38 6 64z'/%3E%3Ccircle cx='50' cy='52' r='10'/%3E%3Ccircle cx='70' cy='52' r='10'/%3E%3Ccircle cx='51' cy='53' r='3'/%3E%3Ccircle cx='69' cy='53' r='3'/%3E%3Cpath d='M57 63l3 6 3-6M46 78q6 6 12 0M62 78q6 6 12 0M52 88q8 6 16 0M50 100v5M70 100v5'/%3E%3C/svg%3E")}.hs>*:nth-child(4n+4){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%238a8a93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 58l92-36-22 72-20-24zM64 70l42-48M64 70l-6 22 12-14'/%3E%3Cpath d='M12 92c10-6 20-4 26 2s16 6 22 0' stroke-dasharray='3 7'/%3E%3C/svg%3E")}
 .bx-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 120% at 30% 20%,#3b2147,#141417 70%)}
 .bx-logo img{width:auto;height:62%;filter:drop-shadow(0 18px 30px rgba(234,128,252,.35));transition:transform .6s cubic-bezier(.2,.8,.2,1)}.bx-logo:hover img{transform:rotate(-6deg) scale(1.04)}
 .bx-logo span{font:500 11px/1 var(--mono);color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em}
@@ -443,7 +442,7 @@ details.deep{padding-bottom:0}details.deep[open]{padding-bottom:48px}
 .toc .grp>ol{max-height:0;overflow:hidden;padding-left:12px;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
 .toc .grp.open>ol{max-height:420px}
 .toc .grp ol a{text-transform:none;letter-spacing:0;font-size:11px}
-@media (max-width:1560px){.toc a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}.toc:hover a span,.toc a.on span{opacity:1;transform:none}}
+@media (max-width:1560px){.toc a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}.toc:hover a span{opacity:1;transform:none}}
 @media (max-width:1100px){.toc{display:none}}
 .fit>.body{display:flex;flex-direction:column;gap:clamp(14px,2vh,24px);min-width:0}.fit>.body>*{margin-top:0!important}
 .journey{display:grid;grid-template-columns:minmax(200px,.72fr) minmax(0,1.6fr);gap:clamp(20px,3vw,44px);align-items:center}
@@ -591,10 +590,100 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
 .site-view img{display:block;width:100%;height:auto;transition:transform 9s cubic-bezier(.45,0,.55,1)}
 .site:hover .site-view img,.site:focus-visible .site-view img{transform:translateY(calc(-100% + clamp(340px,44vw,620px)))}
 @media (prefers-reduced-motion:reduce){.site-view img{transition:none}}
+.hs-count{font-size:14px}
+/* ================= case-study slides ================= */
+.hs-count{font:600 15px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--accent);white-space:pre}
+.hs-wrap.pinned{--slh:clamp(420px,calc(100svh - 290px),580px)}
+.hs>.sl{flex:0 0 88%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);justify-content:stretch!important;align-items:stretch!important;gap:clamp(12px,1.8vh,20px);scroll-snap-align:start;margin:0;padding:0;border:0}
+.hs-wrap.pinned .hs>.sl{flex:0 0 100%!important;box-sizing:border-box;height:var(--slh);display:grid!important;overflow:hidden;padding:0 2px!important;scroll-snap-stop:always}
+.sl-k{display:flex;align-items:center;gap:12px;margin:0;font:600 16px/1 var(--body);color:var(--accent)}
+.sl-k b{font-weight:600;color:var(--ink);opacity:.45;font-variant-numeric:tabular-nums}
+.sl-h{margin:0;font:600 clamp(28px,3vw,46px)/1.06 var(--display);letter-spacing:-.03em;max-width:40ch;text-wrap:balance}
+.sl-b{min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.sl-b>*{min-height:0}
+/* cards */
+.sl-cards{display:grid;gap:14px;grid-auto-rows:minmax(0,1fr)}
+.sl-cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sl-cards.c22{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.sl-c{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+.sl-c i{font:600 clamp(30px,3vw,44px)/1 var(--display);font-style:normal;letter-spacing:-.03em;color:var(--accent)}
+.sl-c b{font:600 clamp(20px,1.9vw,27px)/1.2 var(--display);letter-spacing:-.015em}
+.sl-c p{margin:0;font-size:clamp(15.5px,1.35vw,19px);line-height:1.5;color:var(--ink-2)}
+.sl-cards.c22 .sl-c{justify-content:flex-end}.sl-cards.c22 .sl-c i{margin-bottom:auto}
+.sl-prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,2.4vw,32px)}
+.sl-pl{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(14px,2vh,22px);min-height:0}
+.sl-lead{margin:0;font-size:clamp(18px,1.6vw,23px);line-height:1.45;color:var(--ink-2)}
+.sl-who{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:minmax(0,1fr);border-top:1px solid var(--ink)}
+.sl-who li{display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:1px solid var(--line);min-height:0}
+.sl-who b{font:600 clamp(17px,1.5vw,21px)/1.2 var(--display)}
+.sl-who span{font-size:clamp(14px,1.15vw,16.5px);line-height:1.4;color:var(--ink-2)}
+.sl-photo{margin:0;min-height:0;border-radius:18px;overflow:hidden;background:var(--paper)}
+.sl-photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* boards: the real diagrams on a white sheet */
+.sl-board.diagram{margin:0;display:flex;flex-direction:column;gap:8px;padding:clamp(12px,1.6vw,22px);border-radius:18px;overflow:hidden;min-height:0;height:100%;box-sizing:border-box}
+.sl-board.diagram svg{flex:1;min-height:0;width:100%;height:100%;min-width:0!important}
+.sl-board figcaption{margin:0;font-size:14.5px;color:#55555A}
+/* list + screenshot */
+.sl-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,2vw,28px)}
+.sl-wf{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2vw,24px)}
+.sl-list{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:minmax(0,1fr);border-top:1px solid var(--ink)}
+.sl-list li{display:grid;grid-template-columns:40px minmax(0,1fr);align-content:center;column-gap:4px;border-bottom:1px solid var(--line);min-height:0}
+.sl-list i{grid-row:span 2;font:600 14px/1.4 var(--body);font-style:normal;color:var(--accent)}
+.sl-list b{font:600 clamp(16px,1.35vw,19px)/1.25 var(--display)}
+.sl-list span{font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.35;color:var(--ink-2)}
+.sl-shot{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:10px}
+.sl-shot img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.sl-scr{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.6fr) minmax(0,1fr);gap:14px}
+.sl-scr2{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;min-height:0}
+/* tables */
+.sl-tbl{min-height:0;border-top:1px solid var(--ink)}
+.sl-tbl table{width:100%;height:100%;border-collapse:collapse;min-width:0}
+.sl-tbl th{font:600 14px/1.3 var(--body);text-transform:none;letter-spacing:0;color:var(--mute);text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}
+.sl-tbl td{font-size:clamp(14.5px,1.2vw,17.5px);line-height:1.4;padding:10px 18px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink-2)}
+.sl-tbl td:nth-child(2){color:var(--ink)}
+.sl-tbl .id{font-weight:600;color:var(--accent);white-space:nowrap}
+/* process + tools */
+.sl-proc{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2vw,28px)}
+.sl-steps{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:minmax(0,1fr);border-top:1px solid var(--ink);min-height:0}
+.sl-steps li{display:grid;grid-template-columns:44px minmax(150px,.8fr) minmax(0,1.4fr);align-items:center;gap:12px;border-bottom:1px solid var(--line);min-height:0}
+.sl-steps i{font:600 15px/1 var(--body);font-style:normal;color:var(--accent)}
+.sl-steps b{font:600 clamp(17px,1.5vw,21px)/1.2 var(--display)}
+.sl-steps p{margin:0;font-size:clamp(14px,1.15vw,16.5px);line-height:1.4;color:var(--ink-2)}
+.sl-tools{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,1.8vw,24px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px}
+.sl-tools>p{margin:0;font:600 15px/1 var(--body);color:var(--mute)}
+.sl-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;min-height:0}
+.sl-tl .lg{flex-direction:column;justify-content:center;gap:12px;border-radius:16px;padding:14px;font-size:16px}
+.sl-tl .lg img{width:clamp(34px,3.4vw,52px);height:clamp(34px,3.4vw,52px)}
+.sl-st{display:flex;flex-wrap:wrap;gap:8px}
+.lg{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111112;border:1px solid #E4E4E1;border-radius:99px;padding:7px 14px 7px 11px;font:600 14px/1 var(--body);white-space:nowrap}
+.lg img{width:18px;height:18px;display:block}
+/* outcome */
+.sl-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr) auto;gap:14px clamp(16px,2vw,24px)}
+.sl-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;min-height:0}
+.sl-nums div{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,22px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.sl-nums b{font:600 clamp(32px,3.6vw,58px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sl-nums span{font-size:clamp(14px,1.15vw,16.5px);line-height:1.35;color:var(--ink-2)}
+.sl-note{grid-column:1/-1;margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.45;color:var(--ink-2)}
+/* small screens: one column, natural height */
+@media (max-width:859px){
+ .sl-cards.c2,.sl-cards.c3,.sl-cards.c22,.sl-split,.sl-wf,.sl-out,.sl-scr,.sl-prob{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}
+ .sl-proc{grid-template-columns:minmax(0,1fr)}.sl-steps li{grid-template-columns:36px minmax(0,1fr);padding:10px 0}.sl-steps p{grid-column:2}
+ .sl-board.diagram{overflow-x:auto}.sl-board.diagram svg{min-width:640px!important;height:auto}
+ .sl-tbl{overflow-x:auto}.sl-tbl table{min-width:620px}
+ .hs>.sl{align-self:flex-start}.sl-b{grid-template-rows:auto}
+ .sl-cards,.sl-who,.sl-list,.sl-steps,.sl-nums,.sl-scr2{grid-auto-rows:auto!important;grid-template-rows:none!important}
+ .sl-photo img{height:auto}.sl-tl .lg{flex-direction:row;padding:10px 14px}.sl-tl .lg img{width:22px;height:22px}
+}
+/* ================= light mode ================= */
+html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#111112;--ink-2:#3D3D43;--mute:#6E6E74;--line:#D6D5CF;--hair:#E2E1DB;color-scheme:light}
+.theme-t{position:fixed;bottom:clamp(12px,1.4vw,20px);left:clamp(12px,1.4vw,20px);z-index:60;font:600 13px/1 var(--body);color:var(--ink);background:color-mix(in srgb,var(--wall) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:10px 16px;cursor:pointer;transition:background .25s,color .25s}
+.theme-t:hover{background:var(--ink);color:var(--wall)}
+.theme-t:focus-visible{outline:2px solid var(--accent,#8B5CF6);outline-offset:3px}
 </style>
 
 <!-- ================= HERO ================= -->
 <nav class="toc" aria-label="On this page"><ol><li><a href="#top"><span>Home</span></a></li><li><a href="#creds"><span>Education</span></a></li><li><a href="#about"><span>About</span></a></li><li><a href="#work"><span>Projects</span></a></li><li><a href="#ba"><span>Business Analysis</span></a></li><li><a href="#design"><span>Product Design</span></a></li><li><a href="#process"><span>Process</span></a></li><li><a href="#contact"><span>Contact</span></a></li></ol></nav>
+<button class="theme-t" type="button" aria-pressed="false">Light mode</button>
 <header class="hero" id="top">
   <div class="frame">
     <nav aria-label="Primary">
@@ -745,36 +834,10 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
     <div class="crp"><div><h4>Challenge</h4><p>Ronin was opening up to third-party builders. Guilds and communities wanted their own tokens, but launching one meant writing contracts and arranging liquidity. Moku needed a launchpad anyone could use in minutes.</p></div><div><h4>Process</h4><p>Mapped users and the launch flow, wrote business rules for fees and referrals, specified the bonding-curve trading screen, designed create, trade, profile and leaderboard screens and a 16-icon set.</p></div><div><h4>Result</h4><p>Launched on 21 January 2025 as the first fair-launch token platform on Ronin, covered by the Ronin blog, Decrypt and GamesBeat. Create a token with a form and one wallet signature.</p></div></div>
     <details class="deep"><summary><span class="cta-t"><span class="when-closed">How I did it</span><span class="when-open">Close</span></span><span class="cta-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
     <div class="hs-wrap"><div class="hs-bar"><span class="hs-count">Step 01</span><div class="hs-nav"><button type="button" class="hs-prev" aria-label="Previous step">←</button><button type="button" class="hs-next" aria-label="Next step">→</button></div></div><div class="hs" tabindex="0">
-    <figure class="shot block" style="margin-top:clamp(40px,5vw,64px)"><img src="img/t_cover.jpg" alt="Tama Meme by Moku is live, launch banner with the Tama Mart shop" loading="lazy" width="1400" height="788"><figcaption>Launch banner. Tama Mart, the convenience store from Moku’s game world, is where the Ratz trade tokens after dark.</figcaption></figure>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">01 · Context</p><h3>Ronin was opening up</h3></div>
-      <div>
-        <p class="quote">Guilds, games and communities on Ronin wanted their own tokens, but launching one meant writing contracts and seeding liquidity. Tama.meme made it <em>a form and a wallet signature</em>.</p>
-        <div class="cols3" style="margin-top:28px">
-          <div class="note"><span class="tag">Goal</span><h4>Launch in seconds</h4><p>Name, ticker, image, description. No code, no liquidity to arrange.</p></div>
-          <div class="note"><span class="tag">Principle</span><h4>Fair launch</h4><p>No presale or team allocation: every buyer, creator included, buys on the same curve.</p></div>
-          <div class="note"><span class="tag">Growth</span><h4>Built-in referrals</h4><p>Communities that bring traders share in the trading fees, for life.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">02 · Users</p><h3>Who it serves</h3></div>
-      <div class="tbl"><table>
-        <thead><tr><th>User</th><th>Goal</th><th>What they need from the product</th></tr></thead>
-        <tbody>
-          <tr><td>Creator (guild, game, community)</td><td>Launch a token for their community</td><td>Short create form, clear fee, shareable token page</td></tr>
-          <tr><td>Trader</td><td>Find new tokens early and trade fast</td><td>Live activity, sort and search, quick buy / sell</td></tr>
-          <tr><td>Referrer (KOL, guild lead)</td><td>Earn from the traders they bring</td><td>Personal code, earnings visible on the profile</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">03 · Structure</p><h3>Sitemap</h3><p>The four areas I owned are highlighted.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 360" role="img" aria-label="Tama.meme sitemap">
+    <article class="sl " data-k="Problem"><h3 class="sl-h">Launching a token on Ronin took a developer.</h3><div class="sl-b"><div class="sl-prob"><div class="sl-pl"><p class="sl-lead">Guilds, games and communities on Ronin wanted their own tokens, but launching one meant writing contracts and seeding liquidity. Moku wanted a launchpad anyone could use in minutes.</p><ul class="sl-who"><li><b>Creators</b><span>Guilds, games and communities that want a token for their members, without code.</span></li><li><b>Traders</b><span>People who want to find new tokens early and buy or sell in a few taps.</span></li><li><b>Referrers</b><span>KOLs and guild leads who bring traders and want a share of what they trade.</span></li></ul></div><figure class="sl-photo"><img src="img/mk_tama_1.jpg" alt="Tama.meme home page on a laptop" loading="lazy" width="1536" height="1024"></figure></div></div></article>
+    <article class="sl " data-k="Challenge"><h3 class="sl-h">Fast for creators, fair for traders, safe for Ronin.</h3><div class="sl-b"><div class="sl-cards c22"><div class="sl-c"><i>01</i><b>No code, no liquidity</b><p>A token had to go live from a simple form, with nothing to deploy or fund by hand.</p></div><div class="sl-c"><i>02</i><b>Fair from the first trade</b><p>No presale and no team allocation: the creator buys on the same curve as everyone else.</p></div><div class="sl-c"><i>03</i><b>Growth without gaming</b><p>Referral rewards had to pull in whole communities without letting users hop between codes.</p></div><div class="sl-c"><i>04</i><b>Trust on a new network</b><p>As the first third-party token platform on Ronin, it had to say clearly that tokens carry no Ronin, Sky Mavis or Axie endorsement.</p></div></div></div></article>
+    <article class="sl " data-k="Approach"><h3 class="sl-h">One form, one signature, rules anyone can test.</h3><div class="sl-b"><div class="sl-cards c22"><div class="sl-c"><i>01</i><b>A form and a wallet signature</b><p>Name, ticker, image, description. Links and a first buy sit behind “more options”. The token trades the moment it is signed.</p></div><div class="sl-c"><i>02</i><b>A bonding curve for everyone</b><p>Price follows one curve for all buyers. The token page shows curve progress, trades and holders.</p></div><div class="sl-c"><i>03</i><b>Referrals as testable rules</b><p>BR-01 to BR-05: one code per profile, 5% off fees, a lifetime 5% share and a 7-day lock on switching referrer.</p></div><div class="sl-c"><i>04</i><b>A market that feels alive</b><p>A running ticker of buys across all tokens and a sortable token grid keep the home page moving.</p></div></div></div></article>
+    <article class="sl wide" data-k="Model · Sitemap"><h3 class="sl-h">Sitemap: the four areas I owned</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 360" role="img" aria-label="Tama.meme sitemap">
           <rect class="d-root" x="380" y="8" width="200" height="48" rx="10"/><text class="d-tw" x="480" y="38" text-anchor="middle">tama.meme</text>
           <path class="d-line" d="M480 56v28M100 84h760M100 84v26M290 84v26M480 84v26M670 84v26M860 84v26"/>
           <rect class="d-acc" x="20" y="110" width="160" height="230" rx="10"/><text class="d-t" x="36" y="136">Home</text>
@@ -787,30 +850,9 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
           <text class="d-s" x="606" y="160">My code (referral)</text><text class="d-s" x="606" y="178">Referrer settings</text><text class="d-s" x="606" y="196">Tokens created</text><text class="d-s" x="606" y="214">Holdings</text><text class="d-s" x="606" y="232">Leaderboard</text><text class="d-acc-t" x="606" y="324">Owned · referral</text>
           <rect class="d-box" x="780" y="110" width="160" height="230" rx="10"/><text class="d-t" x="796" y="136">Help</text>
           <text class="d-s" x="796" y="160">How it works</text><text class="d-s" x="796" y="178">Referral program</text><text class="d-s" x="796" y="196">Support</text><text class="d-s" x="796" y="214">Disclaimer</text>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">04 · Journey</p><h3>Create a token</h3><p>The launch flow as shipped, from wallet to live token.</p></div>
-      <div class="journey">
-        <ol class="jsteps">
-          <li><i>01</i><b>Connect wallet</b><span>Ronin Wallet</span></li>
-          <li><i>02</i><b>Referral code</b><span>Optional, 5% off fees</span></li>
-          <li><i>03</i><b>Create</b><span>From the home banner</span></li>
-          <li><i>04</i><b>Token details</b><span>Name, ticker, image, description</span></li>
-          <li><i>05</i><b>Links</b><span>Website and socials, optional</span></li>
-          <li><i>06</i><b>First buy</b><span>Optional amount in RON</span></li>
-          <li><i>07</i><b>Sign &amp; launch</b><span>Token is tradable at once</span></li>
-        </ol>
-        <figure class="shot"><img src="img/t_create_form.jpg" alt="Start a New Token form with image upload, name, ticker, description, links, first buy and live preview" loading="lazy" width="1240" height="855"><figcaption>Name and ticker required · image JPG, PNG, WEBP or GIF, max 2 MB, 150–4096 px · links and first buy behind “more options”.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">05 · Logic</p><h3>Launch sequence</h3><p>Simplified. Contract parameters are left out.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 340" role="img" aria-label="Token launch sequence">
+        </svg><figcaption>Highlighted: Home discovery, Create token, Token page and Profile.</figcaption></figure></div></article>
+    <article class="sl " data-k="Model · Flow"><h3 class="sl-h">Create-a-token flow, as shipped</h3><div class="sl-b"><div class="sl-split"><ol class="sl-list"><li><i>01</i><b>Connect wallet</b><span>Ronin Wallet</span></li><li><i>02</i><b>Referral code</b><span>Optional, 5% off fees</span></li><li><i>03</i><b>Create</b><span>From the home banner</span></li><li><i>04</i><b>Token details</b><span>Name, ticker, image, description</span></li><li><i>05</i><b>Links</b><span>Website and socials, optional</span></li><li><i>06</i><b>First buy</b><span>Optional amount in RON</span></li><li><i>07</i><b>Sign &amp; launch</b><span>Tradable at once</span></li></ol><figure class="sl-shot"><img src="img/t_create_form.jpg" alt="Start a New Token form with image upload, name, ticker, description, links, first buy and live preview" loading="lazy" width="1240" height="855"></figure></div></div></article>
+    <article class="sl wide" data-k="Model · Sequence"><h3 class="sl-h">Launch sequence across app, wallet and contract</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 340" role="img" aria-label="Token launch sequence">
           <defs><marker id="tq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
           <rect class="d-acc" x="20" y="12" width="160" height="40" rx="10"/><text class="d-t" x="100" y="37" text-anchor="middle">Creator</text>
           <rect class="d-root" x="260" y="12" width="160" height="40" rx="10"/><text class="d-tw" x="340" y="37" text-anchor="middle">Tama web app</text>
@@ -824,43 +866,10 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
           <path class="d-line" d="M580 226h256" marker-end="url(#tq)"/><text class="d-s" x="592" y="218">create token + bonding curve</text>
           <path class="d-line" d="M840 260H344" marker-end="url(#tq)"/><text class="d-s" x="560" y="252">token address + first trade</text>
           <rect x="252" y="276" width="176" height="44" rx="8" class="d-acc"/><text class="d-s" x="340" y="295" text-anchor="middle">token page goes live</text><text class="d-s" x="340" y="311" text-anchor="middle">trade appears in ticker</text>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">06 · Trading</p><h3>Live market feel</h3><p>A running ticker of buys across all tokens keeps the home page moving and nudges discovery.</p></div>
-      <div class="cols2">
-        <figure class="shot"><img src="img/t_home_top.jpg" alt="Tama.meme home page header with live trade ticker and Start a new coin banner" loading="lazy" width="1440" height="540"><figcaption>Header ticker: “… bought 913.72k of NOTOUCHIE”.</figcaption></figure>
-        <figure class="shot"><img src="img/cr_tama_b.jpg" alt="Tama.meme token cards with sort, order and search" loading="lazy" width="960" height="450"><figcaption>Token grid with sort by activity, order and search.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">07 · Business rules</p><h3>Referral program</h3><p>Written as testable rules so dev, QA and support read the same thing.</p></div>
-      <div class="tbl"><table>
-        <thead><tr><th>ID</th><th>Rule</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td class="id">BR-01</td><td>Every profile has one unique referral code under “My Code”</td><td>Shown on the Profile page, copyable</td></tr>
-          <tr><td class="id">BR-02</td><td>A trader using a code gets 5% off their trading fees</td><td>Code entered at sign-up or added later in the profile</td></tr>
-          <tr><td class="id">BR-03</td><td>The code owner earns 5% of that trader’s trading fees, for life</td><td>Earnings visible to the referrer</td></tr>
-          <tr><td class="id">BR-04</td><td>A user can change their referrer at most once every 7 days</td><td>Prevents code-hopping to game rewards</td></tr>
-          <tr><td class="id">BR-05</td><td>Links of the form tama.meme/?referral=&lt;code&gt; prefill the code</td><td>Makes codes shareable on X and Discord</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">08 · Launch</p><h3>Go-to-market</h3></div>
-      <div class="shots" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center">
-        <figure class="shot"><img src="img/t_open.jpg" alt="Tama Meme grand opening poster dated January 21" loading="lazy" width="545" height="608"></figure>
-        <div class="decision" style="grid-template-columns:1fr">
-          <div><span class="eyebrow">Launch</span><p>Grand opening on 21 January 2025, announced by Ronin as “a taste of Open Ronin”, the first third-party token platform on the network.</p></div>
-          <div><span class="eyebrow">Activation</span><p>Referral codes shared by guilds and creators from day one, plus a trading competition with prize pools to seed early activity.</p></div>
-          <div><span class="eyebrow">Trust</span><p>Clear disclaimer that launched tokens carry no endorsement from Ronin, Sky Mavis or Axie Infinity.</p></div>
-        </div>
-      </div>
-    </div>
+        </svg><figcaption>Simplified. Contract parameters are left out.</figcaption></figure></div></article>
+    <article class="sl " data-k="Requirements"><h3 class="sl-h">Referral rules that dev, QA and support read the same way</h3><div class="sl-b"><div class="sl-tbl"><table><thead><tr><th>ID</th><th>Rule</th><th>Notes</th></tr></thead><tbody><tr><td><span class="id">BR-01</span></td><td>Every profile has one unique referral code under “My Code”</td><td>Shown on the Profile page, copyable</td></tr><tr><td><span class="id">BR-02</span></td><td>A trader using a code gets 5% off their trading fees</td><td>Entered at sign-up or added later in the profile</td></tr><tr><td><span class="id">BR-03</span></td><td>The code owner earns 5% of that trader’s fees, for life</td><td>Earnings visible to the referrer</td></tr><tr><td><span class="id">BR-04</span></td><td>A user can change referrer at most once every 7 days</td><td>Stops code-hopping to game rewards</td></tr><tr><td><span class="id">BR-05</span></td><td>Links like tama.meme/?referral=&lt;code&gt; prefill the code</td><td>Makes codes shareable on X and Discord</td></tr></tbody></table></div></div></article>
+    <article class="sl " data-k="Process &amp; tools"><h3 class="sl-h">From scope to launch, Aug 2024 – Jan 2025</h3><div class="sl-b"><div class="sl-proc"><ol class="sl-steps"><li><i>01</i><b>Define scope</b><p>Create, trade, referral, profile and leaderboard.</p></li><li><i>02</i><b>User stories</b><p>Creator, trader and referrer goals, story by story.</p></li><li><i>03</i><b>Requirements</b><p>BRD / SRS for launch and trading; rules BR-01–05.</p></li><li><i>04</i><b>Flows &amp; BPMN</b><p>Create-a-token flow and the launch sequence.</p></li><li><i>05</i><b>Mockups</b><p>Wireframes and prototypes in Figma, plus a 16-icon set.</p></li><li><i>06</i><b>Launch</b><p>Grand opening with referral codes and a trading competition.</p></li></ol><div class="sl-tools"><p>Tools</p><div class="sl-tl"><span class="lg"><img src="img/logos/figma.svg" alt="" width="18" height="18">Figma</span><span class="lg"><img src="img/logos/jira.svg" alt="" width="18" height="18">Jira</span><span class="lg"><img src="img/logos/confluence.svg" alt="" width="18" height="18">Confluence</span></div><p>Platform</p><div class="sl-st"><span class="lg">Ronin</span><span class="lg">Ronin Wallet</span><span class="lg">Bonding curve</span></div></div></div></div></article>
+    <article class="sl " data-k="Outcome"><h3 class="sl-h">Live on 21 January 2025</h3><div class="sl-b"><div class="sl-out"><div class="sl-nums"><div><b>60,000+</b><span>wallets onboarded within days</span></div><div><b>7,800+</b><span>memecoins created within days</span></div><div><b>1st</b><span>fair-launch token platform on Ronin</span></div><div><b>3</b><span>press stories: Ronin blog, Decrypt, GamesBeat</span></div></div><figure class="sl-photo"><img src="img/t_cover.jpg" alt="Tama Meme by Moku is live, launch banner with the Tama Mart shop" loading="lazy" width="1400" height="788"></figure><p class="sl-note">Announced by Ronin as “a taste of Open Ronin”. My scope shipped: create, trade, referral, profile and leaderboard.</p></div></div></article>
     </div></div>
     </details>
   </div>
@@ -889,35 +898,10 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
     <div class="crp"><div><h4>Challenge</h4><p>Friends who live apart juggle a streaming app, a call and a group chat, then drift out of sync. Existing watch-party tools need extensions, run on desktop only and have no cameras.</p></div><div><h4>Process</h4><p>Wrote the PRD and user stories, mapped the room and sync logic, designed the dark UI and the mascot logo, then built and deployed it on a single cloud VM.</p></div><div><h4>Result</h4><p>Live product with sign-in, synced playback across YouTube, TikTok, Facebook and more, cameras, chat and ~1 s live streaming from a DJI camera. MVP shipped in 3 days.</p></div></div>
     <details class="deep"><summary><span class="cta-t"><span class="when-closed">How I did it</span><span class="when-open">Close</span></span><span class="cta-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
     <div class="hs-wrap"><div class="hs-bar"><span class="hs-count">Step 01</span><div class="hs-nav"><button type="button" class="hs-prev" aria-label="Previous step">←</button><button type="button" class="hs-next" aria-label="Next step">→</button></div></div><div class="hs" tabindex="0">
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">01 · Problem</p><h3>Watching apart takes four apps</h3></div>
-      <div>
-        <p class="quote">Friends who live apart stitch together a streaming app, a call app and a group chat, then count <em>“3, 2, 1, play”</em> and drift out of sync within minutes.</p>
-        <div class="cols3" style="margin-top:28px">
-          <div class="note"><span class="tag">Pain</span><h4>Out of sync</h4><p>Manual countdowns drift; nobody knows who paused or rewound.</p></div>
-          <div class="note"><span class="tag">Gap</span><h4>Existing tools are narrow</h4><p>Watch-party extensions need installs, run on desktop only and lack built-in cam/mic.</p></div>
-          <div class="note"><span class="tag">Niche</span><h4>Private live streams</h4><p>Creators filming on DJI cameras want a private, ~1 s latency stream for friends, not a public 10–20 s broadcast.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">02 · Users</p><h3>Personas</h3><p>Primary: a friend group of 3–8 who invite each other through Zalo and Messenger.</p></div>
-      <div class="tbl"><table>
-        <thead><tr><th>Persona</th><th>Core need</th><th>Must-have features</th></tr></thead>
-        <tbody>
-          <tr><td>Friend group / long-distance couple</td><td>Watch YouTube, TikTok or Facebook together and talk while watching</td><td>Sync, cam/mic, chat, works on phones</td></tr>
-          <tr><td>Session host</td><td>Control the session without disruption</td><td>Host-only playback, mute / kick, layouts</td></tr>
-          <tr><td>Creator / traveller</td><td>Stream from a DJI camera to a private group with low delay</td><td>RTMP ingest, WebRTC playback, streamer mode</td></tr>
-          <tr><td>VN &amp; international users</td><td>Use the app in their own language</td><td>Full EN / VI, including server messages</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">03 · Structure</p><h3>Sitemap</h3><p>Everything that matters happens inside one room URL, so the room carries most of the scope.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 390" role="img" aria-label="Drownie sitemap">
+    <article class="sl " data-k="Problem"><h3 class="sl-h">Watching together, apart, takes four apps.</h3><div class="sl-b"><div class="sl-prob"><div class="sl-pl"><p class="sl-lead">Friends who live apart stitch together a streaming app, a call and a group chat, count “3, 2, 1, play”, and drift out of sync within minutes.</p><ul class="sl-who"><li><b>Friend groups of 3–8</b><span>Watch YouTube, TikTok or Facebook together and talk while watching. Invites go through Zalo and Messenger.</span></li><li><b>The session host</b><span>Controls play, pause and seek for everyone, and can mute or remove people.</span></li><li><b>Creators on the move</b><span>Stream a DJI camera to a private group with about one second of delay.</span></li></ul></div><figure class="sl-photo"><img src="img/mk_drownie_3.jpg" alt="Drownie room with four friends on camera" loading="lazy" width="1536" height="1024"></figure></div></div></article>
+    <article class="sl " data-k="Challenge"><h3 class="sl-h">Sync, video calls and copyright, on one small server.</h3><div class="sl-b"><div class="sl-cards c22"><div class="sl-c"><i>01</i><b>Every source plays differently</b><p>YouTube, TikTok and Facebook each have their own player API, and those APIs change.</p></div><div class="sl-c"><i>02</i><b>Cameras across any network</b><p>Calls must connect Wi-Fi to 4G behind strict NATs, without paying for a media server.</p></div><div class="sl-c"><i>03</i><b>Copyright exposure</b><p>People can paste anything. The product needed terms, a takedown path and a firm no to pirate sites.</p></div><div class="sl-c"><i>04</i><b>One VM, three days</b><p>The MVP had to run on a single small cloud VM and ship in three days.</p></div></div></div></article>
+    <article class="sl " data-k="Approach"><h3 class="sl-h">One room link, one source of truth.</h3><div class="sl-b"><div class="sl-cards c22"><div class="sl-c"><i>01</i><b>Everything lives in one room URL</b><p>/r/code goes into the group chat. Player, cameras, chat and queue all live inside that room.</p></div><div class="sl-c"><i>02</i><b>The server owns playback</b><p>The host plays, pauses and seeks. Viewers more than 2 seconds off are pulled back automatically.</p></div><div class="sl-c"><i>03</i><b>One adapter per video source</b><p>Links are parsed to the right player. Unknown sources fall back to a web-page mode.</p></div><div class="sl-c"><i>04</i><b>Peer-to-peer calls, sign-in required</b><p>A WebRTC mesh with TURN keeps server bandwidth near zero. Sign-in makes mute and kick enforceable.</p></div></div></div></article>
+    <article class="sl wide" data-k="Model · Sitemap"><h3 class="sl-h">Sitemap: the room carries most of the scope</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 390" role="img" aria-label="Drownie sitemap">
           <rect class="d-root" x="370" y="8" width="220" height="48" rx="10"/><text class="d-tw" x="480" y="38" text-anchor="middle">Drownie</text>
           <path class="d-line" d="M480 56v28M120 84h720M120 84v26M360 84v26M600 84v26M840 84v26"/>
           <rect class="d-box" x="20" y="110" width="200" height="66" rx="10"/><text class="d-t" x="120" y="136" text-anchor="middle">Sign in</text><text class="d-s" x="120" y="157" text-anchor="middle">Email + password · Google</text>
@@ -937,27 +921,8 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
             <rect class="d-box" x="756" y="230" width="184" height="146" rx="10"/><text class="d-t" x="772" y="256">Host tools</text>
             <text class="d-s" x="772" y="280">Mute · block chat · kick</text><text class="d-s" x="772" y="298">Go live (RTMP key)</text><text class="d-s" x="772" y="316">Streamer stats bar</text><text class="d-acc-t" x="772" y="358">Checked on the server</text>
           </g>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">04 · Journey</p><h3>From group chat to watching</h3><p>Target: room visible in under 5 seconds and at most 2 actions after opening the link.</p></div>
-      <ol class="flow">
-        <li><b>Share link</b><span>Host pastes /r/code into the Zalo group</span></li>
-        <li><b>Sign in</b><span>Google or email, accept terms once</span></li>
-        <li><b>Join room</b><span>First person in becomes host 👑</span></li>
-        <li><b>Paste video</b><span>Link is parsed to the right player adapter</span></li>
-        <li><b>Watch in sync</b><span>Drift corrected automatically</span></li>
-        <li><b>Hang out</b><span>Cam, mic, chat, emoji, queue the next video</span></li>
-      </ol>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">05 · Room screen</p><h3>Wireframes</h3><p>Desktop and mobile layouts of the room, annotated with the requirement each area serves.</p></div>
-      <div class="wf">
-        <figure class="diagram wf-desk">
-          <svg viewBox="0 0 960 580" role="img" aria-label="Annotated desktop wireframe of a Drownie room">
+        </svg></figure></div></article>
+    <article class="sl " data-k="Mockup"><h3 class="sl-h">Room wireframe, annotated with requirements</h3><div class="sl-b"><div class="sl-wf"><figure class="sl-board diagram"><svg viewBox="0 0 960 580" role="img" aria-label="Annotated desktop wireframe of a Drownie room">
             <defs>
               <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#DCDCD8"/><path d="M0 0v10" stroke="#CDCDC8" stroke-width="4"/></pattern>
             </defs>
@@ -1037,71 +1002,8 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
               <circle cx="314" cy="546" r="11"/><text x="314" y="550">7</text>
               <circle cx="764" cy="546" r="11"/><text x="764" y="550">8</text>
             </g>
-          </svg>
-        </figure>
-        <div class="wf-row">
-          <figure class="diagram wf-mob">
-            <svg viewBox="0 0 300 600" role="img" aria-label="Mobile wireframe of a Drownie room">
-              <rect x="6" y="2" width="288" height="596" rx="38" class="wf-frame"/>
-              <rect x="110" y="14" width="80" height="18" rx="9" class="wf-ink"/>
-              <rect x="22" y="46" width="18" height="18" rx="5" class="wf-ink"/><text class="wf-b" x="46" y="60">Drownie</text>
-              <rect x="150" y="44" width="92" height="22" rx="11" class="wf-out"/><text class="wf-xs" x="196" y="59" text-anchor="middle">K7QX · Invite</text>
-              <circle cx="262" cy="55" r="11" class="wf-out"/><circle cx="258" cy="55" r="1.5" class="wf-ink"/><circle cx="262" cy="55" r="1.5" class="wf-ink"/><circle cx="266" cy="55" r="1.5" class="wf-ink"/>
-              <rect x="20" y="78" width="260" height="146" rx="12" fill="url(#hatch)"/>
-              <circle cx="150" cy="150" r="20" class="wf-card"/><path d="M144 141l16 9-16 9z" class="wf-ink"/>
-              <rect x="30" y="210" width="240" height="4" rx="2" class="wf-card"/><rect x="30" y="210" width="96" height="4" rx="2" class="wf-ink"/>
-              <text class="wf-xs" x="20" y="244">NOW PLAYING</text><text class="wf-s" x="20" y="260">Lo-fi beats to study</text>
-              <rect x="196" y="234" width="84" height="22" rx="11" class="wf-out"/><text class="wf-xs" x="238" y="249" text-anchor="middle">Up next · 2</text>
-              <g>
-                <rect x="20" y="272" width="60" height="78" rx="10" class="wf-cam"/><rect x="86" y="272" width="60" height="78" rx="10" class="wf-cam wf-speak"/><rect x="152" y="272" width="60" height="78" rx="10" class="wf-cam"/><rect x="218" y="272" width="60" height="78" rx="10" class="wf-cam"/>
-                <circle cx="50" cy="304" r="10" class="wf-av"/><circle cx="116" cy="304" r="10" class="wf-av"/><circle cx="182" cy="304" r="10" class="wf-av"/><circle cx="248" cy="304" r="10" class="wf-av"/>
-              </g>
-              <rect x="20" y="362" width="260" height="154" rx="12" class="wf-out"/>
-              <text class="wf-b" x="34" y="384">Chat</text>
-              <rect x="34" y="396" width="150" height="20" rx="8" class="wf-fill"/><rect x="112" y="422" width="154" height="20" rx="8" class="wf-fill2"/><rect x="34" y="448" width="120" height="20" rx="8" class="wf-fill"/>
-              <rect x="34" y="478" width="232" height="28" rx="14" class="wf-card wf-edge"/><text class="wf-ph" x="48" y="496">Message…</text>
-              <path d="M6 530h288" class="wf-rule"/>
-              <circle cx="44" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="44" y="562" text-anchor="middle">Mic</text>
-              <circle cx="88" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="88" y="562" text-anchor="middle">Cam</text>
-              <circle cx="132" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="132" y="562" text-anchor="middle">View</text>
-              <circle cx="176" cy="558" r="16" class="wf-out"/><text class="wf-xs" x="176" y="562" text-anchor="middle">Chat</text>
-              <rect x="206" y="542" width="74" height="32" rx="16" class="wf-ink"/><text class="wf-xw" x="243" y="562" text-anchor="middle">Leave</text>
-            </svg>
-          </figure>
-          <ol class="wf-legend">
-            <li><b>Room pill + invite</b><span>Copies /r/code for Zalo or Messenger. Avatars show who is here. <i>R1</i></span></li>
-            <li><b>Video link bar</b><span>Host only. The link is parsed to the right player adapter; unsupported links get a plain-language error. <i>R2</i></span></li>
-            <li><b>Now playing + queue</b><span>Anyone allowed can add to “Up next”; the next video starts when one ends.</span></li>
-            <li><b>Synced player</b><span>Host plays, pauses and seeks; viewers more than 2 s off are pulled back. <i>R3</i></span></li>
-            <li><b>Camera tiles</b><span>Speaking ring, connection state per tile, mic-off badge. <i>R4</i></span></li>
-            <li><b>Chat</b><span>Images, GIFs, @mentions with sound and OS notification, emoji reactions.</span></li>
-            <li><b>Layout switch</b><span>Six layouts. Chat width and camera strip are resizable and remembered.</span></li>
-            <li><b>Share &amp; Live</b><span>Screen or tab with audio, or go live from DJI / OBS via RTMP. <i>R5 · R6</i></span></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">06 · Requirements</p><h3>User stories</h3><p>Excerpt from the PRD. Every story has a testable acceptance criterion.</p></div>
-      <div class="tbl"><table>
-        <thead><tr><th>ID</th><th>As a…</th><th>I want to…</th><th>Acceptance criteria</th></tr></thead>
-        <tbody>
-          <tr><td class="id">R1</td><td>Guest</td><td>Join from a link with minimal steps</td><td>Cannot enter until the current terms version is accepted</td></tr>
-          <tr><td class="id">R2</td><td>Host</td><td>Paste a YouTube / TikTok / Facebook link</td><td>Everyone sees the same video at the same position within 2 s</td></tr>
-          <tr><td class="id">R3</td><td>Host</td><td>Play, pause and seek for the room</td><td>Viewers stay within 1–2 s; a viewer who seeks alone is pulled back</td></tr>
-          <tr><td class="id">R4</td><td>Viewer</td><td>Turn on camera and mic</td><td>Connects across Wi-Fi ↔ 4G; tile shows “Connecting / Failed”</td></tr>
-          <tr><td class="id">R6</td><td>Host</td><td>Stream from a DJI camera via RTMP</td><td>In-app guide; ~1 s delay over WebRTC; stream key never shown to viewers</td></tr>
-          <tr><td class="id">R8</td><td>Host</td><td>Mute, block chat or remove someone</td><td>A removed user cannot rejoin that room</td></tr>
-          <tr><td class="id">R10</td><td>User</td><td>Switch language</td><td>Every string flips, including system messages and server errors</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">07 · System</p><h3>Architecture</h3><p>One small VM runs everything. Peer-to-peer calls keep server bandwidth near zero.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 420" role="img" aria-label="Drownie architecture">
+          </svg></figure><ol class="sl-list"><li><i>01</i><b>Room pill + invite</b><span>Copies /r/code for Zalo or Messenger · R1</span></li><li><i>02</i><b>Video link bar</b><span>Host only, parsed per source · R2</span></li><li><i>03</i><b>Now playing + queue</b><span>Next video starts when one ends</span></li><li><i>04</i><b>Synced player</b><span>Viewers 2 s off are pulled back · R3</span></li><li><i>05</i><b>Camera tiles</b><span>Speaking ring, connection state · R4</span></li><li><i>06</i><b>Chat</b><span>Images, GIFs, @mentions, reactions</span></li><li><i>07</i><b>Layout switch</b><span>Six layouts, remembered</span></li><li><i>08</i><b>Share &amp; Live</b><span>Screen share or DJI / OBS via RTMP · R5 R6</span></li></ol></div></div></article>
+    <article class="sl wide" data-k="Model · Architecture"><h3 class="sl-h">Architecture on one small VM</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 420" role="img" aria-label="Drownie architecture">
           <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
           <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--drownie)"/></marker></defs>
           <rect class="d-grp" x="262" y="14" width="470" height="392" rx="16"/><text class="d-m" x="280" y="38">GOOGLE CLOUD VM · SINGAPORE · DOCKER COMPOSE</text>
@@ -1119,15 +1021,8 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
           <path class="d-line" d="M220 372h286" marker-end="url(#ah)"/><text class="d-m" x="380" y="392">RTMP :1935 + stream key</text>
           <path class="d-dash" d="M120 160v54" marker-end="url(#aa)" marker-start="url(#aa)"/><text class="d-acc-t" x="130" y="194">P2P cam / mic</text>
           <path class="d-line" d="M610 160v136" marker-end="url(#ah)"/><text class="d-m" x="618" y="230">stream status</text>
-        </svg>
-        <figcaption>State lives in memory on purpose for the MVP: restarts drop rooms, logged as a known risk with persistence planned for P2.</figcaption>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">08 · Logic</p><h3>How sync works</h3><p>The server keeps one canonical playback state; clients correct themselves.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 330" role="img" aria-label="Playback sync sequence">
+        </svg><figcaption>Room state lives in memory on purpose for the MVP; persistence is planned for P2.</figcaption></figure></div></article>
+    <article class="sl wide" data-k="Model · Sequence"><h3 class="sl-h">How playback stays in sync</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 330" role="img" aria-label="Playback sync sequence">
           <defs><marker id="sq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
           <rect class="d-acc" x="70" y="12" width="160" height="40" rx="10"/><text class="d-t" x="150" y="37" text-anchor="middle">Host</text>
           <rect class="d-root" x="400" y="12" width="160" height="40" rx="10"/><text class="d-tw" x="480" y="37" text-anchor="middle">Server</text>
@@ -1139,43 +1034,10 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
           <rect x="740" y="182" width="140" height="44" rx="8" class="d-acc"/><text class="d-s" x="810" y="201" text-anchor="middle">drift = now − t</text><text class="d-s" x="810" y="218" text-anchor="middle">|drift| &gt; 2 s → seek</text>
           <path class="d-line" d="M810 256H484" marker-end="url(#sq)"/><text class="d-s" x="560" y="248">late join: request state</text>
           <path class="d-line" d="M480 296h326" marker-end="url(#sq)"/><text class="d-s" x="494" y="288">state + elapsed since “at”</text>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">09 · Measure</p><h3>Goals &amp; KPIs</h3></div>
-      <div>
-        <div class="stats">
-          <div><b>&lt; 5 s</b><span>link → inside the room</span></div>
-          <div><b>≤ 1 s</b><span>drift between viewers</span></div>
-          <div><b>~1 s</b><span>camera → viewer latency</span></div>
-          <div><b>≥ 95%</b><span>cam/mic connect rate with TURN</span></div>
-        </div>
-        <p style="margin-top:16px;font-size:14.5px;color:var(--ink-2)">Retention signals after launch: average room length, share of rooms with 2+ people, and videos queued per session (hypothesis: sessions end because nobody knows what to watch next).</p>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">10 · Decisions</p><h3>Scope calls &amp; risks</h3></div>
-      <div>
-        <div class="decision">
-          <div><span class="eyebrow">Built</span><p>Video queue, flying emoji, 3-2-1 countdown and Open Graph link previews: cheap features that reuse the existing socket channel.</p></div>
-          <div><span class="eyebrow">Not built, and why</span><p>Push notifications (groups coordinate in Zalo; iPhones without a PWA install get nothing), voting on videos, SFU for large rooms (no large groups yet).</p></div>
-          <div><span class="eyebrow">Changed</span><p>Guest mode replaced by required sign-in (Supabase) to control abuse and enable the host “kick” rule.</p></div>
-        </div>
-        <div class="tbl" style="margin-top:28px"><table>
-          <thead><tr><th>Risk</th><th>Level</th><th>Mitigation</th></tr></thead>
-          <tbody>
-            <tr><td>Users share copyrighted content</td><td><span class="pill hi">High</span></td><td>Mandatory terms, takedown process, domain blocklist; declined to build extraction from pirate sites</td></tr>
-            <tr><td>Embed APIs change (TikTok, Facebook)</td><td><span class="pill md">Medium</span></td><td>One adapter per source; fall back to “web page” mode</td></tr>
-            <tr><td>Server restart drops rooms</td><td><span class="pill md">Medium</span></td><td>P2: persistent room state</td></tr>
-            <tr><td>WebRTC mesh overload in big rooms</td><td><span class="pill md">Medium</span></td><td>P3: SFU; MVP targets 2–8 cameras</td></tr>
-            <tr><td>TURN quota exceeded</td><td><span class="pill lo">Low</span></td><td>1,000 GB/month free tier monitored; self-hosted coturn as fallback</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
+        </svg><figcaption>The server keeps one canonical playback state; clients correct themselves.</figcaption></figure></div></article>
+    <article class="sl " data-k="Requirements"><h3 class="sl-h">User stories with testable acceptance criteria</h3><div class="sl-b"><div class="sl-tbl"><table><thead><tr><th>ID</th><th>As a…</th><th>I want to…</th><th>Acceptance criteria</th></tr></thead><tbody><tr><td><span class="id">R1</span></td><td>Guest</td><td>Join from a link with minimal steps</td><td>Cannot enter until the current terms are accepted</td></tr><tr><td><span class="id">R2</span></td><td>Host</td><td>Paste a YouTube / TikTok / Facebook link</td><td>Everyone sees the same video and position within 2 s</td></tr><tr><td><span class="id">R3</span></td><td>Host</td><td>Play, pause and seek for the room</td><td>Viewers stay within 1–2 s; a lone seek is pulled back</td></tr><tr><td><span class="id">R4</span></td><td>Viewer</td><td>Turn on camera and mic</td><td>Connects Wi-Fi ↔ 4G; tile shows “Connecting / Failed”</td></tr><tr><td><span class="id">R6</span></td><td>Host</td><td>Stream from a DJI camera via RTMP</td><td>~1 s delay over WebRTC; stream key never shown</td></tr><tr><td><span class="id">R8</span></td><td>Host</td><td>Mute, block chat or remove someone</td><td>A removed user cannot rejoin that room</td></tr><tr><td><span class="id">R10</span></td><td>User</td><td>Switch language</td><td>Every string flips, server errors included</td></tr></tbody></table></div></div></article>
+    <article class="sl " data-k="Process &amp; tools"><h3 class="sl-h">From PRD to a live product in three days</h3><div class="sl-b"><div class="sl-proc"><ol class="sl-steps"><li><i>01</i><b>Define scope</b><p>MVP: sync, cameras, chat. Parked: push, voting, SFU.</p></li><li><i>02</i><b>User stories</b><p>PRD with stories R1–R10 and acceptance criteria.</p></li><li><i>03</i><b>Requirements</b><p>Room in under 5 s, drift ≤ 2 s, terms before entry, EN / VI.</p></li><li><i>04</i><b>Flows &amp; models</b><p>Join flow, sitemap, architecture, sync sequence.</p></li><li><i>05</i><b>Mockups</b><p>Annotated wireframes, then dark UI and mascot in Figma.</p></li><li><i>06</i><b>Ship</b><p>Built with Claude as coding partner, deployed on one VM.</p></li></ol><div class="sl-tools"><p>Tools</p><div class="sl-tl"><span class="lg"><img src="img/logos/figma.svg" alt="" width="18" height="18">Figma</span><span class="lg"><img src="img/logos/claude.svg" alt="" width="18" height="18">Claude</span></div><p>Stack</p><div class="sl-st"><span class="lg"><img src="img/logos/react.svg" alt="" width="18" height="18">React</span><span class="lg"><img src="img/logos/vite.svg" alt="" width="18" height="18">Vite</span><span class="lg"><img src="img/logos/nodedotjs.svg" alt="" width="18" height="18">Node.js</span><span class="lg"><img src="img/logos/socketdotio.svg" alt="" width="18" height="18">Socket.IO</span><span class="lg"><img src="img/logos/webrtc.svg" alt="" width="18" height="18">WebRTC</span><span class="lg"><img src="img/logos/supabase.svg" alt="" width="18" height="18">Supabase</span><span class="lg"><img src="img/logos/cloudflare.svg" alt="" width="18" height="18">Cloudflare TURN</span><span class="lg"><img src="img/logos/googlecloud.svg" alt="" width="18" height="18">Google Cloud</span><span class="lg"><img src="img/logos/docker.svg" alt="" width="18" height="18">Docker</span></div></div></div></div></article>
+    <article class="sl " data-k="Outcome"><h3 class="sl-h">Live, with friends watching in sync</h3><div class="sl-b"><div class="sl-out"><div class="sl-nums"><div><b>3 days</b><span>from PRD to a live MVP</span></div><div><b>~1 s</b><span>DJI camera to viewer</span></div><div><b>≤ 1 s</b><span>target drift between viewers</span></div><div><b>&lt; 5 s</b><span>target from link to inside the room</span></div></div><figure class="sl-photo"><img src="img/mk_drownie_1.jpg" alt="Drownie room on a laptop" loading="lazy" width="1536" height="1024"></figure><p class="sl-note">Synced playback across YouTube, TikTok and Facebook, cameras, chat and sign-in. Tracked next: room length, rooms with 2+ people, videos queued per session.</p></div></div></article>
     </div></div>
     </details>
   </div>
@@ -1204,39 +1066,10 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
     <div class="crp"><div><h4>Challenge</h4><p>Learners can pass reading quizzes but freeze in real conversations, because nobody is there to talk to and tutors are expensive. Every AI call also costs money.</p></div><div><h4>Process</h4><p>Defined three modes (talk, grammar, vocabulary), designed a cost model where only conversation calls the AI, specified the structured reply format, and designed the Y2K sticker UI and logo.</p></div><div><h4>Result</h4><p>Live with Google sign-in, 120 grammar lessons, 51 vocabulary sets and natural German voices, plus an admin console so content and access change without a developer.</p></div></div>
     <details class="deep"><summary><span class="cta-t"><span class="when-closed">How I did it</span><span class="when-open">Close</span></span><span class="cta-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></summary>
     <div class="hs-wrap"><div class="hs-bar"><span class="hs-count">Step 01</span><div class="hs-nav"><button type="button" class="hs-prev" aria-label="Previous step">←</button><button type="button" class="hs-next" aria-label="Next step">→</button></div></div><div class="hs" tabindex="0">
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">01 · Problem</p><h3>Learners rarely speak</h3></div>
-      <div>
-        <p class="quote">Most learners can pass a reading quiz but freeze in a real conversation, because <em>nobody is there to talk to</em> and tutors are expensive.</p>
-        <div class="cols3" style="margin-top:28px">
-          <div class="note"><span class="tag">Pain</span><h4>No speaking partner</h4><p>Apps drill multiple choice; speaking practice needs a person and a schedule.</p></div>
-          <div class="note"><span class="tag">Pain</span><h4>Feedback is missing</h4><p>Learners don’t know which word they mispronounced or which case was wrong.</p></div>
-          <div class="note"><span class="tag">Constraint</span><h4>Tight budget</h4><p>Every AI call costs money, so content and voice had to be cheap by design.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">02 · Users</p><h3>Persona</h3></div>
-      <div class="cols2">
-        <div class="note"><span class="tag">Primary</span><h4>Vietnamese learner, A1–B2</h4><p>Preparing for a Goethe exam or a move to Germany. Studies on a phone in short sessions, prefers explanations in Vietnamese, wants to hear natural German voices.</p></div>
-        <div class="note"><span class="tag">Secondary</span><h4>Content admin</h4><p>Fixes lesson text, manages who can sign in, blocks abusive accounts and watches usage, without touching code.</p></div>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">03 · Solution</p><h3>Three modes, one habit</h3><p>Each mode is a slide on the home carousel with its own start button.</p></div>
-      <div class="cols3">
-        <div class="note"><span class="tag">Speak</span><h4>Talk with Bún</h4><ul><li>Role-play by topic and level</li><li>Reply + translation + correction</li><li>Karaoke sample answer with blanks</li><li>Learner-made topics</li></ul></div>
-        <div class="note"><span class="tag">Learn</span><h4>Grammar</h4><ul><li>60 lessons per language, A1–B2</li><li>Multiple choice, fill-in</li><li>Word order, matching</li><li>Explanations in VI or EN</li></ul></div>
-        <div class="note"><span class="tag">Remember</span><h4>Vocabulary</h4><ul><li>51 word sets by level</li><li>Flashcards, quiz</li><li>Match, list view</li><li>Native-quality audio</li></ul></div>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">04 · Structure</p><h3>Sitemap</h3><p>Learner app on the left, admin console behind an allow-list on the right.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 400" role="img" aria-label="Sprich sitemap">
+    <article class="sl " data-k="Problem"><h3 class="sl-h">Learners pass the quiz, then freeze when they speak.</h3><div class="sl-b"><div class="sl-prob"><div class="sl-pl"><p class="sl-lead">Vietnamese learners of German can read and tick boxes, but rarely speak, because nobody is there to talk to and tutors are expensive.</p><ul class="sl-who"><li><b>Learner, A1–B2</b><span>Preparing for a Goethe exam or a move to Germany. Studies on a phone in short sessions, wants explanations in Vietnamese and natural German voices.</span></li><li><b>Content admin</b><span>Fixes lesson text, decides who can sign in, blocks abusive accounts and watches usage, without touching code.</span></li></ul></div><figure class="sl-photo"><img src="img/mk_sprich_1.jpg" alt="Sprich home on a laptop and chat on a phone" loading="lazy" width="1536" height="1024"></figure></div></div></article>
+    <article class="sl " data-k="Challenge"><h3 class="sl-h">Real speaking practice on a near-zero budget.</h3><div class="sl-b"><div class="sl-cards c22"><div class="sl-c"><i>01</i><b>No one to talk to</b><p>Apps drill multiple choice. Speaking practice needs a person and a schedule.</p></div><div class="sl-c"><i>02</i><b>No useful feedback</b><p>Learners can’t tell which word they mispronounced or which case was wrong.</p></div><div class="sl-c"><i>03</i><b>Every AI call costs money</b><p>Content, voices and hosting all had to be cheap by design.</p></div><div class="sl-c"><i>04</i><b>Robotic voices</b><p>The browser’s German voices sounded robotic in testing.</p></div></div></div></article>
+    <article class="sl " data-k="Approach"><h3 class="sl-h">Three modes, and only one of them calls the AI.</h3><div class="sl-b"><div class="sl-cards c22"><div class="sl-c"><i>01</i><b>Talk with Bún</b><p>Role-play by topic and level. Each turn returns a reply, a translation, a correction and a karaoke sample answer.</p></div><div class="sl-c"><i>02</i><b>Lessons as static content</b><p>120 grammar lessons and 51 word sets are pre-written JSON, so they cost nothing per learner.</p></div><div class="sl-c"><i>03</i><b>A fixed reply shape</b><p>The model answers in one JSON shape, so the UI can render and check each part on its own.</p></div><div class="sl-c"><i>04</i><b>Natural voices, cached</b><p>Google Chirp 3 HD voices are cached on the server; the browser voice is only a fallback.</p></div></div></div></article>
+    <article class="sl wide" data-k="Model · Sitemap"><h3 class="sl-h">Sitemap: learner app and admin console</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 400" role="img" aria-label="Sprich sitemap">
           <rect class="d-root" x="380" y="8" width="200" height="48" rx="10"/><text class="d-tw" x="480" y="38" text-anchor="middle">Sprich!</text>
           <path class="d-line" d="M480 56v28M110 84h740M110 84v26M350 84v26M610 84v26M850 84v26"/>
           <rect class="d-box" x="20" y="110" width="180" height="66" rx="10"/><text class="d-t" x="110" y="136" text-anchor="middle">Sign in</text><text class="d-s" x="110" y="157" text-anchor="middle">Google account</text>
@@ -1250,14 +1083,8 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
           <rect class="d-box" x="400" y="230" width="180" height="156" rx="10"/><text class="d-t" x="416" y="256">Vocabulary</text><text class="d-s" x="416" y="280">Level → word set</text><text class="d-s" x="416" y="298">Cards · quiz</text><text class="d-s" x="416" y="316">Match · list</text><text class="d-acc-t" x="416" y="370">Static JSON content</text>
           <rect class="d-box" x="590" y="230" width="160" height="156" rx="10" stroke-dasharray="5 4"/><text class="d-t" x="606" y="256">Ask Bún</text><text class="d-s" x="606" y="280">Floating helper</text><text class="d-s" x="606" y="298">Donate: QR / IBAN</text><text class="d-acc-t" x="606" y="370">Coming soon</text>
           <rect class="d-box" x="770" y="230" width="170" height="156" rx="10"/><text class="d-t" x="786" y="256">Console</text><text class="d-s" x="786" y="280">Overview · usage</text><text class="d-s" x="786" y="298">Users: block / unblock</text><text class="d-s" x="786" y="316">Access: all or list</text><text class="d-s" x="786" y="334">Content: edit lessons</text>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">05 · Logic</p><h3>One conversation turn</h3><p>The model answers in a fixed JSON shape so the UI can render reply, translation and correction separately.</p></div>
-      <figure class="diagram">
-        <svg viewBox="0 0 960 400" role="img" aria-label="Conversation turn sequence">
+        </svg><figcaption>The admin console sits behind an allow-list.</figcaption></figure></div></article>
+    <article class="sl wide" data-k="Model · Sequence"><h3 class="sl-h">One conversation turn, end to end</h3><div class="sl-b"><figure class="sl-board diagram"><svg viewBox="0 0 960 400" role="img" aria-label="Conversation turn sequence">
           <defs><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
           <rect class="d-acc" x="30" y="12" width="170" height="40" rx="10"/><text class="d-t" x="115" y="37" text-anchor="middle">Learner’s browser</text>
           <rect class="d-root" x="290" y="12" width="170" height="40" rx="10"/><text class="d-tw" x="375" y="37" text-anchor="middle">Sprich! server</text>
@@ -1274,45 +1101,11 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
           <path class="d-line" d="M855 314H379" marker-end="url(#sp)"/><text class="d-s" x="640" y="306">mp3 (cached on volume)</text>
           <path class="d-line" d="M375 340H119" marker-end="url(#sp)"/><text class="d-s" x="140" y="332">audio plays</text>
           <rect x="40" y="352" width="150" height="38" rx="8" class="d-acc"/><text class="d-s" x="115" y="375" text-anchor="middle">karaoke highlight</text>
-        </svg>
-      </figure>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">06 · Cost model</p><h3>Decisions that keep it cheap</h3></div>
-      <div class="tbl"><table>
-        <thead><tr><th>Decision</th><th>Alternative</th><th>Why</th></tr></thead>
-        <tbody>
-          <tr><td>Lessons and word sets pre-written as static JSON</td><td>Generate each lesson with AI on demand</td><td>Only conversation calls the API; grammar and vocabulary cost nothing per learner</td></tr>
-          <tr><td>Claude Haiku for conversation</td><td>Larger model</td><td>Fast replies for a speaking flow at a fraction of the price; structured output keeps quality checkable</td></tr>
-          <tr><td>Google Chirp 3 HD voices, cached server-side</td><td>Browser voice only</td><td>Browser German voices sounded robotic in testing; 1M characters/month free tier and caching keep spend near zero</td></tr>
-          <tr><td>Admin console with access modes</td><td>Edit .env and redeploy</td><td>Opening or restricting sign-ups and fixing content no longer needs a developer</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">07 · Interface</p><h3>Screens</h3><p>Y2K grid-paper style with sticker type and hard shadows. Bilingual VI / EN; 109 desktop and mobile frames in Figma.</p></div>
-      <div class="scr3">
-        <figure class="shot s-chat"><img src="img/s_chat.jpg" alt="Sprich chat screen with Bún's reply, a pronunciation correction and the karaoke sample answer" loading="lazy" width="1200" height="844"><figcaption>Chat: correction chip and a karaoke sample answer that lights up as you speak.</figcaption></figure>
-        <figure class="shot s-phone"><img src="img/s_mobile.jpg" alt="Sprich mobile chat screen" loading="lazy" width="390" height="844"><figcaption>Mobile chat.</figcaption></figure>
-        <figure class="shot s-home"><img src="img/s_home.jpg" alt="Sprich home screen with the speaking mode carousel" loading="lazy" width="1200" height="844"><figcaption>Home: modes and topics by level.</figcaption></figure>
-        <figure class="shot s-vocab"><img src="img/s_vocab.jpg" alt="Sprich vocabulary flashcard flipped" loading="lazy" width="1200" height="844"><figcaption>Vocabulary: flashcard with audio.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="block block-h">
-      <div class="label"><p class="eyebrow">08 · Measure</p><h3>Content &amp; KPIs</h3></div>
-      <div>
-        <div class="stats">
-          <div><b>120</b><span>grammar lessons (60 VI + 60 EN)</span></div>
-          <div><b>51</b><span>vocabulary sets, A1–B2</span></div>
-          <div><b>45</b><span>topic cheatsheets</span></div>
-          <div><b>4</b><span>natural German voices</span></div>
-        </div>
-        <p style="margin-top:16px;font-size:14.5px;color:var(--ink-2)">Tracked next: weekly speaking minutes per learner, turns per conversation, lesson completion rate, 7-day return rate and AI cost per active learner.</p>
-      </div>
-    </div>
+        </svg><figcaption>Fixed JSON output lets the UI show reply, translation and correction separately.</figcaption></figure></div></article>
+    <article class="sl " data-k="Requirements"><h3 class="sl-h">Decisions that keep it cheap</h3><div class="sl-b"><div class="sl-tbl"><table><thead><tr><th>Decision</th><th>Alternative</th><th>Why</th></tr></thead><tbody><tr><td>Lessons and word sets as static JSON</td><td>Generate each lesson with AI</td><td>Only conversation calls the API; lessons cost nothing per learner</td></tr><tr><td>Claude Haiku for conversation</td><td>A larger model</td><td>Fast replies for speaking, at a fraction of the price</td></tr><tr><td>Chirp 3 HD voices, cached</td><td>Browser voice only</td><td>Natural voices; free tier plus caching keeps spend near zero</td></tr><tr><td>Admin console with access modes</td><td>Edit .env and redeploy</td><td>Opening sign-ups or fixing content needs no developer</td></tr></tbody></table></div></div></article>
+    <article class="sl " data-k="Mockups"><h3 class="sl-h">Y2K sticker UI, 109 frames in Figma</h3><div class="sl-b"><div class="sl-scr"><figure class="sl-shot"><img src="img/s_chat.jpg" alt="Sprich chat screen with a correction chip and the karaoke sample answer" loading="lazy" width="1200" height="844"></figure><figure class="sl-shot"><img src="img/s_mobile.jpg" alt="Sprich mobile chat screen" loading="lazy" width="390" height="844"></figure><div class="sl-scr2"><figure class="sl-shot"><img src="img/s_home.jpg" alt="Sprich home screen with the speaking mode carousel" loading="lazy" width="1200" height="844"></figure><figure class="sl-shot"><img src="img/s_vocab.jpg" alt="Sprich vocabulary flashcard" loading="lazy" width="1200" height="844"></figure></div></div></div></article>
+    <article class="sl " data-k="Process &amp; tools"><h3 class="sl-h">From idea to v1 in ten days</h3><div class="sl-b"><div class="sl-proc"><ol class="sl-steps"><li><i>01</i><b>Define scope</b><p>Speak, grammar, vocabulary. Only talk may call the AI.</p></li><li><i>02</i><b>User stories</b><p>Learner A1–B2 and content admin, each with their own jobs.</p></li><li><i>03</i><b>Requirements</b><p>JSON reply: reply, translation, correction, sample answer.</p></li><li><i>04</i><b>Flows &amp; models</b><p>Sitemap, conversation-turn sequence, cost model.</p></li><li><i>05</i><b>Mockups</b><p>Y2K sticker UI and logo, 109 frames in Figma.</p></li><li><i>06</i><b>Ship</b><p>Google sign-in and an admin console, live on day ten.</p></li></ol><div class="sl-tools"><p>Tools</p><div class="sl-tl"><span class="lg"><img src="img/logos/figma.svg" alt="" width="18" height="18">Figma</span><span class="lg"><img src="img/logos/claude.svg" alt="" width="18" height="18">Claude</span></div><p>Stack</p><div class="sl-st"><span class="lg"><img src="img/logos/nodedotjs.svg" alt="" width="18" height="18">Node.js</span><span class="lg"><img src="img/logos/anthropic.svg" alt="" width="18" height="18">Claude API</span><span class="lg"><img src="img/logos/googlecloud.svg" alt="" width="18" height="18">Google Cloud TTS</span><span class="lg"><img src="img/logos/google.svg" alt="" width="18" height="18">Google sign-in</span><span class="lg"><img src="img/logos/docker.svg" alt="" width="18" height="18">Docker</span><span class="lg"><img src="img/logos/caddy.svg" alt="" width="18" height="18">Caddy</span></div></div></div></div></article>
+    <article class="sl " data-k="Outcome"><h3 class="sl-h">Live, with content an admin can change</h3><div class="sl-b"><div class="sl-out"><div class="sl-nums"><div><b>120</b><span>grammar lessons, VI and EN</span></div><div><b>51</b><span>vocabulary sets, A1–B2</span></div><div><b>45</b><span>topic cheatsheets</span></div><div><b>4</b><span>natural German voices</span></div></div><figure class="sl-photo"><img src="img/mk_sprich_2.jpg" alt="Sprich chat on a phone" loading="lazy" width="1024" height="1280"></figure><p class="sl-note">Tracked next: weekly speaking minutes, turns per conversation, lesson completion, 7-day return rate and AI cost per active learner.</p></div></div></article>
     </div></div>
     </details>
   </div>
@@ -1491,37 +1284,29 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
 
 
 <script>
+(()=>{const b=document.querySelector('.theme-t'),h=document.documentElement;
+ const sync=()=>{const l=h.dataset.theme==='light';b.textContent=l?'Dark mode':'Light mode';b.setAttribute('aria-pressed',l)};
+ b.addEventListener('click',()=>{if(h.dataset.theme==='light')delete h.dataset.theme;else h.dataset.theme='light';try{localStorage.setItem('theme',h.dataset.theme||'dark')}catch(e){}sync()});sync()})();
+</script>
+<script>
 (()=>{
- // horizontal step scrollers: pinned (desktop) or swipe (mobile)
- const mq=matchMedia('(min-width:860px) and (prefers-reduced-motion:no-preference)');
+ // case-study slides: inside the card on desktop (one slide per wheel gesture), swipe on small screens
+ const mq=matchMedia('(min-width:860px)');
  document.querySelectorAll('.hs-wrap').forEach(w=>{
   const bar=w.querySelector('.hs-bar'),hs=w.querySelector('.hs'),cnt=w.querySelector('.hs-count'),pv=w.querySelector('.hs-prev'),nx=w.querySelector('.hs-next');
   const stage=document.createElement('div');stage.className='hs-stage';w.prepend(stage);stage.append(bar,hs);
   const prog=document.createElement('div');prog.className='hs-progress';prog.innerHTML='<i></i>';stage.append(prog);const pi=prog.firstChild;
   const items=[...hs.children],total=items.length,d=w.closest('details');
-  // wrap each slide's content so oversized slides can be scaled to fit
-  items.forEach(el=>{const f=document.createElement('div');f.className='fit';while(el.firstChild)f.append(el.firstChild);el.append(f);
-   // keep everything beside the label in one column so a tall label never opens gaps between rows
-   const kids=[...f.children];if(kids[0]&&kids[0].classList.contains('label')&&kids.length>2){const b=document.createElement('div');b.className='body';kids.slice(1).forEach(k=>{if(!(k.tagName==='DIV'&&!k.className&&!k.children.length))b.append(k);else k.remove()});f.append(b)}});
-  const fit=()=>{items.forEach(el=>{const f=el.firstChild;f.style.transform='';f.style.width='';f.style.marginBottom=''});hs.style.removeProperty('--sh');if(!w.classList.contains('pinned'))return;
-   const cap=Math.min(innerHeight-200,560);const H=Math.min(cap,Math.max(...items.map(el=>el.firstChild.offsetHeight)));hs.style.setProperty('--sh',H+'px');
-   items.forEach(el=>{const f=el.firstChild;let need=f.offsetHeight,k=1;if(need>H){k=H/need;for(let n=0;n<3;n++){f.style.width=(100/k)+'%';need=f.offsetHeight;k=Math.min(1,H/need)}}
-    // also shrink content that is wider than the slide (wide diagrams) so nothing is cut on the right
-    const fr=f.getBoundingClientRect(),sc=fr.width/Math.max(1,f.offsetWidth);let maxR=fr.right;f.querySelectorAll('img,svg,table,figure,li,p,div').forEach(n=>{const r=n.getBoundingClientRect();if(r.width)maxR=Math.max(maxR,r.right)});const over=(maxR-fr.left)/Math.max(1,fr.width);if(over>1.01)k=k/over;if(k<1){f.style.transform='scale('+k+')';f.style.marginBottom=(-need*(1-k))+'px'}
-    // final check on what is actually painted: shrink once more if anything still spills past the slide
-    const er=el.getBoundingClientRect(),cs=getComputedStyle(el),L=er.left+parseFloat(cs.paddingLeft),R=er.right-parseFloat(cs.paddingRight),T=f.getBoundingClientRect().top,B=T+H;let mr=0,mb=0;f.querySelectorAll('img,svg,table,figure,li').forEach(n=>{const r=n.getBoundingClientRect();if(r.width){mr=Math.max(mr,r.right);mb=Math.max(mb,r.bottom)}});const q=Math.min(1,(R-L)/Math.max(1,mr-L),H/Math.max(1,mb-T));if(q<.995){k=k*q*.95;f.style.transform='scale('+k+')';f.style.marginBottom=(-need*(1-k))+'px'}})};
-
-  const label=i=>{cnt.textContent='Step '+String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');pv.disabled=i===0;nx.disabled=i===total-1};
-  let dist=0;const pinned=()=>false; // slides scroll inside the card; the page keeps scrolling vertically
-  const layout=()=>{const on=mq.matches&&(!d||d.open);w.classList.toggle('pinned',on);if(on){w.style.height='';fit()}else{w.style.height='';hs.style.removeProperty('--tx');fit()}};
-  const prog01=()=>{const r=w.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,dist)))};
-  const tick=()=>{if(!pinned())return;const p=prog01();hs.style.setProperty('--tx',(-p*dist)+'px');pi.style.width=(p*100)+'%';label(Math.round(p*(total-1)))};
-  addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',layout);mq.addEventListener('change',layout);
-  // re-measure once images and fonts arrive, otherwise slides are sized too small and spill over
-  w.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>requestAnimationFrame(layout),{once:true})});addEventListener('load',layout);document.fonts&&document.fonts.ready.then(layout);
-  const cur=()=>{if(pinned())return Math.round(prog01()*(total-1));let i=0,b=1e9;items.forEach((el,k)=>{const x=Math.abs(el.offsetLeft-hs.offsetLeft-hs.scrollLeft);if(x<b){b=x;i=k}});return i};
+  // safety net: a slide body taller than its fixed slot is zoomed down to fit, never cut
+  const fit=()=>items.forEach(el=>{const b=el.querySelector('.sl-b');if(!b)return;const kids=[...b.children];kids.forEach(k=>k.style.zoom='');
+   if(!w.classList.contains('pinned'))return;let z=1;for(let n=0;n<4&&b.scrollHeight>b.clientHeight+1;n++){z*=b.clientHeight/b.scrollHeight*.98;kids.forEach(k=>k.style.zoom=z)}});
+  const label=i=>{cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'  ·  '+(items[i].dataset.k||'');pv.disabled=i===0;nx.disabled=i===total-1};
+  const layout=()=>{w.classList.toggle('pinned',mq.matches&&(!d||d.open));fit()};
+  addEventListener('resize',layout);mq.addEventListener('change',layout);
+  w.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>requestAnimationFrame(fit),{once:true})});document.fonts&&document.fonts.ready.then(fit);
+  const cur=()=>{let i=0,b=1e9;items.forEach((el,k)=>{const x=Math.abs(el.offsetLeft-items[0].offsetLeft-hs.scrollLeft);if(x<b){b=x;i=k}});return i};
   let tgt=null,tt;const go=dl=>{const i=Math.min(total-1,Math.max(0,(tgt??cur())+dl));tgt=i;clearTimeout(tt);tt=setTimeout(()=>tgt=null,700);
-   if(pinned()){scrollTo({top:w.getBoundingClientRect().top+scrollY+dist*i/(total-1)+1,behavior:'smooth'})}else{hs.scrollTo({left:items[i].offsetLeft-hs.offsetLeft,behavior:'smooth'})}label(i)};
+   hs.scrollTo({left:items[i].offsetLeft-items[0].offsetLeft,behavior:'smooth'});label(i)};
   pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
   hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
   let t;hs.addEventListener('scroll',()=>{const m=hs.scrollWidth-hs.clientWidth;pi.style.width=(m>0?hs.scrollLeft/m*100:0)+'%';clearTimeout(t);t=setTimeout(()=>label(cur()),60)},{passive:true});
@@ -1531,7 +1316,9 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
    if(lock){e.preventDefault();return}
    const i=tgt??cur();if(!hz&&((dv<0&&i<=0)||(dv>0&&i>=total-1)))return;
    e.preventDefault();acc+=dv;if(Math.abs(acc)>=30){go(Math.sign(acc));lock=true;acc=0}},{passive:false});
-  d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0)});layout();label(0);
+  // opening the case study brings the slide card to the middle of the screen
+  d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0);if(d.open)setTimeout(()=>{const r=stage.getBoundingClientRect();scrollTo({top:r.top+scrollY-Math.max(0,(innerHeight-r.height)/2),behavior:'smooth'})},30)});
+  layout();label(0);
  });
 })();
 </script>
