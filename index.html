@@ -460,7 +460,7 @@ details.deep{padding-bottom:0}details.deep[open]{padding-bottom:48px}
 /* in-card horizontal steps (no page pinning) */
 .hs-wrap.pinned{height:auto!important}
 .hs-wrap.pinned .hs-stage{position:relative!important;top:auto;height:auto!important;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px clamp(20px,2.4vw,32px) 22px}
-.hs-wrap.pinned .hs{overflow-x:auto!important;overflow-y:hidden!important;transform:none!important;scroll-snap-type:x proximity!important;scrollbar-width:none;gap:0;overscroll-behavior-x:contain}
+.hs-wrap.pinned .hs{overflow-x:auto!important;overflow-y:hidden!important;transform:none!important;scroll-snap-type:none!important;scroll-behavior:auto;scrollbar-width:none;gap:0;overscroll-behavior-x:contain}
 .hs-wrap.pinned .hs::-webkit-scrollbar{display:none}
 .hs-wrap.pinned .hs>.block,.hs-wrap.pinned .hs>figure{flex:0 0 100%!important;scroll-snap-align:start;padding-inline:4px clamp(24px,3vw,40px)!important;border-left:0!important}
 .ba-logo{display:block;width:64px;height:64px;object-fit:contain;border-radius:16px;margin:14px 0 4px}
@@ -1526,8 +1526,8 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
   pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
   hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
   let t;hs.addEventListener('scroll',()=>{const m=hs.scrollWidth-hs.clientWidth;pi.style.width=(m>0?hs.scrollLeft/m*100:0)+'%';clearTimeout(t);t=setTimeout(()=>label(cur()),60)},{passive:true});
-  // mouse wheel over the card moves one slide at a time; at either end the page scrolls on as usual
-  let acc=0,lock=false;hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned')||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const m=hs.scrollWidth-hs.clientWidth;if((e.deltaY<0&&hs.scrollLeft<=0)||(e.deltaY>0&&hs.scrollLeft>=m-1))return;e.preventDefault();acc+=e.deltaY;if(lock||Math.abs(acc)<40)return;lock=true;hs.scrollBy({left:Math.sign(acc)*hs.clientWidth,behavior:'smooth'});acc=0;setTimeout(()=>{lock=false;acc=0},550)},{passive:false});
+  // vertical wheel over the card scrolls the slides sideways, 1:1 and without snapping; at either end the page scrolls on
+  hs.addEventListener('wheel',e=>{if(!w.classList.contains('pinned')||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const m=hs.scrollWidth-hs.clientWidth;if((e.deltaY<0&&hs.scrollLeft<=0)||(e.deltaY>0&&hs.scrollLeft>=m-1))return;e.preventDefault();hs.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1)},{passive:false});
   d&&d.addEventListener('toggle',()=>{hs.scrollLeft=0;layout();label(0)});layout();label(0);
  });
 })();
