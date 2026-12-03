@@ -683,7 +683,9 @@ details.deep[open]{padding-bottom:clamp(24px,3vw,40px)}
 }
 /* ================= light mode ================= */
 html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#111112;--ink-2:#3D3D43;--mute:#6E6E74;--line:#D6D5CF;--hair:#E2E1DB;color-scheme:light}
-.theme-t{position:fixed;bottom:clamp(12px,1.4vw,20px);left:clamp(12px,1.4vw,20px);z-index:60;font:600 13px/1 var(--body);color:var(--ink);background:color-mix(in srgb,var(--wall) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:10px 16px;cursor:pointer;transition:background .25s,color .25s}
+.theme-t{position:fixed;top:clamp(10px,1.2vw,18px);right:clamp(10px,1.2vw,18px);z-index:60;width:42px;height:42px;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--wall) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:50%;transition:background .25s,color .25s,transform .3s}
+.theme-t svg{width:20px;height:20px;display:block}.theme-t .i-moon{display:none}html[data-theme=light] .theme-t .i-sun{display:none}html[data-theme=light] .theme-t .i-moon{display:block}
+.theme-t:active{transform:scale(.92)}
 .theme-t:hover{background:var(--ink);color:var(--wall)}
 .theme-t:focus-visible{outline:2px solid var(--accent,#8B5CF6);outline-offset:3px}
 .contact .clist{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));border-top:1px solid #2A2A2F}
@@ -694,11 +696,12 @@ html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#1111
 .contact .clist a,.contact .clist b{font:500 clamp(17px,1.5vw,21px)/1.3 var(--display);color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
 .contact .clist a:hover{color:#EA80FC}
 .contact .clist a:focus-visible{outline:2px solid #EA80FC;outline-offset:3px;border-radius:4px}
+.frame nav{padding-right:clamp(64px,5.5vw,84px)!important} /* room for the theme icon */
 </style>
 
 <!-- ================= HERO ================= -->
 <nav class="toc" aria-label="On this page"><ol><li><a href="#top"><span>Home</span></a></li><li><a href="#creds"><span>Education</span></a></li><li><a href="#about"><span>About</span></a></li><li><a href="#work"><span>Projects</span></a></li><li><a href="#ba"><span>Business Analysis</span></a></li><li><a href="#design"><span>Product Design</span></a></li><li><a href="#process"><span>Process</span></a></li><li><a href="#contact"><span>Contact</span></a></li></ol></nav>
-<button class="theme-t" type="button" aria-pressed="false">Light mode</button>
+<button class="theme-t" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg></button>
 <header class="hero" id="top">
   <div class="frame">
     <nav aria-label="Primary">
@@ -1308,7 +1311,7 @@ html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#1111
 
 <script>
 (()=>{const b=document.querySelector('.theme-t'),h=document.documentElement;
- const sync=()=>{const l=h.dataset.theme==='light';b.textContent=l?'Dark mode':'Light mode';b.setAttribute('aria-pressed',l)};
+ const sync=()=>{const l=h.dataset.theme==='light',t=l?'Switch to dark mode':'Switch to light mode';b.setAttribute('aria-label',t);b.title=t;b.setAttribute('aria-pressed',l)};
  b.addEventListener('click',()=>{if(h.dataset.theme==='light')delete h.dataset.theme;else h.dataset.theme='light';try{localStorage.setItem('theme',h.dataset.theme||'dark')}catch(e){}sync()});sync()})();
 </script>
 <script>
