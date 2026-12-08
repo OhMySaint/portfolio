@@ -34,11 +34,11 @@ p{margin:0}
 .frame nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .portrait{position:absolute;left:33%;bottom:0;width:34%;height:80%;z-index:1;mix-blend-mode:multiply}
 .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.08)}
-.roles{position:absolute;right:30px;bottom:26px;z-index:3;font-family:var(--display);font-weight:500;font-size:clamp(20px,4.1vw,58px);line-height:1.02;letter-spacing:-.035em;text-align:left;color:#fff;mix-blend-mode:difference}
+.roles{position:absolute;right:30px;bottom:calc(37% + 7vw + 14px);z-index:3;font-family:var(--display);font-weight:500;font-size:clamp(20px,4.1vw,58px);line-height:1.02;letter-spacing:-.035em;text-align:left;color:#fff;mix-blend-mode:difference}
 .social{position:absolute;left:30px;bottom:28px;z-index:3;display:flex;flex-direction:column;gap:16px}
 .social a{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#111112;color:#fff}
 .social svg{width:17px;height:17px}
-.bigname{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;margin:0;white-space:nowrap;pointer-events:none;
+.bigname{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);z-index:4;margin:0;white-space:nowrap;pointer-events:none;
   font-family:var(--display);font-weight:600;font-size:19.5vw;line-height:.8;letter-spacing:-.065em;color:#fff;mix-blend-mode:difference}
 .hero-note{max-width:1200px;margin:22px auto 0;padding-inline:20px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:700px){
@@ -46,9 +46,9 @@ p{margin:0}
   .frame nav{grid-template-columns:1fr auto auto;padding:16px 18px;font-size:13px}
   .frame nav .n-about{display:none}
   .portrait{left:14%;width:72%;height:68%}
-  .roles{right:18px;bottom:18px;font-size:clamp(22px,7vw,34px)}
-  .social{left:18px;bottom:20px}
-  .bigname{top:42%;font-size:21vw}
+  .roles{right:18px;bottom:66px;font-size:clamp(22px,7vw,34px)}
+  .social{left:18px;bottom:20px;flex-direction:row}
+  .bigname{top:65%;font-size:21vw}
 }
 
 /* ---------- SECTIONS ---------- */
