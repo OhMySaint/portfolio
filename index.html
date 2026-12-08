@@ -259,13 +259,11 @@ details.deep{padding-bottom:0}details.deep[open]{padding-bottom:48px}
 @media (prefers-reduced-motion:no-preference){.band-x .r1{animation:tick 40s linear infinite}.band-x .r2{animation:tick 50s linear infinite reverse}}
 @keyframes tick{from{translate:0 0}to{translate:-50% 0}}
 /* process */
-.proc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.proc{display:grid;grid-template-columns:1fr;gap:0;margin-top:40px;border-top:1px solid var(--line)}
 .proc ol{list-style:none;margin:0;padding:0}
 .proc li{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:26px 16px 26px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .proc li .n{font-family:var(--display);font-size:12px;color:var(--mute)}.proc li b{font-family:var(--display);font-size:clamp(24px,2.8vw,36px);font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
 .proc li span{color:var(--ink-2);font-size:14.5px}
-.proc .ph{background:#DEDEDC;min-height:420px;position:relative;overflow:hidden}
-.proc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;filter:grayscale(1);mix-blend-mode:multiply}
 @media (max-width:860px){.proc{grid-template-columns:1fr}.proc li{grid-template-columns:44px minmax(0,1fr)}.proc li span{grid-column:2}}
 .contact .giant{font-family:var(--display);font-weight:600;text-transform:lowercase;font-size:clamp(70px,17vw,260px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px #3A3A40;margin-top:72px;white-space:nowrap}
 
@@ -1264,7 +1262,6 @@ html[data-theme=light]{--wall:#EEEDE8;--paper:#F6F5F1;--card:#FFFFFF;--ink:#1111
         <li><span class="n">(04)</span><b>Design</b><span>Wireframes, then Figma screens and components, reviewed in short loops.</span></li>
         <li><span class="n">(05)</span><b>Deliver</b><span>Ship, measure against the KPIs, and keep the backlog honest.</span></li>
       </ol>
-      <div class="ph"><img src="img/portrait.jpg" alt="" loading="lazy"></div>
     </div>
   </div>
 </section>
